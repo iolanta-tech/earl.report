@@ -1,0 +1,47 @@
+site_name: earl.report
+site_description: Independent conformance evidence for RDF and Linked Data
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.indexes
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+exclude_docs: |
+  AGENTS.md
+  CLAUDE.md
+validation:
+  links:
+    absolute_links: relative_to_docs
+plugins:
+  - search
+  - macros:
+      module_name: docs_macros
+      on_error_fail: true
+extra_css:
+  - stylesheets/adr.css
+markdown_extensions:
+  - admonition
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Home: index.md
+  - Project:
+      - project/index.md
+      - Decisions:
+          - project/decisions/build-earl-report.md
