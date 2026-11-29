@@ -1,0 +1,20 @@
+[project]
+name = "earl-report"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "jeeves-shell>=2,<3",
+    "mkdocs>=1.6,<2",
+    "mkdocs-macros-plugin>=1,<2",
+    "mkdocs-material>=9,<10",
+    "sh>=2,<3",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.9"]
+
+[tool.ruff.lint]
+select = ["TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"subprocess" = { msg = "Use sh for external commands." }
