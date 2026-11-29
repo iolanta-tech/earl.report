@@ -1,3 +1,6 @@
 [submodule "specifications/json-ld-api"]
 	path = specifications/json-ld-api
 	url = https://github.com/w3c/json-ld-api.git
+[submodule "implementations/pyld"]
+	path = implementations/pyld
+	url = https://github.com/digitalbazaar/pyld.git
