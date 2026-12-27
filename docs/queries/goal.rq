@@ -1,0 +1,5 @@
+PREFIX pm: <https://vocab.methodandstructure.com/process-model#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?goal WHERE {
+  <urn:earl-report:goal> a pm:Goal ; rdfs:label ?goal .
+}
