@@ -9,14 +9,12 @@ hide: [toc]
 $id: "#argument"
 $type: Argument
 claims:
-  - $id: "#project"
-    $type: Claim
-    statement: earl.report gives readers conformance results that they can trust & repeat.
+  - $id: urn:earl-report:goal
     evidence:
       - $id: "#manual-try"
         $type: Evidence
         statement: >-
-          The reported results agree with the test run, but a reader cannot repeat a run, because the report does not name the versions that it used.
+          The reported results agree with the test run, but a reader cannot repeat a run, because the report does not name the exact versions that it used.
         technique: techniques:manual-try
         results:
           - $type: [Artefact, TestResult]
@@ -50,7 +48,7 @@ claims:
             statement: Ruff checks only for one banned import, so it does not see other defects.
       - $id: "#configuration-checks"
         $type: Evidence
-        statement: The strict MkDocs build accepts the site configuration, pages & internal links.
+        statement: The strict MkDocs build accepts the site configuration & the Markdown links between pages.
         technique: techniques:configuration-checks
         results:
           - $type: [Artefact, TestResult]
