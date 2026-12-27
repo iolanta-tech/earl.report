@@ -664,13 +664,21 @@
 </div>
 </div>
 </td>
-<td class="assurance-yellow">
+<td class="assurance-green">
 <div class="assurance-item">
 <div><a href="techniques/#linting">Linting</a></div>
-<div><a class="footnote-ref" href="#reason-linting">in doubt</a></div>
+<div><a class="footnote-ref" href="#reason-linting">passed</a></div>
 <div hidden="hidden" id="reason-linting">
-<p>Ruff checks only for one banned import, so it does not see other defects.</p>
-<p><a href="runs/2026-12-27-linting/">Evidence</a></p>
+<p>Two linters find no known bad patterns in the project's Python code.</p>
+<p><a href="runs/2026-12-27-linting-and-types/">Evidence</a></p>
+</div>
+</div>
+<div class="assurance-item">
+<div><a href="techniques/#type-checking">Type checking</a></div>
+<div><a class="footnote-ref" href="#reason-type-checking">passed</a></div>
+<div hidden="hidden" id="reason-type-checking">
+<p>The project's Python code uses each value as its declared type permits.</p>
+<p><a href="runs/2026-12-27-linting-and-types/">Evidence</a></p>
 </div>
 </div>
 </td>
@@ -766,6 +774,7 @@
 <p><strong>Open doubts about the whole project</strong></p>
 <ul>
 <li>No continuous integration repeats these checks, so a later change can break them unseen.</li>
+<li>Nothing checks that a report has the right terms &amp; no missing fields, so an incomplete report stays unseen.</li>
 </ul>
 <p><strong>Assumptions</strong></p>
 <ul>
@@ -773,7 +782,7 @@
 </ul>
 <p><strong>Not planned</strong></p>
 <ul>
-<li>Unit tests &amp; type checking are not wanted yet, because the runner is one short function that starts another program.</li>
+<li>Unit tests are not wanted yet, because the runner is small &amp; each run uses most of it.</li>
 </ul>
 
 

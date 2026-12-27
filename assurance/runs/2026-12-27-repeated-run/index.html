@@ -598,6 +598,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#run-repeated-from-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run repeated from GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-version-in-the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python version in the report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sources-without-a-revision" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -664,6 +686,39 @@ For each source in the report, a script then created a new directory, set the re
 the revision &amp; checked it out. It ran <code>j pyld</code> there. PyLD and the suite came from GitHub, and the runner came
 from the separate clone.</p>
 <p>The new report had the same 1258 tests with the same outcomes, and it named the same repositories &amp; revisions.</p>
+<h2 id="run-repeated-from-github">Run repeated from GitHub</h2>
+<p>After the change to the runner was on GitHub as <code>dc6d6ae</code>, the same script fetched all three sources from the
+repositories in the report. The new report again had the same 1258 tests with the same outcomes, and it named the
+same repositories &amp; revisions.</p>
+<h2 id="python-version-in-the-report">Python version in the report</h2>
+<p>The runs above did not all use the same Python: the first runs used 3.13.9, and the repeated runs used 3.14.0. The
+outcomes were the same, but the reports did not show the difference. A later change to the runner added the version:</p>
+<div class="highlight"><pre><span></span><code>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.["@included"][0]["prov:used"][0]["schema:runtimePlatform"]'</span><span class="w"> </span>report.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>CPython 3.13.9
+</code></pre></div>
+<p>The same script then repeated a run of the changed runner twice. The runner came from a separate clone again.</p>
+<table>
+<thead>
+<tr>
+<th>Python for the repeated run</th>
+<th>Version in the new report</th>
+<th>Outcomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The version from the report, set with <code>UV_PYTHON=3.13.9</code></td>
+<td>CPython 3.13.9</td>
+<td>the same 1258</td>
+</tr>
+<tr>
+<td>The version that uv chose</td>
+<td>CPython 3.14.0</td>
+<td>the same 1258</td>
+</tr>
+</tbody>
+</table>
 <h2 id="sources-without-a-revision">Sources without a revision</h2>
 <p><code>j pyld</code> stopped with exit code 2 and wrote no report when the implementation was:</p>
 <ul>
@@ -674,7 +729,6 @@ from the separate clone.</p>
 <ul>
 <li>The report does not mention the 26 skipped tests.</li>
 <li>Its 1258 assertions have 1257 different test IDs, because two suite tests share <code>expand-manifest#t0133</code>.</li>
-<li>The report does not name the Python version. Both runs used the same one.</li>
 </ul>
 
 
