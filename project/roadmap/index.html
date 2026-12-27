@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/diagrams.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -611,7 +611,6 @@
 <pre class="mermaid"><code>flowchart LR
     node_f35acf76ede29db3db4244a7319fbdecdb3ed57fa6195da4e3c13184fee4e032("earl#46;report gives readers conformance results that they can trust #38; repeat#46;")
     node_fe6fabc38142d359b8b9c94d3bbae334c87429ec76128f2a6c0575bbe7f0bd52("Test the reports automatically on each change")
-    node_d6a3a18bff00167623ba073a3dec5641aacafa823443039df5407daec7bc5183("Name the exact versions in each report")
     node_6ee938d5702114527abc464c6676831bff51adc373c9e04112a798e2d0f28fb1("Try the reports with the maintainers of a specification")
     node_3214cfcd002aa55023f01c03992dd77be11b2a91543f42c8c022ad7b6133ea6e("Agree on the formats of profiles #38; reports")
     node_e64c7b927dc6a5e82f1b9bbe1310d7885f7ed6a223799b33cf64f69457ac1101("Keep other problems apart from failures of an implementation")
@@ -622,8 +621,6 @@
     node_b2aa2ee570f6d97e9f7a0103fcb77d9e5fe092a35fe4db311df27ce340fc5c45("Keep the published results current")
     node_1bf87286b7182871c3d5b7dc0c029f4029551c954d84b1fff248edd58a52f947("Compare two versions of a test suite")
     node_fe6fabc38142d359b8b9c94d3bbae334c87429ec76128f2a6c0575bbe7f0bd52 --&gt; node_03bca8169c1f89bf8abba55de7eab392bc404fc2e9d0bfd21bd16675e32d7893
-    node_d6a3a18bff00167623ba073a3dec5641aacafa823443039df5407daec7bc5183 --&gt; node_fe6fabc38142d359b8b9c94d3bbae334c87429ec76128f2a6c0575bbe7f0bd52
-    node_d6a3a18bff00167623ba073a3dec5641aacafa823443039df5407daec7bc5183 --&gt; node_1bf87286b7182871c3d5b7dc0c029f4029551c954d84b1fff248edd58a52f947
     node_6ee938d5702114527abc464c6676831bff51adc373c9e04112a798e2d0f28fb1 --&gt; node_f35acf76ede29db3db4244a7319fbdecdb3ed57fa6195da4e3c13184fee4e032
     node_3214cfcd002aa55023f01c03992dd77be11b2a91543f42c8c022ad7b6133ea6e --&gt; node_03bca8169c1f89bf8abba55de7eab392bc404fc2e9d0bfd21bd16675e32d7893
     node_e64c7b927dc6a5e82f1b9bbe1310d7885f7ed6a223799b33cf64f69457ac1101 --&gt; node_fe6fabc38142d359b8b9c94d3bbae334c87429ec76128f2a6c0575bbe7f0bd52
@@ -639,7 +636,6 @@
     classDef status_open fill:#d9eaf7,color:#222,stroke:#888
     class node_f35acf76ede29db3db4244a7319fbdecdb3ed57fa6195da4e3c13184fee4e032 status_open
     class node_fe6fabc38142d359b8b9c94d3bbae334c87429ec76128f2a6c0575bbe7f0bd52 status_open
-    class node_d6a3a18bff00167623ba073a3dec5641aacafa823443039df5407daec7bc5183 status_open
     class node_6ee938d5702114527abc464c6676831bff51adc373c9e04112a798e2d0f28fb1 status_open
     class node_3214cfcd002aa55023f01c03992dd77be11b2a91543f42c8c022ad7b6133ea6e status_open
     class node_e64c7b927dc6a5e82f1b9bbe1310d7885f7ed6a223799b33cf64f69457ac1101 status_open
