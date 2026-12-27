@@ -36,16 +36,22 @@ claims:
             date: 2026-12-27
       - $id: "#linting"
         $type: Evidence
-        statement: Ruff finds no problems in the project's Python code.
+        statement: Two linters find no known bad patterns in the project's Python code.
         technique: techniques:linting
         results:
           - $type: [Artefact, TestResult]
-            link: runs/2026-12-27-linting/
+            link: runs/2026-12-27-linting-and-types/
             outcome: passed
             date: 2026-12-27
-        doubts:
-          - $type: Claim
-            statement: Ruff checks only for one banned import, so it does not see other defects.
+      - $id: "#type-checking"
+        $type: Evidence
+        statement: The project's Python code uses each value as its declared type permits.
+        technique: techniques:type-checking
+        results:
+          - $type: [Artefact, TestResult]
+            link: runs/2026-12-27-linting-and-types/
+            outcome: passed
+            date: 2026-12-27
       - $id: "#configuration-checks"
         $type: Evidence
         statement: The strict MkDocs build accepts the site configuration & the Markdown links between pages.
@@ -70,12 +76,14 @@ claims:
     doubts:
       - $type: Claim
         statement: No continuous integration repeats these checks, so a later change can break them unseen.
+      - $type: Claim
+        statement: Nothing checks that a report has the right terms & no missing fields, so an incomplete report stays unseen.
     assumptions:
       - $type: Assumption
         statement: The tests in the W3C suite are correct.
     not-planned:
       - $type: Justification
-        statement: Unit tests & type checking are not wanted yet, because the runner is one short function that starts another program.
+        statement: Unit tests are not wanted yet, because the runner is small & each run uses most of it.
 ---
 
 # :material-shield-check-outline: Assurance
