@@ -1,0 +1,20 @@
+# Open tasks. An empty ?waits_for means that nothing recorded blocks the task.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX pm: <https://vocab.methodandstructure.com/process-model#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vocabulary: <urn:earl-report:vocabulary:>
+SELECT ?item ?title ?description
+  (COUNT(DISTINCT ?before) AS ?depth)
+  (GROUP_CONCAT(DISTINCT ?blocker_title; SEPARATOR="; ") AS ?waits_for)
+WHERE {
+  ?item a pm:Task ; rdfs:label ?title ; dcterms:description ?description ; pm:status <urn:roadmap:status:open> .
+  OPTIONAL { ?before vocabulary:blocks+ ?item }
+  OPTIONAL {
+    ?blocker vocabulary:blocks ?item .
+    OPTIONAL { ?blocker rdfs:label ?label }
+    FILTER NOT EXISTS { ?blocker pm:status <urn:roadmap:status:closed> }
+    BIND(COALESCE(?label, STR(?blocker)) AS ?blocker_title)
+  }
+}
+GROUP BY ?item ?title ?description
+ORDER BY ?depth ?title
