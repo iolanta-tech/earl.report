@@ -5,12 +5,12 @@ import socket
 import sh
 
 
-def build():
+def build() -> None:
     """Build the site with strict checks."""
     sh.mkdocs("build", "--strict", _fg=True)
 
 
-def serve():
+def serve() -> None:
     """Serve the site on a randomly assigned loopback port."""
     host = "127.0.0.1"
     with socket.socket() as listener:
