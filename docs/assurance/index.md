@@ -14,12 +14,12 @@ claims:
       - $id: "#manual-try"
         $type: Evidence
         statement: >-
-          The reported results agree with the test run, but a reader cannot repeat a run, because the report does not name the exact versions that it used.
+          The reported results agree with the test run, and a reader can repeat the run from the versions that the report names.
         technique: techniques:manual-try
         results:
           - $type: [Artefact, TestResult]
-            link: runs/2026-12-27-manual-try/
-            outcome: failed
+            link: runs/2026-12-27-repeated-run/
+            outcome: passed
             date: 2026-12-27
         doubts:
           - $type: Claim
