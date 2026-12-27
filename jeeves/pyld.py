@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 import sh
 import typer
 
+from .revisions import record_run, source
+
 
 _PROJECT = Path(__file__).resolve().parent.parent
 
@@ -26,6 +28,12 @@ def pyld(
         raise typer.BadParameter(f"Manifest not found: {manifest}", param_hint="--specification")
     if not runner.is_file():
         raise typer.BadParameter(f"PyLD test runner not found: {runner}", param_hint="--implementation")
+
+    sources = [
+        source("Implementation", implementation),
+        source("Test suite", specification),
+        source("Runner", _PROJECT, "jeeves", "pyproject.toml"),
+    ]
 
     with TemporaryDirectory(prefix="earl-report-pyld-") as directory:
         report = Path(directory) / "report.jsonld"
@@ -50,6 +58,7 @@ def pyld(
         if not data.get("subjectOf"):
             print("PyLD produced an empty EARL report.", file=sys.stderr)
             raise typer.Exit(result.exit_code or 1)
+        record_run(data, sources)
         print(json.dumps(data, ensure_ascii=False, indent=2))
         if result.exit_code:
             raise typer.Exit(result.exit_code)
