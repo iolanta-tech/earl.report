@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # The project runs the code of the implementation: the delay gives time to
+    # notice a compromised commit.
+    cooldown:
+      default-days: 7
