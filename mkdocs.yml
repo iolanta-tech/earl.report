@@ -24,6 +24,8 @@ exclude_docs: |
 validation:
   links:
     absolute_links: relative_to_docs
+    anchors: warn
+    unrecognized_links: warn
 plugins:
   - search
   - macros:
@@ -34,6 +36,7 @@ plugins:
 extra_css:
   - stylesheets/adr.css
   - assurance/assurance.css
+  - stylesheets/diagrams.css
 markdown_extensions:
   - admonition
   - attr_list
@@ -41,13 +44,18 @@ markdown_extensions:
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist:
       custom_checkbox: true
 nav:
   - Home: index.md
   - Project:
       - project/index.md
+      - Roadmap: project/roadmap.md
       - Assurance: assurance/index.md
       - Decisions:
           - project/decisions/build-earl-report.md
