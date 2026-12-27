@@ -32,14 +32,14 @@ $included:
     description: >-
       A reader can repeat a run only with the same inputs. The report must name the revisions of the
       implementation, the test suite & the runner.
-    status: open
+    status: closed
 
   - $id: roadmap:honest-outcomes
     $type: pm:Task
     label: Keep other problems apart from failures of an implementation
     description: >-
       Today, a lost network connection looks like a defect in the implementation, and skipped tests
-      disappear. The report must show both as what they are.
+      disappear. The report must show both as what they are. It must also tell two tests with the same ID apart.
     status: open
 
   - $id: roadmap:formats
