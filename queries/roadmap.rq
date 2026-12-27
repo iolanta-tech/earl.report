@@ -1,0 +1,12 @@
+PREFIX pm: <https://vocab.methodandstructure.com/process-model#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vocabulary: <urn:earl-report:vocabulary:>
+SELECT DISTINCT ?roadmap_item ?title ?kind ?status ?blocker ?contribution WHERE {
+  VALUES (?type ?kind) { (pm:Goal "goal") (pm:Task "task") }
+  ?roadmap_item a ?type ; rdfs:label ?title .
+  OPTIONAL { ?roadmap_item pm:status ?state }
+  BIND(COALESCE(STRAFTER(STR(?state), "urn:roadmap:status:"), "open") AS ?status)
+  OPTIONAL { ?blocker vocabulary:blocks ?roadmap_item }
+  OPTIONAL { ?roadmap_item vocabulary:contributesTo ?contribution }
+}
+ORDER BY ?roadmap_item ?blocker ?contribution

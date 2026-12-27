@@ -1,0 +1,4 @@
+/* Diagram boxes have light fills in both color schemes, so their labels stay dark. */
+.md-typeset .mermaid {
+  --md-mermaid-label-fg-color: #222;
+}

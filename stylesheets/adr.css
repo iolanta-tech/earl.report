@@ -1,0 +1,33 @@
+[data-md-color-scheme="default"] {
+  --adr-chosen: #edf7ed;
+  --adr-not-selected: #fff8e1;
+  --adr-excluded: #fdf0ee;
+  --adr-excluded-evidence: #f7d4cd;
+}
+
+[data-md-color-scheme="slate"] {
+  --adr-chosen: #17291e;
+  --adr-not-selected: #332b16;
+  --adr-excluded: #261a19;
+  --adr-excluded-evidence: #45231e;
+}
+
+.md-typeset table[data-adr-comparison] th[scope="rowgroup"] {
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset table[data-adr-comparison] .chosen {
+  background-color: var(--adr-chosen);
+}
+
+.md-typeset table[data-adr-comparison] .not-selected {
+  background-color: var(--adr-not-selected);
+}
+
+.md-typeset table[data-adr-comparison] .excl {
+  background-color: var(--adr-excluded);
+}
+
+.md-typeset table[data-adr-comparison] .excl.hot {
+  background-color: var(--adr-excluded-evidence);
+}
