@@ -92,6 +92,7 @@
     "title": null,
     "hide": null,
     "icon": null,
+    "render_macros": null,
     "tags": null,
     "description": null
   },
