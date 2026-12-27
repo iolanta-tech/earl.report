@@ -31,7 +31,7 @@ $included:
     label: Name the exact versions in each report
     description: >-
       A reader can repeat a run only with the same inputs. The report must name the revisions of the
-      implementation, the test suite & the runner.
+      implementation, the test suite & the runner, and the Python version.
     status: closed
 
   - $id: roadmap:honest-outcomes
