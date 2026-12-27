@@ -3,11 +3,10 @@ PREFIX earl: <http://www.w3.org/ns/earl#>
 PREFIX gsn: <https://w3id.org/OntoGSN/ontology#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <http://schema.org/>
-SELECT ?claim ?evidence ?statement ?kind ?technique ?label ?method ?scope ?state (SAMPLE(?url) AS ?link) WHERE {
+SELECT ?claim ?evidence ?statement ?kind ?technique ?method ?scope ?state (SAMPLE(?url) AS ?link) WHERE {
   ?claim a gsn:Goal ; gsn:supportedBy ?evidence .
   ?evidence a gsn:Solution ; gsn:statement ?statement ; assurance:technique ?kind .
   ?kind rdfs:label ?technique ; assurance:method ?method ; assurance:scope ?scope .
-  OPTIONAL { ?evidence rdfs:label ?label }
   OPTIONAL { ?evidence gsn:refersTo/schema:url ?url }
   BIND(EXISTS { ?evidence gsn:refersTo/earl:outcome earl:failed } AS ?failing)
   BIND(EXISTS { ?evidence gsn:refersTo/earl:outcome earl:passed } AS ?passing)
@@ -21,5 +20,5 @@ SELECT ?claim ?evidence ?statement ?kind ?technique ?label ?method ?scope ?state
     IF(?failing || !?done, "failing",
     IF(?doubted || ?unclear, "in doubt", "passed")) AS ?state)
 }
-GROUP BY ?claim ?evidence ?statement ?kind ?technique ?label ?method ?scope ?state
+GROUP BY ?claim ?evidence ?statement ?kind ?technique ?method ?scope ?state
 ORDER BY ?claim ?technique ?evidence
