@@ -1,5 +1,6 @@
 site_name: earl.report
 site_description: Independent conformance evidence for RDF and Linked Data
+site_url: https://earl.report/
 theme:
   name: material
   font: false
