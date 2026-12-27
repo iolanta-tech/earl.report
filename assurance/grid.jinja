@@ -30,13 +30,12 @@
 <td class="assurance-{{ color }}" markdown="block">
 {%- for item in items -%}
 {%- set doubts = notes | selectattr('evidence', 'equalto', item.evidence) | map(attribute='text') | list -%}
-<div class="assurance-item" markdown="block"><div markdown="span">[{{ item.technique }}](techniques.md#{{ item.kind.split('/')[-1] }}){% if item.label %}: {{ item.label }}{% endif %}</div>{%- set reason = 'reason-' ~ item.evidence.split('#')[-1] -%}
+<div class="assurance-item" markdown="block"><div markdown="span">[{{ item.technique }}](techniques.md#{{ item.kind.split('/')[-1] }})</div>{%- set reason = 'reason-' ~ item.evidence.split('#')[-1] -%}
 <div markdown="span">{{ explained(reason, item.state) }}</div><div id="{{ reason }}" hidden markdown="block">
-{%- if item.state == 'in doubt' and doubts -%}
-{%- for doubt in doubts %}<p markdown="span">{{ doubt }}</p>{% endfor -%}
-{%- else -%}
+{%- if item.state != 'in doubt' or not doubts -%}
 <p markdown="span">{{ item.statement }}</p>
 {%- endif -%}
+{%- for doubt in doubts %}<p markdown="span">{{ doubt }}</p>{% endfor -%}
 {%- if item.link %}<p markdown="span"><a href="{{ item.link | e }}">Evidence</a></p>{% endif -%}
 </div></div>
 {%- endfor -%}
