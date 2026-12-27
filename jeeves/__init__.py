@@ -1,6 +1,7 @@
-"""Local documentation commands."""
+"""Local project commands."""
 
-from .documentation import build, serve
-from .pyld import pyld
+from jeeves.documentation import build, serve
+from jeeves.linting import lint
+from jeeves.pyld import pyld
 
-__all__ = ["build", "pyld", "serve"]
+__all__ = ("build", "lint", "pyld", "serve")
