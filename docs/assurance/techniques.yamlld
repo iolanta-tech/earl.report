@@ -271,11 +271,11 @@ $included:
   - $id: techniques:chaos-experiments
     $type: Technique
     label: Chaos experiments
-    comment: Faults are caused in the real, running system to see if it continues to work.
+    comment: Faults are caused in the running system while real traffic supplies the inputs.
     more: https://en.wikipedia.org/wiki/Chaos_engineering
     method: methods:not-picked
     scope: scopes:world
-    tells: The system survives the faults you injected.
+    tells: Real use continues during the faults you injected.
     misses: Other faults.
   - $id: techniques:mutation-testing
     $type: Technique
