@@ -45,6 +45,32 @@ from the separate clone.
 
 The new report had the same 1258 tests with the same outcomes, and it named the same repositories & revisions.
 
+## Run repeated from GitHub
+
+After the change to the runner was on GitHub as `dc6d6ae`, the same script fetched all three sources from the
+repositories in the report. The new report again had the same 1258 tests with the same outcomes, and it named the
+same repositories & revisions.
+
+## Python version in the report
+
+The runs above did not all use the same Python: the first runs used 3.13.9, and the repeated runs used 3.14.0. The
+outcomes were the same, but the reports did not show the difference. A later change to the runner added the version:
+
+```sh
+jq -r '.["@included"][0]["prov:used"][0]["schema:runtimePlatform"]' report.json
+```
+
+```text
+CPython 3.13.9
+```
+
+The same script then repeated a run of the changed runner twice. The runner came from a separate clone again.
+
+| Python for the repeated run | Version in the new report | Outcomes |
+|---|---|---|
+| The version from the report, set with `UV_PYTHON=3.13.9` | CPython 3.13.9 | the same 1258 |
+| The version that uv chose | CPython 3.14.0 | the same 1258 |
+
 ## Sources without a revision
 
 `j pyld` stopped with exit code 2 and wrote no report when the implementation was:
@@ -56,4 +82,3 @@ The new report had the same 1258 tests with the same outcomes, and it named the 
 
 - The report does not mention the 26 skipped tests.
 - Its 1258 assertions have 1257 different test IDs, because two suite tests share `expand-manifest#t0133`.
-- The report does not name the Python version. Both runs used the same one.
