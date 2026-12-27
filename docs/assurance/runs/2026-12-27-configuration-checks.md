@@ -16,4 +16,5 @@ mkdocs build --strict
 INFO    -  Documentation built
 ```
 
-The command ended with exit code 0. A warning about the configuration or an internal link would make it fail.
+The command ended with exit code 0. A broken Markdown link to a page or a heading
+makes the build fail. The build does not check the "Evidence" links in the grid, because they are HTML.
