@@ -12,10 +12,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["ruff>=0.9"]
+dev = [
+    "ruff>=0.9",
+    "ty>=1.5,<2",
+    "wemake-python-styleguide>=1.9,<2",
+]
 
 [tool.ruff.lint]
-select = ["TID251"]
+extend-select = ["ANN001", "ANN002", "ANN003", "ANN201", "ANN202", "TID251"]
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 "subprocess" = { msg = "Use sh for external commands." }
+
+[tool.ty.environment]
+python-version = "3.13"
