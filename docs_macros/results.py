@@ -1,9 +1,19 @@
 """Show the result of a run."""
 
 from collections.abc import Iterator
+from types import MappingProxyType
 from typing import NamedTuple
 
 from docs_macros.history import Report
+
+# What the numbers of a result mean.
+RESULT_TITLES = MappingProxyType({
+    'passed': 'Tests with the expected result',
+    'failed': 'Tests with another result than expected',
+    'other': 'Tests that ran but neither passed nor failed',
+    'skipped': 'Tests of the suite that did not run',
+    'unknown': 'This older report leaves out the skipped tests',
+})
 
 
 class _Part(NamedTuple):
@@ -47,4 +57,5 @@ def _segment(part: _Part) -> str:
 
 
 def _number(part: _Part) -> str:
-    return f'<span class="result__number result__number--{part.kind}">{part.text} {part.kind}</span>'
+    title = RESULT_TITLES[part.text if part.text == 'unknown' else part.kind]
+    return f'<span class="result__number result__number--{part.kind}" title="{title}">{part.text} {part.kind}</span>'
