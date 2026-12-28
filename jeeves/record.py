@@ -9,7 +9,7 @@ import typer
 from jeeves.checkout import commit_of, git, repository_of
 from jeeves.evidence import check_report
 from jeeves.page import Source, render_page, render_title
-from jeeves.project import DOCUMENTATION, PROJECT, RUN_REPORTS
+from jeeves.project import PROJECT, RUN_REPORTS, report_page
 from jeeves.registry import read_labels, read_repositories, tested_specifications
 
 
@@ -35,11 +35,15 @@ def record(
 def _store(source: Path, specification: str, implementation: str) -> None:
     suite = _pinned_source("Test suite", f"specifications/{specification}")
     tested = _pinned_source("Implementation", f"implementations/{implementation}")
+    target = report_page(implementation, specification, tested.commit, suite.commit)
+    if target.exists() and not source.exists():
+        # The run skipped these commits.
+        _write("", target)
+        return
     report = _read(source)
     page = render_page(report, render_title(tested, suite, read_labels()))
     check_report(report, page, [tested, suite, _runner()])
-    folder = DOCUMENTATION / implementation / specification / tested.commit
-    _write(page, folder / f"{suite.commit}.md")
+    _write(page, target)
 
 
 def _runner() -> Source:
