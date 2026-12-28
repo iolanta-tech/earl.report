@@ -36,6 +36,7 @@ _GRAPH = "outside its own graph"
 _SOURCES = "other sources"
 _UNEXPECTED_RESULT = "unexpected result"
 _IMAGE = "container image"
+_PLATFORM = "unexpected platform"
 _FORM = "does not list its results in the form"
 
 
@@ -101,6 +102,8 @@ def test_hidden_results(changes: Changes, message: str) -> None:
         _SOURCES,
         id="runner that the page does not show",
     ),
+    pytest.param({(*_USED, 0, "schema:runtimePlatform"): 3}, _PLATFORM, id="platform that is not a text"),
+    pytest.param({(*_USED, 0, "schema:runtimePlatform"): "Ruby 4\n"}, _PLATFORM, id="platform with a new line"),
     pytest.param({(*_USED, 3, "schema:identifier"): "uv:latest"}, _IMAGE, id="image without a digest"),
 ])
 def test_other_sources(changes: Changes, message: str) -> None:
