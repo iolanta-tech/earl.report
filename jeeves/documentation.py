@@ -1,8 +1,9 @@
 """Build and preview the documentation site."""
 
-import socket
-
 import sh
+
+# On a telephone keypad, the port spells EARL.
+_ADDRESS = "127.0.0.1:3275"
 
 
 def build() -> None:
@@ -11,10 +12,5 @@ def build() -> None:
 
 
 def serve() -> None:
-    """Serve the site on a randomly assigned loopback port."""
-    host = "127.0.0.1"
-    with socket.socket() as listener:
-        listener.bind((host, 0))
-        port = listener.getsockname()[1]
-
-    sh.mkdocs("serve", "--dev-addr", f"{host}:{port}", _fg=True)
+    """Serve the site at http://127.0.0.1:3275."""
+    sh.mkdocs("serve", "--dev-addr", _ADDRESS, _fg=True)
