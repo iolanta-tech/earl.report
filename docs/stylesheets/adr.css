@@ -12,6 +12,12 @@
   --adr-excluded-evidence: #45231e;
 }
 
+/* A table with eight columns fits next to the menu. */
+.md-typeset table[data-adr-comparison] :is(th, td) {
+  padding-right: .7em;
+  padding-left: .7em;
+}
+
 .md-typeset table[data-adr-comparison] th[scope="rowgroup"] {
   background-color: var(--md-code-bg-color);
 }
@@ -30,4 +36,15 @@
 
 .md-typeset table[data-adr-comparison] .excl.hot {
   background-color: var(--adr-excluded-evidence);
+}
+
+/* The menu shows the status of each decision. */
+.md-status--decided::after {
+  -webkit-mask-image: var(--md-admonition-icon--success);
+  mask-image: var(--md-admonition-icon--success);
+}
+
+.md-status--undecided::after {
+  -webkit-mask-image: var(--md-admonition-icon--question);
+  mask-image: var(--md-admonition-icon--question);
 }
