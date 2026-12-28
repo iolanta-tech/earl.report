@@ -7,7 +7,6 @@ theme:
   features:
     - navigation.tabs
     - navigation.indexes
-    - content.footnote.tooltips
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -32,11 +31,9 @@ plugins:
   - macros:
       module_name: docs_macros
       modules: [mkdocs_macros_sparqld]
-      include_dir: assurance
       on_error_fail: true
 extra_css:
   - stylesheets/adr.css
-  - assurance/assurance.css
   - stylesheets/diagrams.css
 markdown_extensions:
   - admonition
@@ -57,7 +54,6 @@ nav:
   - Project:
       - project/index.md
       - Roadmap: project/roadmap.md
-      - Assurance: assurance/index.md
       - Decisions:
           - project/decisions/build-earl-report.md
           - project/decisions/run-untrusted-implementations.md
