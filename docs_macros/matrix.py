@@ -1,43 +1,52 @@
 """Render the newest result of each implementation against each specification."""
 
-from docs_macros.history import Histories, Report
-from docs_macros.repositories import Repositories, repository_link
-from docs_macros.runs import section_anchor
+from typing import NamedTuple
 
-_REPORTS_PAGE = 'reports/index.md'
+from docs_macros.history import Histories
+from docs_macros.repositories import page_link
+from docs_macros.results import result_link
+from jeeves.registry import Repositories
 
 
-def render_matrix(histories: Histories, repositories: Repositories) -> str:
-    """Return a table with a row for each implementation and a column for each specification."""
-    specifications = repositories.specifications
-    lines = [
-        _line('Implementation', *map(repository_link, specifications.values())),
-        _line('---', *(':-:' for _ in specifications)),
-    ]
-    for implementation, address in repositories.implementations.items():
-        cells = [_cell(histories, implementation, name) for name in specifications]
-        lines.append(_line(repository_link(address), *cells))
-    return '\n'.join(lines)
+class Matrix(NamedTuple):
+    """A table with a row for each implementation and a column for each specification."""
+
+    histories: Histories
+    repositories: Repositories
+    # The addresses of each implementation and a specification that it is tested against.
+    tested: set[tuple[str, str]]
+    # The names of the implementations and specifications by their addresses.
+    labels: dict[str, str]
+
+    def render(self) -> str:
+        """Return the table as Markdown."""
+        specifications = self.repositories.specifications
+        links = [self._link(*specification) for specification in specifications.items()]
+        header = _line('Implementation', *links)
+        alignment = _line('---', *(':-:' for _ in specifications))
+        rows = map(self._row, self.repositories.implementations)
+        return '\n'.join((header, alignment, *rows))
+
+    def _row(self, implementation: str) -> str:
+        address = self.repositories.implementations[implementation]
+        cells = [self._cell(implementation, name) for name in self.repositories.specifications]
+        return _line(self._link(implementation, address), *cells)
+
+    def _link(self, name: str, address: str) -> str:
+        return page_link(name, self.labels[address])
+
+    def _cell(self, implementation: str, specification: str) -> str:
+        """Return the newest result, or an empty cell if the specification does not apply."""
+        addresses = (
+            self.repositories.implementations[implementation],
+            self.repositories.specifications[specification],
+        )
+        if addresses not in self.tested:
+            return ''
+        reports = self.histories.get((implementation, specification))
+        return result_link(reports[-1]) if reports else ':question:{ title="No report yet" }'
 
 
 def _line(*cells: str) -> str:
     text = ' | '.join(cells)
     return f'| {text} |'
-
-
-def _cell(histories: Histories, *pair: str) -> str:
-    """Return the newest result, or an empty cell if nothing was tested."""
-    reports = histories.get(pair)
-    if not reports:
-        return ''
-    newest = reports[-1]
-    link = f'{_REPORTS_PAGE}#{section_anchor(pair)}'
-    return f'[{_icon(newest)} {newest.passed} of {newest.total}]({link})'
-
-
-def _icon(report: Report) -> str:
-    if report.passed == report.total:
-        return f':white_check_mark:{{ title="Passed all tests on {report.date}" }}'
-    if report.passed:
-        return f':warning:{{ title="Passed some of the tests on {report.date}" }}'
-    return f':x:{{ title="Passed no test on {report.date}" }}'
