@@ -55,7 +55,7 @@ $included:
     description: >-
       The service runs implementations that other people wrote. Choose how to isolate them before it runs
       without a person present.
-    status: open
+    status: closed
 
   - $id: roadmap:automated-tests
     $type: pm:Task
