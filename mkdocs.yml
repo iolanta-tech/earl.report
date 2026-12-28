@@ -50,6 +50,7 @@ extra:
     decided: Decided
     undecided: Not decided yet
 extra_css:
+  - stylesheets/colors.css
   - stylesheets/adr.css
   - stylesheets/diagrams.css
   - stylesheets/report.css
