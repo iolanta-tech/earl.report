@@ -1,54 +1,69 @@
 """Render the history of test runs as Markdown."""
 
 from functools import partial
+from itertools import product
+from typing import NamedTuple
 
 from docs_macros.changes import render_changes
 from docs_macros.history import Histories, Pair, Report
-from docs_macros.repositories import (
-    OWN_REPOSITORY,
-    Repositories,
-    commit_link,
-    repository_link,
-)
+from docs_macros.repositories import OWN_REPOSITORY, commit_link, page_link
+from docs_macros.results import result_link
+from jeeves.registry import Repositories
 
 _HEADER = (
-    '| Date | Implementation | Test suite | Run by | Passed | Changed results | EARL |',
-    '|---|---|---|---|--:|---|---|',
+    (
+        '| Date | Passed tests | Implementation commit | Test suite commit '
+        '| <span title="The code of this site that ran the tests">Test runner</span> '
+        '| <span title="Tests with another result than in the run before">Changed results</span> |'
+    ),
+    '|---|---|---|---|---|---|',
 )
 
 
-def render_history(histories: Histories, repositories: Repositories) -> str:
-    """Return a table of runs, the newest first, for each implementation and test suite."""
-    sections = [_section(repositories, *history) for history in histories.items()]
-    return '\n\n'.join(sections) or 'No report is stored yet.'
+class History(NamedTuple):
+    """The runs of each implementation against each specification."""
 
+    histories: Histories
+    repositories: Repositories
+    # The names of the implementations and specifications by their addresses.
+    labels: dict[str, str]
 
-def section_anchor(pair: Pair) -> str:
-    """Return the anchor of the table of an implementation and a test suite."""
-    return '-'.join(pair)
+    def render(self, implementation: str, specification: str) -> str:
+        """Return a table of runs, the newest first, for each pair; an empty name selects all."""
+        implementations = [implementation] if implementation else list(self.repositories.implementations)
+        specifications = [specification] if specification else list(self.repositories.specifications)
+        pairs = [pair for pair in product(implementations, specifications) if pair in self.histories]
+        if implementation and specification:
+            return '\n\n'.join(map(self._table, pairs)) or 'No report yet.'
+        # The title of the page names one side of the pair, and the heading names the other one.
+        other_side = 1 if implementation else 0
+        sections = [self._section(pair, pair[other_side]) for pair in pairs]
+        return '\n\n'.join(sections) or 'No report yet.'
 
+    def _section(self, pair: Pair, name: str) -> str:
+        address = (self.repositories.implementations | self.repositories.specifications)[name]
+        link = page_link('/'.join(pair), self.labels[address])
+        return f'## {link}\n\n{self._table(pair)}'
 
-def _section(repositories: Repositories, pair: Pair, reports: list[Report]) -> str:
-    implementation, suite = pair
-    addresses = (repositories.implementations[implementation], repositories.specifications[suite])
-    row = partial(_row, *addresses)
-    rows = map(row, reversed(reports), reversed(render_changes(reports)))
-    return '\n'.join((_heading(addresses, pair), '', *_HEADER, *rows))
-
-
-def _heading(addresses: tuple[str, str], pair: Pair) -> str:
-    title = ' against '.join(map(repository_link, addresses))
-    return f'## {title} {{ #{section_anchor(pair)} }}'
+    def _table(self, pair: Pair) -> str:
+        reports = self.histories[pair]
+        implementation, suite = pair
+        row = partial(
+            _row,
+            self.repositories.implementations[implementation],
+            self.repositories.specifications[suite],
+        )
+        rows = map(row, reversed(reports), reversed(render_changes(reports)))
+        return '\n'.join((*_HEADER, *rows))
 
 
 def _row(implementation: str, suite: str, report: Report, change: str) -> str:
     cells = ' | '.join((
         report.date,
+        result_link(report),
         commit_link(implementation, report.path.parts[2]),
         commit_link(suite, report.path.stem),
         commit_link(OWN_REPOSITORY, report.runner),
-        f'{report.passed} of {report.total}',
         change,
-        f'[Report]({report.path})',
     ))
     return f'| {cells} |'
