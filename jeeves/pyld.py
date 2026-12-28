@@ -35,6 +35,8 @@ def pyld(
     specification: Path | None = None,
     implementation: Path = _CHECKOUT,
     output: Path = RUN_REPORTS,
+    *,
+    skip_stored: bool = False,
 ) -> None:
     """Run PyLD against its specifications, or against one checkout, and write an EARL report for each."""
-    write_reports(_RUNNER, specification, implementation, output)
+    write_reports(_RUNNER, specification, implementation, output, skip_stored=skip_stored)
