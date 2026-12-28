@@ -181,9 +181,10 @@
   {% if source["schema:name"] == "Implementation" %}
   {{ commit(source, title(folders[0]), "The tested commit") }}
   {% if source["schema:runtimePlatform"] %}
-  {% set is_node = source["schema:runtimePlatform"].startswith("Node.js") %}
-  <span class="md-tag" title="The version of {{ 'Node.js' if is_node else 'Python' }} that ran the implementation">
-    <span class="twemoji">{% if is_node %}{% include ".icons/fontawesome/brands/node-js.svg" %}{% else %}{% include ".icons/fontawesome/brands/python.svg" %}{% endif %}</span>
+  {% set platform = source["schema:runtimePlatform"].split(" ")[0] %}
+  {% set language = languages.get(platform) %}
+  <span class="md-tag" title="The version of {{ language.label if language else platform }} that ran the implementation">
+    {% if language %}<span class="twemoji">{% include ".icons/" ~ language.icon ~ ".svg" %}</span>{% endif %}
     {{ source["schema:runtimePlatform"] }}</span>
   {% endif %}
   {% elif source["schema:name"] == "Test suite" %}
