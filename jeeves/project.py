@@ -7,8 +7,9 @@ SPECIFICATIONS = PROJECT / "specifications"
 IMPLEMENTATIONS = PROJECT / "implementations"
 DOCUMENTATION = PROJECT / "docs"
 RUN_REPORTS = PROJECT / "reports"
-# These files run in the container with the tests of an implementation.
+# The files in these two folders run in the container.
 CAPTURE = Path(__file__).resolve().parent / "capture"
+SHELL = Path(__file__).resolve().parent / "shell"
 
 
 def report_page(implementation: str, specification: str, commit: str, suite_commit: str) -> Path:
