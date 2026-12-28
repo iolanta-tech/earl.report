@@ -9,22 +9,83 @@ permissions:
   contents: read
 
 jobs:
-  pyld:
-    name: PyLD, ${{ matrix.specification }}
+  # A wrong check would let a report hide its failed tests.
+  check:
+    name: Test the report check
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        specification: [json-ld-api, json-ld-framing]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --extra dev j test
+
+  pyld:
+    name: PyLD
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: true
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
-      - run: uv run j pyld --specification specifications/${{ matrix.specification }} > report.json
+      - run: uv run j pyld
+      - name: Check that the reports can be stored
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: uv run j record
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pyld-${{ matrix.specification }}
-          path: report.json
+          name: pyld
+          path: reports
+          # A second attempt of this job replaces the reports of the first one.
+          overwrite: true
+
+  # This job can write to the repository, so it must not run the code of PyLD.
+  record:
+    name: Record the reports
+    needs: [check, pyld]
+    # A report with failed tests is a result too.
+    if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          # The job that runs PyLD can write to the shared cache.
+          enable-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pyld
+          path: reports
+      - name: Check and store the reports
+        id: store
+        run: uv run j record
+      - name: Commit the reports and publish the site
+        # One report can be good when the other one is not.
+        if: ${{ !cancelled() && steps.store.conclusion != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs
+          if git diff --cached --quiet; then
+            echo "There is no new report."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "Record the results of PyLD at \`$(git rev-parse --short HEAD:implementations/pyld)\`"
+          gh auth setup-git
+          # In a rebase, "ours" is main: a report that another run stored first stays.
+          for attempt in 1 2 3; do
+            git pull --rebase --strategy-option=ours origin main && git push origin HEAD:main && break
+            test "$attempt" -lt 3
+          done
+          # GitHub starts no workflow for a push with this token.
+          gh workflow run publish-documentation.yml --ref main
