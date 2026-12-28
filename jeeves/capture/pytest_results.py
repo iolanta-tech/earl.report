@@ -1,60 +1,55 @@
-"""Add what a failed test returned to the EARL report of PyLD.
-
-Pytest loads this plugin in the container. The test harness adds an assertion without the reason of a failure.
-"""
+"""Write the results of PyLD's tests; Pytest loads this plugin in the container."""
 
 import json
-from collections.abc import Iterator
-from typing import Any
+import os
+from collections.abc import Generator
+from pathlib import Path
+from typing import Any, cast
 
 import pytest
+from pluggy import Result
 
-_LIMIT = 20000
+type _Hook = Generator[None, Result]
+# The report shows less than this.
+_LIMIT = 50000
+_KEY = pytest.StashKey[list[dict[str, str]]]()
 
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(
-    item: pytest.Item,  # noqa: WPS110 (the name that pytest gives)
+    item: pytest.Function,  # noqa: WPS110 (the name that pytest gives)
     call: pytest.CallInfo,
-) -> Iterator[None]:
-    """Before the harness adds the assertion of a failed test, prepare its report to add the reason too."""
-    report = getattr(item.config, "_earl_report", None)
-    if report is not None and call.when == "call":
-        report.__dict__.pop("add_assertion", None)
+) -> _Hook:
+    """Keep the result of a test, and the reason if it failed."""
+    finished = yield
+    outcome = finished.get_result().outcome
+    # A skipped test has no result.
+    if call.when == "call" and outcome != "skipped":
+        entry = cast(Any, item.funcargs["manifest_test"]).data
+        test_result = {"test": entry.get("id", entry.get("@id")), "outcome": outcome}
         if call.excinfo is not None:
-            report.add_assertion = _Addition(report, _reason(call.excinfo))
-    yield
+            test_result.update(_reason(call.excinfo))
+        item.config.stash.setdefault(_KEY, []).append(test_result)
 
 
-class _Addition:
-    """Add an assertion to a report, with the reason of its failure."""
-
-    def __init__(self, report: Any, reason: dict[str, str]) -> None:
-        self._add = report.add_assertion
-        self._assertions = report.report["subjectOf"]
-        self._reason = reason
-
-    def __call__(self, test: object, success: bool) -> None:
-        self._add(test, success)
-        self._assertions[-1]["earl:result"].update(self._reason)
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtestloop(session: pytest.Session) -> _Hook:
+    """Write the results after the last test, but not when something stops Pytest early."""
+    loop = yield
+    if loop.excinfo is None:
+        test_results = session.config.stash.get(_KEY, [])
+        Path(os.environ["RESULTS"]).write_text(json.dumps(test_results))
 
 
 def _reason(failure: pytest.ExceptionInfo) -> dict[str, str]:
     # An assertion that fails deeper than `runTest` is an error of the implementation.
     last = failure.traceback[-1]
     if last.name == "runTest" and failure.errisinstance(AssertionError):
-        return {"prov:value": _shorten(_to_text(last.frame.f_locals.get("result")))}
-    return {"earl:info": _shorten(failure.exconly())}
+        return {"output": _to_text(last.frame.f_locals.get("result"))[:_LIMIT]}
+    return {"error": failure.exconly()[:_LIMIT]}
 
 
 def _to_text(returned: object) -> str:
     if isinstance(returned, str):
         return returned
     return json.dumps(returned, indent=2, default=str)
-
-
-def _shorten(text: str) -> str:
-    if len(text) <= _LIMIT:
-        return text
-    start = text[:_LIMIT]
-    return f"{start}\n…"
