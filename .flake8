@@ -14,3 +14,5 @@ per-file-ignores =
     jeeves/__init__.py: WPS412
     # MkDocs-Macros finds `define_env` through the import in this file.
     docs_macros/__init__.py: WPS412
+    # Test data repeats the keys of a report, and its numbers are examples.
+    tests/*: WPS226, WPS432
