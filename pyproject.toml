@@ -9,21 +9,30 @@ dependencies = [
     "mkdocs-macros-sparqld>=0.3.3,<0.4",
     "mkdocs-material>=9,<10",
     "pyoxigraph>=0.5,<0.6",
+    "ruamel.yaml>=0.19,<0.20",
     "sh>=2,<3",
+    "sparqld>=0.1,<0.2",
 ]
 
 [project.optional-dependencies]
 dev = [
+    "pytest>=9,<10",
     "ruff>=0.9",
     "ty>=1.5,<2",
     "wemake-python-styleguide>=1.9,<2",
 ]
+
+[tool.pytest.ini_options]
+# The submodules have tests of their own.
+testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff.lint]
 extend-select = ["ANN001", "ANN002", "ANN003", "ANN201", "ANN202", "TID251"]
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 "subprocess" = { msg = "Use sh for external commands." }
+"yaml" = { msg = "Use ruamel.yaml: PyYAML reads YAML 1.1." }
 
 [tool.ty.environment]
 python-version = "3.13"
