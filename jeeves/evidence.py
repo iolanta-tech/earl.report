@@ -5,85 +5,66 @@ from collections.abc import Iterable
 from typing import cast
 
 import typer
-from pyoxigraph import (
-    DefaultGraph,
-    Literal,
-    NamedNode,
-    Quad,
-    QuerySolutions,
-    RdfFormat,
-    Store,
-)
+from pyoxigraph import NamedNode, Quad, Store
 
-_EARL = "http://www.w3.org/ns/earl#"
+from jeeves.results import RESULT_QUERY, check_results
+from jeeves.shown import RESULTS_KEY, shown_images, shown_sources
+from jeeves.site import read_page
+
 _TYPE = NamedNode("http://www.w3.org/1999/02/22-rdf-syntax-ns#type")
 # The site queries its own data and the reports together: other vocabularies could change its pages.
 _VOCABULARIES = (
-    _EARL,
+    "http://www.w3.org/ns/earl#",
     "http://purl.org/dc/terms/",
     "http://usefulinc.com/ns/doap#",
     "http://www.w3.org/ns/prov#",
     "http://xmlns.com/foaf/0.1/",
     "https://schema.org/",
 )
-# The test, the outcome and the date of a result.
-_RESULT_PATTERNS = (
-    re.compile(r"https://w3c\.github\.io/[\w./-]+#[\w.-]+", re.ASCII),
-    re.compile(rf"{re.escape(_EARL)}(passed|failed|cantTell|inapplicable|untested)"),
-    re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", re.ASCII),
-)
-_RESULT_QUERY = """
-PREFIX dc: <http://purl.org/dc/terms/>
-PREFIX earl: <http://www.w3.org/ns/earl#>
-SELECT ?test ?outcome ?date WHERE {
-  { ?assertion a earl:Assertion } UNION { ?assertion earl:test ?any }
-  OPTIONAL { ?assertion earl:test ?test }
-  OPTIONAL { ?assertion earl:result ?result . ?result earl:outcome ?outcome ; dc:date ?date }
-}
-"""
+_IMAGE = re.compile(r"[\w./-]+@sha256:[0-9a-f]{64}", re.ASCII)
 _SOURCE_QUERY = """
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX schema: <https://schema.org/>
-SELECT ?role ?commit WHERE {
+SELECT ?role ?repository ?commit WHERE {
   ?run prov:used ?source .
   ?source a schema:SoftwareSourceCode ; schema:name ?role ; schema:version ?commit .
+  OPTIONAL { ?source schema:codeRepository ?repository }
 }
 """
 
-type _Row = tuple[NamedNode | Literal | None, ...]
 
+def check_report(report: dict, page: str, expected_sources: list[tuple[str, str, str]]) -> None:
+    """Refuse a report that is not only about this run.
 
-def check_report(text: str, commits: dict[str, str]) -> None:
-    """Refuse a report that is not only about this run; `commits` has the commit of each source."""
-    graph = _parse(text)
+    The site reads the `page` of the report, and `sparqld` finds more in it than JSON-LD has: `$id`, for example.
+    An expected source has a role, a repository and a commit.
+    """
+    _check_keys(report)
+    graph = read_page(page)
     for quad in graph:
-        _check_place(quad)
+        _check_subject(quad)
         _check_term(quad)
 
-    sources = [_texts(row) for row in _select(graph, _SOURCE_QUERY)]
-    if sorted(sources) != sorted(commits.items()):
-        raise typer.BadParameter(f"The report names other sources than this run: {sources}")
-
-    test_results = [_texts(row) for row in _select(graph, _RESULT_QUERY)]
-    if not test_results:
-        raise typer.BadParameter("The report has no results.")
-    for test_result in test_results:
-        _check_result(test_result)
-
-
-def _parse(text: str) -> Store:
-    graph = Store()
-    try:
-        graph.load(text.encode(), format=RdfFormat.JSON_LD)
-    except (SyntaxError, ValueError) as error:
-        raise typer.BadParameter(f"The report is not JSON-LD: {error}") from None
-    return graph
+    # The page shows the sources as the report lists them, and a query finds them anywhere in it.
+    for sources in (_select(graph, _SOURCE_QUERY), shown_sources(report)):
+        if sorted(sources, key=repr) != sorted(expected_sources):
+            raise typer.BadParameter(f"The report names other sources than this run: {sources}")
+    images = shown_images(report)
+    if len(images) != 1 or not _IMAGE.fullmatch(images[0]):
+        raise typer.BadParameter(f"The report does not name one container image: {images}")
+    check_results(report, _select(graph, RESULT_QUERY))
 
 
-def _check_place(quad: Quad) -> None:
-    """Refuse data outside the main graph, which no later check reads, and data about the project itself."""
-    if quad.graph_name != DefaultGraph():
-        raise typer.BadParameter(f"The report has a named graph: {quad.graph_name}")
+def _check_keys(report: dict) -> None:
+    """Refuse the keys of MkDocs, which JSON-LD ignores: `template` is one of them."""
+    # The other keys of a report are keywords of JSON-LD or have a prefix.
+    keys = [key for key in report if not re.search("^@|:", key)]
+    if keys != [RESULTS_KEY]:
+        raise typer.BadParameter(f"The report has unexpected keys: {keys}")
+
+
+def _check_subject(quad: Quad) -> None:
+    """Refuse data about the project itself and its pages."""
     if isinstance(quad.subject, NamedNode) and not quad.subject.value.startswith("https://"):
         raise typer.BadParameter(f"The report describes an unexpected subject: {quad.subject}")
 
@@ -94,16 +75,11 @@ def _check_term(quad: Quad) -> None:
         raise typer.BadParameter(f"The report uses an unexpected term: {term}")
 
 
-def _select(graph: Store, query: str) -> Iterable[_Row]:
-    return cast(Iterable[_Row], cast(QuerySolutions, graph.query(query)))
-
-
-def _texts(row: _Row) -> tuple[str, ...]:
+def _select(graph: Store, query: str) -> list[tuple[str, ...]]:
     """Return the text of each term, which is empty for a missing or a blank one."""
-    return tuple(str(getattr(term, "value", "")) for term in row)
+    rows = cast(Iterable[Iterable[object]], graph.query(query))
+    return [tuple(map(_text, row)) for row in rows]
 
 
-def _check_result(test_result: tuple[str, ...]) -> None:
-    for pattern, text in zip(_RESULT_PATTERNS, test_result, strict=True):
-        if not pattern.fullmatch(text):
-            raise typer.BadParameter(f"The report has an unexpected result: {test_result}")
+def _text(term: object) -> str:
+    return str(getattr(term, "value", ""))
