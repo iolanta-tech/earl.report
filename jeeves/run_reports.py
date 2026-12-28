@@ -7,7 +7,8 @@ import typer
 from jeeves.checkout import commit_of, git
 from jeeves.project import PROJECT, SPECIFICATIONS, report_page
 from jeeves.registry import tested_specifications
-from jeeves.suite import Runner, run_suite
+from jeeves.runner import Runner
+from jeeves.suite import run_suite
 
 _MANIFEST = Path("tests", "manifest.jsonld")
 
