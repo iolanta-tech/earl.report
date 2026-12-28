@@ -6,7 +6,7 @@ from pathlib import PurePosixPath
 import pytest
 
 from docs_macros.history import Report
-from docs_macros.results import result_link
+from docs_macros.results import RESULT_TITLES, result_link
 
 type Numbers = tuple[int, int, int, int | None]
 
@@ -27,3 +27,11 @@ def test_result(numbers: Numbers, skipped: str, segments: str, texts: str) -> No
     link = result_link(report, skipped)
     assert ", ".join(re.findall("test-bar__([a-z]+)", link)) == segments
     assert ", ".join(re.findall(">([^<>]+)</span>", link)) == texts
+
+
+def test_unknown_skipped_title() -> None:
+    """Explain why an old report has no number of skipped tests."""
+    report = Report(_PATH, "runner", "2026-12-28", {}, 5, 0, 5, None)
+    link = result_link(report, "")
+    assert f'title="{RESULT_TITLES["unknown"]}">unknown skipped' in link
+    assert RESULT_TITLES["skipped"] not in link
