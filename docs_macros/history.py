@@ -5,7 +5,7 @@ from operator import attrgetter, itemgetter
 from pathlib import PurePosixPath
 from typing import NamedTuple
 
-_GRAPH_PREFIX = 'sparqld:reports/'
+_GRAPH_PREFIX = 'sparqld:'
 _NO_TEST = 'no test'
 
 type Rows = list[dict[str, str]]
