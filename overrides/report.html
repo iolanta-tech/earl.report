@@ -9,7 +9,7 @@
 
 {% macro outcome(assertion) -%}{% autoescape true %}
 {%- set name = assertion["earl:result"]["earl:outcome"] | replace("earl:", "") -%}
-{{- {"cantTell": "cannot tell"}.get(name, name) -}}
+{{- {"cantTell": "cannot tell", "untested": "skipped"}.get(name, name) -}}
 {% endautoescape %}{%- endmacro %}
 
 {# The name of a test on this page, such as `expand tdi13`. #}
@@ -21,30 +21,54 @@
 {{- test_name(assertion) | replace(" ", "-") | replace("#", "-") -}}
 {% endautoescape %}{% endmacro %}
 
+{# The tabs of Material: `number` makes their names unique on the page. #}
+{% macro failure_tabs(tabs, number) %}{% autoescape true %}
+<div class="tabbed-set tabbed-alternate" data-tabs="{{ number }}:{{ tabs | length }}">
+  {% for tab in tabs %}
+  <input{% if loop.first %} checked="checked"{% endif %} id="__tabbed_{{ number }}_{{ loop.index }}" name="__tabbed_{{ number }}" type="radio">
+  {%- endfor %}
+  <div class="tabbed-labels">
+    {%- for tab in tabs %}<label for="__tabbed_{{ number }}_{{ loop.index }}">{{ tab[0] }}</label>{% endfor -%}
+  </div>
+  <div class="tabbed-content">
+    {% for label, text, address in tabs %}
+    <div class="tabbed-block">
+      <pre><code>{{ text }}</code></pre>
+      {% if address %}<a href="{{ address }}">{{ address.split("/tests/")[-1] }}</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endautoescape %}{% endmacro %}
+
 {# A test that did not pass, with its description from the test suite if the report has one. #}
-{% macro failure(assertion, description, is_first) %}{% autoescape true %}
-<section class="failure"{% if is_first %} id="{{ anchor(assertion) }}"{% endif %}>
+{% macro failure(assertion, description, number, is_first) %}{% autoescape true %}
+{% set result = assertion["earl:result"] %}
+{% set options = description["jld:option"] or {} %}
+<section class="card failure"{% if is_first %} id="{{ anchor(assertion) }}"{% endif %}>
   <h3>
     <a class="test test--{{ outcome(assertion) | replace(' ', '-') }}" href="{{ description['dc:source'] or assertion['earl:test'] }}" title="The definition of this test">{{ test_name(assertion) }}</a>
     {{ description["mf:name"] }}
-    {% if assertion["earl:result"]["earl:outcome"] != "earl:failed" %}<small>{{ outcome(assertion) }}</small>{% endif %}
-    <a class="headerlink" href="#{{ anchor(assertion) }}" title="Link to this test">&para;</a>
+    {% if result["earl:outcome"] != "earl:failed" %}<small>{{ outcome(assertion) }}</small>{% endif %}
+    {% if is_first %}<a class="headerlink" href="#{{ anchor(assertion) }}" title="Link to this test">&para;</a>{% endif %}
   </h3>
   {% if description["dc:description"] %}<p>{{ description["dc:description"] }}</p>{% endif %}
-  {% set options = description["jld:option"] or {} %}
-  {% if description %}
   <ul class="failure__details">
     {% if options["jld:normative"] == false %}<li title="The specification does not require this">Not normative</li>{% endif %}
     {% if description["jld:requires"] %}<li>Optional feature: <code>{{ description["jld:requires"] }}</code></li>{% endif %}
-    {% for key, label in [("mf:action", "Input"), ("jld:context", "Context"), ("jld:frame", "Frame"), ("mf:result", "Expected result")] if description[key] %}
-    <li><a href="{{ description[key] }}">{{ label }}</a></li>
-    {% endfor %}
-    {% if description["jld:expectErrorCode"] %}<li>Expected error: <code>{{ description["jld:expectErrorCode"] }}</code></li>{% endif %}
     {% for key, setting in options.items() if key not in ("jld:normative", "jld:specVersion") %}
     <li><code>{{ key | replace("jld:", "") }}: {{ setting | tojson if setting is not string else setting }}</code></li>
     {% endfor %}
   </ul>
-  {% endif %}
+  {% set tabs = [] %}
+  {% for key, label in [("mf:action", "Input"), ("jld:context", "Context"), ("jld:frame", "Frame"), ("mf:result", "Expected result")] if description[key] and description[key]["prov:value"] is defined %}
+  {% set _ = tabs.append((label, description[key]["prov:value"], description[key]["@id"])) %}
+  {% endfor %}
+  {% if description["jld:expectErrorCode"] %}{% set _ = tabs.append(("Expected error", description["jld:expectErrorCode"], "")) %}{% endif %}
+  {# An empty text is a result too. #}
+  {% if result["prov:value"] is defined %}{% set _ = tabs.append(("Actual result", result["prov:value"], "")) %}
+  {% elif result["earl:info"] is defined %}{% set _ = tabs.append(("Actual result", result["earl:info"], "")) %}{% endif %}
+  {% if tabs %}{{ failure_tabs(tabs, number) }}{% endif %}
 </section>
 {% endautoescape %}{% endmacro %}
 
@@ -52,7 +76,7 @@
 <ul class="tests">
   {% for assertion in assertions %}
   {% set name = assertion["earl:test"].split("#")[-1] %}
-  <li><a class="test test--{{ outcome(assertion) | replace(' ', '-') }}" href="{% if assertion['earl:result']['earl:outcome'] == 'earl:passed' %}{{ assertion['earl:test'] }}{% else %}#{{ anchor(assertion) }}{% endif %}" title="{{ outcome(assertion) }}" aria-label="{{ name }}: {{ outcome(assertion) }}">{{ name }}</a></li>
+  <li><a class="test test--{{ outcome(assertion) | replace(' ', '-') }}" href="{% if assertion['earl:result']['earl:outcome'] in ('earl:passed', 'earl:untested') %}{{ assertion['earl:test'] }}{% else %}#{{ anchor(assertion) }}{% endif %}" title="{{ outcome(assertion) }}" aria-label="{{ name }}: {{ outcome(assertion) }}">{{ name }}</a></li>
   {% endfor %}
 </ul>
 {% endautoescape %}{% endmacro %}
@@ -67,15 +91,18 @@
 {% endif %}
 {% autoescape true %}
 {% set folders = page.url.split("/") %}
-{% set results = page.meta["subjectOf"] %}
+{% set all_results = page.meta["subjectOf"] %}
+{% set results = all_results | rejectattr("earl:result.earl:outcome", "equalto", "earl:untested") | list %}
+{% set skipped = all_results | length - results | length %}
 {% set others = results | rejectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list %}
 {% set passed = results | length - others | length %}
 {% set sources = page.meta["@included"][0]["prov:used"] %}
-{% set verdict = "passed" if not others else "partly" if passed else "failed" %}
+{% set verdict = "failed" if not passed else "partly" if others else "passed" %}
 <h1 class="report-title">
   <span>{% include "partials/pair.html" %}</span>
   <span class="verdict verdict--{{ verdict }}">{{ passed }} of {{ results | length }} tests passed</span>
-  {% set date = results[0]["earl:result"]["dc:date"] %}
+  {% if skipped %}<a class="skipped" href="#tests" title="Tests of the suite that did not run">{{ skipped }} skipped</a>{% endif %}
+  {% set date = all_results[0]["earl:result"]["dc:date"] %}
   <time datetime="{{ date }}" title="{{ date | replace('T', ' ') | replace('Z', ' UTC') }}">{{ date[:10] }}</time>
 </h1>
 
@@ -103,39 +130,45 @@
 </div>
 
 {% if others %}
-<h2 id="not-passed"><span class="twemoji">{% include ".icons/material/close-circle-outline.svg" %}</span> {{ others | length }} not passed</h2>
+<h2 id="failures"><span class="twemoji">{% include ".icons/material/close-circle-outline.svg" %}</span> Failures</h2>
 {# Two tests of a suite can have the same address. #}
 {% set addresses = [] %}
+<div class="grid failures">
 {% for assertion in others %}
-{{ failure(assertion, page.meta["@included"][1:] | selectattr("@id", "equalto", assertion["earl:test"]) | first or {}, assertion["earl:test"] not in addresses) }}
+{% set is_first = assertion["earl:test"] not in addresses %}
+{% set description = page.meta["@included"][1:] | selectattr("@id", "equalto", assertion["earl:test"]) | first if is_first else {} %}
+{{ failure(assertion, description or {}, loop.index, is_first) }}
 {% set _ = addresses.append(assertion["earl:test"]) %}
 {% endfor %}
+</div>
 {% endif %}
 
 <h2 id="tests"><span class="twemoji">{% include ".icons/material/clipboard-check-outline.svg" %}</span> All tests</h2>
 {% set suite = sources | selectattr("schema:name", "equalto", "Test suite") | first %}
 {% set files = suite["schema:codeRepository"]["@id"] ~ "/blob/" ~ suite["schema:version"] ~ "/tests/" %}
 {% set manifests = [] %}
-{% for assertion in results %}
+{% for assertion in all_results %}
 {% set manifest = assertion["earl:test"].split("#")[0] %}
 {% if manifest not in manifests %}{% set _ = manifests.append(manifest) %}{% endif %}
 {% endfor %}
 {% for manifest in manifests %}
 {% set group = [] %}
-{% for assertion in results if assertion["earl:test"].split("#")[0] == manifest %}{% set _ = group.append(assertion) %}{% endfor %}
+{% for assertion in all_results if assertion["earl:test"].split("#")[0] == manifest %}{% set _ = group.append(assertion) %}{% endfor %}
 {% set name = manifest.split("/")[-1] | replace("-manifest", "") %}
 {% set group_passed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list | length %}
 {% set group_failed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
-{% set group_other = group | length - group_passed - group_failed %}
+{% set group_skipped = group | selectattr("earl:result.earl:outcome", "equalto", "earl:untested") | list | length %}
+{% set group_run = group | length - group_skipped %}
+{% set group_other = group_run - group_passed - group_failed %}
 <details class="test-group" id="tests-{{ name }}">
 <summary>
   <h3><a href="{{ files }}{{ manifest.split('/')[-1] }}.jsonld" title="The manifest of these tests">{{ name or manifest }}</a></h3>
   <span class="test-bar" aria-hidden="true">
-    {% for state, count in [("passed", group_passed), ("other", group_other), ("failed", group_failed)] if count %}
+    {% for state, count in [("passed", group_passed), ("other", group_other), ("failed", group_failed), ("skipped", group_skipped)] if count %}
     <span class="test-bar__{{ state }}" style="flex-grow: {{ count }}"></span>
     {% endfor %}
   </span>
-  <small>{{ group_passed }} of {{ group | length }} passed{% if group_failed %} &middot; <strong>{{ group_failed }} failed</strong>{% endif %}{% if group_other %} &middot; {{ group_other }} other{% endif %}</small>
+  <small>{% if group_run %}{{ group_passed }} of {{ group_run }} passed{% endif %}{% if group_failed %} &middot; <strong>{{ group_failed }} failed</strong>{% endif %}{% if group_other %} &middot; {{ group_other }} other{% endif %}{% if group_skipped %}{% if group_run %} &middot; {% endif %}{{ group_skipped }} skipped{% endif %}</small>
 </summary>
 {{ tests(group) }}
 </details>
