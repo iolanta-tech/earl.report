@@ -4,7 +4,9 @@ from pathlib import Path
 
 import typer
 
+from jeeves.assertions import describe_assertor
 from jeeves.checkout import commit_of, git, repository_of
+from jeeves.project import PROJECT
 
 _RUN = "_:run"
 _TYPE = "@type"
@@ -32,6 +34,16 @@ def source(role: str, checkout: Path, *code: str) -> dict:
     return description
 
 
+def run_sources(image: str, implementation: Path, specification: Path) -> list[dict]:
+    """Describe everything that a run uses."""
+    return [
+        source("Implementation", implementation),
+        source("Test suite", specification),
+        source("Runner", PROJECT, "jeeves", "pyproject.toml"),
+        image_source(image),
+    ]
+
+
 def image_source(image: str) -> dict:
     """Describe the container image of the run by its digest."""
     return {
@@ -47,10 +59,15 @@ def record_run(report: dict, sources: list[dict]) -> None:
         "prov": "http://www.w3.org/ns/prov#",
         "schema": "https://schema.org/",
         "prov:wasGeneratedBy": {_TYPE: "@id"},
-        # The test code of the implementations writes the time too, but calls it a date.
         "xsd": "http://www.w3.org/2001/XMLSchema#",
         "dc:date": {_TYPE: "xsd:dateTime"},
     }
     for assertion in report["subjectOf"]:
         assertion["prov:wasGeneratedBy"] = _RUN
-    report["@included"] = [{"@id": _RUN, _TYPE: "prov:Activity", "prov:used": sources}]
+    run = {
+        "@id": _RUN,
+        _TYPE: "prov:Activity",
+        "prov:wasAssociatedWith": describe_assertor(),
+        "prov:used": sources,
+    }
+    report["@included"] = [run]
