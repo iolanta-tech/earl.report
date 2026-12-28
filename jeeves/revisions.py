@@ -7,6 +7,7 @@ import typer
 from jeeves.checkout import commit_of, git, repository_of
 
 _RUN = "_:run"
+_TYPE = "@type"
 
 
 def source(role: str, checkout: Path, *code: str) -> dict:
@@ -19,7 +20,7 @@ def source(role: str, checkout: Path, *code: str) -> dict:
         typer.echo(f"{role}: commit {commit} is on no known remote branch, so others may not find it.", err=True)
 
     description: dict = {
-        "@type": ["prov:Entity", "schema:SoftwareSourceCode"],
+        _TYPE: ["prov:Entity", "schema:SoftwareSourceCode"],
         "schema:name": role,
         "schema:version": f"{commit}-dirty" if changes else commit,
     }
@@ -31,13 +32,22 @@ def source(role: str, checkout: Path, *code: str) -> dict:
     return description
 
 
+def image_source(image: str) -> dict:
+    """Describe the container image of the run by its digest."""
+    return {
+        _TYPE: ["prov:Entity", "schema:SoftwareApplication"],
+        "schema:name": "Container image",
+        "schema:identifier": image,
+    }
+
+
 def record_run(report: dict, sources: list[dict]) -> None:
     """Add the run and its sources to the report, and link each assertion to the run."""
     report["@context"] |= {
         "prov": "http://www.w3.org/ns/prov#",
         "schema": "https://schema.org/",
-        "prov:wasGeneratedBy": {"@type": "@id"},
+        "prov:wasGeneratedBy": {_TYPE: "@id"},
     }
     for assertion in report["subjectOf"]:
         assertion["prov:wasGeneratedBy"] = _RUN
-    report["@included"] = [{"@id": _RUN, "@type": "prov:Activity", "prov:used": sources}]
+    report["@included"] = [{"@id": _RUN, _TYPE: "prov:Activity", "prov:used": sources}]
