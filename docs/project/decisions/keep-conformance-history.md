@@ -83,7 +83,7 @@ flowchart LR
 
 </div>
 
-- The push to `main` runs the tests with a read-only token. `j pyld` & `j jsonld-js`, the command of [:fontawesome-brands-github: `digitalbazaar/jsonld.js`](https://github.com/digitalbazaar/jsonld.js), run every specification in the frontmatter of `docs/<implementation>/index.md`, so CI names none. With `--skip-stored`, they skip the commits that already have a report. A pull request tests them again, because it can change the runner.
+- The push to `main` runs the tests with a read-only token. The command of an implementation, such as `j pyld`, runs every specification in the frontmatter of `docs/<implementation>/index.md`, so CI names none. With `--skip-stored`, it skips the commits that already have a report. A pull request tests them again, because it can change the runner.
 - A separate job checks the report as untrusted data, commits it to `main` as `docs/<implementation>/<specification>/<implementation commit>/<suite commit>.md` & starts the publication of the site. That file is both the evidence & its page: the frontmatter is the EARL report as [YAML-LD](https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/), rendered by `overrides/report.html`.
 - The site builds from those files with [SPARQL](https://www.w3.org/TR/sparql11-query/): the home page, Reports in the menu, shows a matrix of the latest run of each implementation (rows) against each specification (columns), & each implementation, specification & pair has a page with its history, such as [PyLD](/pyld/index.md). Both link to the report pages. Each report page ends with a Replay block: the exact commands for its commits.
 
@@ -92,8 +92,8 @@ Each report names the commit of this repository that ran it. That commit pins th
 ## :material-arrow-right-bold-outline: Consequences
 
 - Dependabot opens one pull request for each submodule, so neighbouring reports normally differ in one input.
-- At most ≈400 reports a year: an update of one of the two implementations or two specifications gives 2 runs, so at most 8 a week.
-- History starts with PyLD `c9a68bc` & jsonld.js `7a93609`.
+- At most ≈600 reports a year: an update of one of the three implementations gives 2 runs, & of one of the two specifications 3, so at most 12 a week.
+- History starts with PyLD `c9a68bc`, [:fontawesome-brands-github: `digitalbazaar/jsonld.js`](https://github.com/digitalbazaar/jsonld.js) `7a93609` & [:fontawesome-brands-github: `ruby-rdf/json-ld`](https://github.com/ruby-rdf/json-ld) `fe7a963`.
 - Only runs on `main` are stored: a pull request run names GitHub's temporary merge commit as the runner version, which others may not find later.
 - A push with `GITHUB_TOKEN` [starts no workflow](https://docs.github.com/en/actions/concepts/security/github_token), so the recording job starts the publication with `workflow_dispatch`.
 - The recording job loads the page with [:fontawesome-brands-github: `iolanta-tech/sparqld`](https://github.com/iolanta-tech/sparqld), exactly as the site does. It accepts only expected vocabularies, test addresses, outcomes & source commits, & refuses data outside the page's own graph or about the project itself, & page keys such as `template`. It cannot detect a forged result.
