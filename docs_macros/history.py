@@ -7,6 +7,10 @@ from typing import NamedTuple
 
 _GRAPH_PREFIX = 'sparqld:'
 _NO_TEST = 'no test'
+SKIPPED = 'untested'
+# Reports of these versions of the runner leave out the tests that did not run.
+_OLD_RUNNERS = ('bb3e652', 'e6488f5')
+_NOT_RUN = frozenset((_NO_TEST, SKIPPED))
 
 type Rows = list[dict[str, str]]
 type Pair = tuple[str, ...]
@@ -21,7 +25,10 @@ class Report(NamedTuple):
     time: str
     outcomes: dict[str, str]
     passed: int
+    # The tests that ran.
     total: int
+    # Nothing if the report leaves them out.
+    skipped: int | None
 
     @property
     def date(self) -> str:
@@ -48,11 +55,16 @@ def changed_tests(before: Report, after: Report) -> list[tuple[str, str, str]]:
         (test, before.outcomes.get(test, _NO_TEST), after.outcomes.get(test, _NO_TEST))
         for test in tests
     ]
-    return [pair for pair in pairs if pair[1] != pair[2]]
+    return [pair for pair in pairs if _is_changed(*pair[1:])]
+
+
+def _is_changed(before: str, after: str) -> bool:
+    return before != after and not _NOT_RUN.issuperset((before, after))
 
 
 def _report(rows: Rows) -> Report:
     outcomes = _outcomes(rows)
+    skipped = sum(names.count(SKIPPED) for names in outcomes.values())
     # A run starts with its first test.
     first = min(rows, key=itemgetter('date'))
     return Report(
@@ -61,7 +73,8 @@ def _report(rows: Rows) -> Report:
         time=first['date'],
         outcomes={test: _joined(names) for test, names in outcomes.items()},
         passed=sum(names.count('passed') for names in outcomes.values()),
-        total=len(rows),
+        total=len(rows) - skipped,
+        skipped=None if first['runner'].startswith(_OLD_RUNNERS) else skipped,
     )
 
 
