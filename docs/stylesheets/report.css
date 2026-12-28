@@ -80,9 +80,21 @@
   margin: 0;
 }
 
-/* On a narrow screen only the bar gets shorter. */
 .md-typeset .test-group :is(h3, small) {
   white-space: nowrap;
+}
+
+/* On a narrow screen the numbers are below the name and the bar. */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .test-group > summary {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .md-typeset .test-group small {
+    flex-basis: 100%;
+    white-space: normal;
+  }
 }
 
 /* The arrow of the group is before its name. */
