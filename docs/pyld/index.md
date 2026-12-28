@@ -1,6 +1,7 @@
 ---
 "@context":
   title: http://www.w3.org/2000/01/rdf-schema#label
+  icon: urn:earl-report:vocabulary:icon
   testedAgainst:
     "@id": urn:earl-report:vocabulary:testedAgainst
     "@type": "@id"
