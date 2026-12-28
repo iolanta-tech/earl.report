@@ -31,9 +31,16 @@ def _suite_file(address: str = "/tests/frame/0001-in.jsonld", text: object = "</
     return {"@id": f"{_FILES}{address}", "prov:value": text}
 
 
-def _describe(key: str = "mf:name", described: object = "<b>Name</b>") -> dict:
+def _describe(key: str = "dc:title", described: object = "<b>Name</b>") -> dict:
     source = f"{_FILES}/tests/frame-manifest.jsonld#L1"
-    return {"@id": _TEST, "dc:source": source, "mf:action": _suite_file(), key: described}
+    return {
+        "@id": _TEST,
+        "@type": "earl:TestCase",
+        "dc:title": "Name",
+        "dc:source": source,
+        "mf:action": _suite_file(),
+        key: described,
+    }
 
 
 def test_failed() -> None:
@@ -54,7 +61,8 @@ def test_passed() -> None:
     pytest.param(_describe("mf:action", _suite_file(text=["x"])), id="file without a text"),
     pytest.param(_describe("mf:action", _suite_file(text="x" * 100001)), id="file with a long text"),
     pytest.param(_describe("mf:action", f"{_FILES}/tests/x"), id="file as an address"),
-    pytest.param(_describe("dc:title", "x"), id="unknown key"),
+    pytest.param(_describe("mf:name", "x"), id="unknown key"),
+    pytest.param(_describe("dc:title", ["x"]), id="title that is not a text"),
     pytest.param(_describe("jld:option", "x"), id="options as a text"),
 ])
 def test_unexpected(description: dict) -> None:
