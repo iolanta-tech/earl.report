@@ -10,3 +10,6 @@
 [submodule "implementations/jsonld-js"]
 	path = implementations/jsonld-js
 	url = https://github.com/digitalbazaar/jsonld.js.git
+[submodule "implementations/ruby-json-ld"]
+	path = implementations/ruby-json-ld
+	url = https://github.com/ruby-rdf/json-ld.git
