@@ -51,7 +51,7 @@ class Matrix(NamedTuple):
         if addresses not in self.tested:
             return ''
         reports = self.histories.get((implementation, specification))
-        return _with_skipped(reports[-1]) if reports else ':question:{ title="No report yet" }'
+        return _newest_result(reports[-1]) if reports else ':question:{ title="No report yet" }'
 
     def _differences(self) -> Iterator[str]:
         """Name each specification whose implementations skip different numbers of tests."""
@@ -69,9 +69,8 @@ class Matrix(NamedTuple):
         }
 
 
-def _with_skipped(report: Report) -> str:
-    skipped = f'<br><small>{report.skipped} skipped</small>' if report.skipped else ''
-    return result_link(report) + skipped
+def _newest_result(report: Report) -> str:
+    return result_link(report, str(report.skipped or ''))
 
 
 def _line(*cells: str) -> str:
