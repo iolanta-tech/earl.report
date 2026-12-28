@@ -1,4 +1,4 @@
-name: Test PyLD
+name: Test implementations
 
 on:
   pull_request:
@@ -20,34 +20,50 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv run --extra dev j test
 
-  pyld:
-    name: PyLD
+  implementation:
+    name: ${{ matrix.label }}
     runs-on: ubuntu-latest
+    strategy:
+      # The other implementations can still get their reports.
+      fail-fast: false
+      matrix:
+        include:
+          - {name: pyld, label: PyLD}
+          - {name: jsonld-js, label: jsonld.js}
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: true
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
-      - run: uv run j pyld
+      - run: uv run j ${{ matrix.name }}
       - name: Check that the reports can be stored
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        run: uv run j record
+        run: uv run j record --implementation ${{ matrix.name }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pyld
+          name: ${{ matrix.name }}
           path: reports
           # A second attempt of this job replaces the reports of the first one.
           overwrite: true
 
-  # This job can write to the repository, so it must not run the code of PyLD.
+  # This job can write to the repository, so it must not run the code of an implementation.
   record:
     name: Record the reports
-    needs: [check, pyld]
+    needs: [check, implementation]
     # A report with failed tests is a result too.
     if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
+    strategy:
+      # The other implementations can still get their reports.
+      fail-fast: false
+      # Each job pushes to main.
+      max-parallel: 1
+      matrix:
+        include:
+          - {name: pyld, label: PyLD}
+          - {name: jsonld-js, label: jsonld.js}
     permissions:
       actions: write
       contents: write
@@ -58,15 +74,15 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
         with:
-          # The job that runs PyLD can write to the shared cache.
+          # The job that runs the implementation can write to the shared cache.
           enable-cache: false
       - uses: actions/download-artifact@v4
         with:
-          name: pyld
+          name: ${{ matrix.name }}
           path: reports
       - name: Check and store the reports
         id: store
-        run: uv run j record
+        run: uv run j record --implementation ${{ matrix.name }}
       - name: Commit the reports and publish the site
         # One report can be good when the other one is not.
         if: ${{ !cancelled() && steps.store.conclusion != 'skipped' }}
@@ -80,7 +96,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --message "Record the results of PyLD at \`$(git rev-parse --short HEAD:implementations/pyld)\`"
+          git commit --message "Record the results of ${{ matrix.label }} at \`$(git rev-parse --short HEAD:implementations/${{ matrix.name }})\`"
           gh auth setup-git
           # In a rebase, "ours" is main: a report that another run stored first stays.
           for attempt in 1 2 3; do
