@@ -1,0 +1,5 @@
+# The specifications that each implementation is tested against, by their addresses.
+SELECT ?implementation ?specification WHERE {
+  ?implementation <urn:earl-report:vocabulary:testedAgainst> ?specification .
+}
+ORDER BY ?implementation ?specification
