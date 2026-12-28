@@ -1,0 +1,6 @@
+# The name and the icon of each language, by the name of its platform in a report.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vocabulary: <urn:earl-report:vocabulary:>
+SELECT ?platform ?label ?icon WHERE {
+  ?language vocabulary:platform ?platform ; rdfs:label ?label ; vocabulary:icon ?icon .
+}
