@@ -1,0 +1,133 @@
+{#- The page of an EARL report: its frontmatter has the results, which come from the tested code. -#}
+{% extends "main.html" %}
+
+{% macro commit(source) %}{% autoescape true %}
+{% set repository = source["schema:codeRepository"]["@id"] %}
+<a href="{{ repository }}/commit/{{ source['schema:version'] }}">
+  <span class="twemoji">{% include ".icons/fontawesome/brands/github.svg" %}</span>
+  <code>{{ repository | replace("https://github.com/", "") }}</code> <code>{{ source["schema:version"][:7] }}</code></a>
+{% endautoescape %}{% endmacro %}
+
+{% macro outcome(assertion) %}{% autoescape true %}
+{%- set name = assertion["earl:result"]["earl:outcome"] | replace("earl:", "") -%}
+{{ {"cantTell": "cannot tell"}.get(name, name) }}
+{% endautoescape %}{%- endmacro %}
+
+{% macro tests(assertions) %}{% autoescape true %}
+<ul class="tests">
+  {% for assertion in assertions %}
+  {% set name = assertion["earl:test"].split("#")[-1] %}
+  <li><a class="test test--{{ outcome(assertion) | replace(' ', '-') }}" href="{{ assertion['earl:test'] }}" title="{{ outcome(assertion) }}" aria-label="{{ name }}: {{ outcome(assertion) }}">{{ name }}</a></li>
+  {% endfor %}
+</ul>
+{% endautoescape %}{% endmacro %}
+
+{% macro subject(folder) %}{% autoescape true %}
+{% for file in pages if file.url == folder ~ "/" %}<a href="{{ file.url | url }}">{{ file.page.title }}</a>{% endfor %}
+{% endautoescape %}{% endmacro %}
+
+{% block content %}
+{% include "partials/actions.html" %}
+{% autoescape true %}
+{% set folders = page.url.split("/") %}
+{% set results = page.meta["subjectOf"] %}
+{% set others = results | rejectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list %}
+{% set passed = results | length - others | length %}
+{% set sources = page.meta["@included"][0]["prov:used"] %}
+{% set verdict = "passed" if not others else "partly" if passed else "failed" %}
+<h1 class="report-title">
+  <span>{{ subject(folders[0]) }} against {{ subject(folders[1]) }}</span>
+  <span class="verdict verdict--{{ verdict }}">{{ passed }} of {{ results | length }} tests passed</span>
+</h1>
+
+{% if others %}
+<h2 id="not-passed"><span class="twemoji">{% include ".icons/material/close-circle-outline.svg" %}</span> Not passed</h2>
+<ul>
+  {% for assertion in others %}
+  <li><a class="test test--{{ outcome(assertion) | replace(' ', '-') }}" href="{{ assertion['earl:test'] }}">{{ assertion["earl:test"].split("/")[-1] | replace("-manifest#", " ") }}: {{ outcome(assertion) }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2 id="versions"><span class="twemoji">{% include ".icons/material/source-commit.svg" %}</span> Exact versions</h2>
+<table>
+  <tr>
+    <th scope="row">Tested on</th>
+    <td><span class="twemoji">{% include ".icons/material/calendar.svg" %}</span> {{ results[0]["earl:result"]["dc:date"][:10] }}</td>
+  </tr>
+  {% for source in sources %}
+  <tr>
+    {% if source["schema:name"] == "Implementation" %}
+    <th scope="row">{{ subject(folders[0]) }}</th>
+    <td>{{ commit(source) }} on {{ source["schema:runtimePlatform"] }}</td>
+    {% elif source["schema:name"] == "Test suite" %}
+    <th scope="row">Tests of {{ subject(folders[1]) }}</th>
+    <td>{{ commit(source) }}</td>
+    {% elif source["schema:name"] == "Runner" %}
+    <th scope="row"><span title="The code of this site that started the tests and wrote the report">Test runner</span></th>
+    <td>{{ commit(source) }}</td>
+    {% else %}
+    {% set image, digest = source["schema:identifier"].split("@sha256:") %}
+    <th scope="row"><span title="The isolated environment that the tests ran in">Container image</span></th>
+    <td><span class="twemoji">{% include ".icons/fontawesome/brands/docker.svg" %}</span>
+      <code title="{{ source['schema:identifier'] }}">{{ image }}@sha256:{{ digest[:7] }}</code></td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>
+
+<h2 id="tests"><span class="twemoji">{% include ".icons/material/clipboard-check-outline.svg" %}</span> All tests</h2>
+<p>Each test checks one behaviour that {{ subject(folders[1]) }} describes. Select a test to read its definition.</p>
+{% set manifests = [] %}
+{% for assertion in results %}
+{% set manifest = assertion["earl:test"].split("#")[0] %}
+{% if manifest not in manifests %}{% set _ = manifests.append(manifest) %}{% endif %}
+{% endfor %}
+{% for manifest in manifests %}
+{% set group = [] %}
+{% for assertion in results if assertion["earl:test"].split("#")[0] == manifest %}{% set _ = group.append(assertion) %}{% endfor %}
+{% set name = manifest.split("/")[-1] | replace("-manifest", "") %}
+{% set group_passed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list | length %}
+{% set group_failed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
+<h3 id="{{ name }}" class="test-group">
+  <span>{{ name }}</span>
+  <span class="test-bar" aria-hidden="true">
+    <span class="test-bar__passed" style="flex-grow: {{ group_passed }}"></span>
+    <span class="test-bar__other" style="flex-grow: {{ group | length - group_passed - group_failed }}"></span>
+    <span class="test-bar__failed" style="flex-grow: {{ group_failed }}"></span>
+  </span>
+  <small>{{ group_passed }} of {{ group | length }} passed</small>
+</h3>
+{{ tests(group) }}
+{% endfor %}
+
+{% set runner = sources | selectattr("schema:name", "equalto", "Runner") | first %}
+{% set runner_address = runner["schema:codeRepository"]["@id"] %}
+{# These commits have an older command, which writes the report to its output. #}
+{% set is_old = runner["schema:version"][:7] in ("e6488f5", "bb3e652") %}
+<details class="example" id="replay">
+  <summary>Replay</summary>
+  <p>
+    You need <a href="https://git-scm.com/"><span class="twemoji">{% include ".icons/simple/git.svg" %}</span> Git</a>,
+    <a href="https://docs.docker.com/get-started/get-docker/"><span class="twemoji">{% include ".icons/fontawesome/brands/docker.svg" %}</span> Docker</a> &amp;
+    <a href="https://docs.astral.sh/uv/"><span class="twemoji">{% include ".icons/simple/uv.svg" %}</span> uv</a>.
+    These commands run the same tests on the commits of this report:
+  </p>
+  <div class="highlight"><pre><code>git clone {{ runner_address }}.git
+cd {{ runner_address.split("/")[-1] }}
+git checkout {{ runner["schema:version"] }}
+git submodule update --init implementations/{{ folders[0] }} specifications/{{ folders[1] }}
+uv run j {{ folders[0] }} --specification specifications/{{ folders[1] }}{% if is_old %} &gt; report.json{% else %}
+uv run j record --specification specifications/{{ folders[1] }}{% endif %}
+</code></pre></div>
+  {% if others %}
+  <p><code>j {{ folders[0] }}</code> ends with an error because some tests do not pass. The report is still complete.</p>
+  {% endif %}
+  {% if is_old %}
+  <p>The new report is in <code>report.json</code>, because this version could not write a page yet.</p>
+  {% else %}
+  <p>The last command writes your own copy of this page: <code>docs/{{ page.file.src_uri }}</code>. Only its dates differ if the results are the same.</p>
+  {% endif %}
+</details>
+{% endautoescape %}
+{% endblock %}
