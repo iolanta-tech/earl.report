@@ -1,0 +1,78 @@
+"""Collect the results of the stored EARL reports."""
+
+from collections import defaultdict
+from operator import attrgetter, itemgetter
+from pathlib import PurePosixPath
+from typing import NamedTuple
+
+_GRAPH_PREFIX = 'sparqld:reports/'
+_NO_TEST = 'no test'
+
+type Rows = list[dict[str, str]]
+type Pair = tuple[str, ...]
+type Histories = dict[Pair, list[Report]]
+
+
+class Report(NamedTuple):
+    """One stored report; its path names the pair of commits."""
+
+    path: PurePosixPath
+    runner: str
+    time: str
+    outcomes: dict[str, str]
+    passed: int
+    total: int
+
+    @property
+    def date(self) -> str:
+        """Return the day of the run."""
+        return self.time.partition('T')[0]
+
+
+def read_histories(rows: Rows) -> Histories:
+    """Return the reports, the oldest first, by the names of the implementation and the test suite."""
+    rows_by_graph = defaultdict(list)
+    for row in rows:
+        rows_by_graph[row['report']].append(row)
+
+    histories = defaultdict(list)
+    for report in sorted(map(_report, rows_by_graph.values()), key=attrgetter('time')):
+        histories[report.path.parts[:2]].append(report)
+    return dict(sorted(histories.items()))
+
+
+def changed_tests(before: Report, after: Report) -> list[tuple[str, str, str]]:
+    """Return the address and both outcomes of each test with a new outcome."""
+    tests = sorted(before.outcomes.keys() | after.outcomes.keys())
+    pairs = [
+        (test, before.outcomes.get(test, _NO_TEST), after.outcomes.get(test, _NO_TEST))
+        for test in tests
+    ]
+    return [pair for pair in pairs if pair[1] != pair[2]]
+
+
+def _report(rows: Rows) -> Report:
+    outcomes = _outcomes(rows)
+    # A run starts with its first test.
+    first = min(rows, key=itemgetter('date'))
+    return Report(
+        path=PurePosixPath(first['report'].removeprefix(_GRAPH_PREFIX)),
+        runner=first['runner'],
+        time=first['date'],
+        outcomes={test: _joined(names) for test, names in outcomes.items()},
+        passed=sum(names.count('passed') for names in outcomes.values()),
+        total=len(rows),
+    )
+
+
+def _outcomes(rows: Rows) -> dict[str, list[str]]:
+    """Return the outcomes by test address, because two tests of a suite can have the same address."""
+    outcomes = defaultdict(list)
+    for row in rows:
+        name = row['outcome'].rpartition('#')[-1]
+        outcomes[row['test']].append(name)
+    return outcomes
+
+
+def _joined(names: list[str]) -> str:
+    return ', '.join(sorted(names))
