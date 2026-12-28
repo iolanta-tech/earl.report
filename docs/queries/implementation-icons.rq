@@ -1,4 +1,5 @@
 # The icon of each implementation, as Material for MkDocs names it, by the address of the implementation.
-SELECT ?implementation ?icon WHERE {
-  ?implementation <urn:earl-report:vocabulary:icon> ?icon .
+PREFIX vocabulary: <urn:earl-report:vocabulary:>
+SELECT DISTINCT ?implementation ?icon WHERE {
+  ?implementation vocabulary:icon ?icon ; vocabulary:testedAgainst ?specification .
 }
