@@ -1,0 +1,13 @@
+# Each result of each stored report. The name of a graph is the path of its report.
+PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX earl: <http://www.w3.org/ns/earl#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <https://schema.org/>
+SELECT ?report ?runner ?date ?test ?outcome WHERE {
+  GRAPH ?report {
+    ?run prov:used ?source .
+    ?source a schema:SoftwareSourceCode ; schema:name "Runner" ; schema:version ?runner .
+    ?assertion prov:wasGeneratedBy ?run ; earl:test ?test ; earl:result ?result .
+    ?result earl:outcome ?outcome ; dc:date ?date .
+  }
+}
