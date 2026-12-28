@@ -7,6 +7,7 @@ from jeeves.linting import lint
 from jeeves.pyld import pyld
 from jeeves.record import record
 from jeeves.ruby_json_ld import ruby_json_ld
+from jeeves.sophia_rs import sophia_rs
 from jeeves.testing import test
 
-__all__ = ("build", "check", "jsonld_js", "lint", "pyld", "record", "ruby_json_ld", "serve", "test")
+__all__ = ("build", "check", "jsonld_js", "lint", "pyld", "record", "ruby_json_ld", "serve", "sophia_rs", "test")
