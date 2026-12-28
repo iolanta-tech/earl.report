@@ -27,6 +27,8 @@ _PROCESS = "https://vocab.methodandstructure.com/process-model#"
 _GOAL = "urn:earl-report:goal"
 _TEST_ADDRESS = "https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0001"
 
+_CODE = "{{ 7 * 7 }}"
+
 _KEYS = "unexpected keys"
 _SUBJECT = "unexpected subject"
 _TERM = "unexpected term"
@@ -46,7 +48,7 @@ def _check(changes: Changes) -> None:
     pytest.param({}, id="unchanged"),
     pytest.param({_OUTCOME: "earl:failed"}, id="failed test"),
     pytest.param({_DATE: "2026-01-01T00:00:00Z"}, id="old date"),
-    pytest.param({("doap:name",): "{{ 7 * 7 }}"}, id="template code as a text"),
+    pytest.param({("doap:name",): _CODE, ("dc:title",): _CODE}, id="template code as a text"),
     pytest.param({_EXTRA: "x\n---\ny"}, id="end of the frontmatter in a text"),
     pytest.param({("@context", "title"): "@type"}, id="title as a type"),
 ])
