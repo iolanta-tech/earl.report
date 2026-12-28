@@ -21,15 +21,19 @@ def _check(description: object, outcome: str = "earl:failed") -> None:
         _OUTCOME: outcome,
         ("@context", "mf"): _NAMESPACE,
         ("@context", "jld"): _SUITE_NAMESPACE,
-        ("@context", "mf:action"): {"@type": "@id"},
         _PLACE: description,
     }
     report = changed_report(changes)
     check_report(report, render_page(report, "PyLD 1 against JSON-LD Framing 2"), SOURCES)
 
 
-def _describe(key: str = "mf:name", text: str = "<b>Name</b>") -> dict:
-    return {"@id": _TEST, "mf:action": f"{_FILES}/tests/frame/0001-in.jsonld", key: text}
+def _suite_file(address: str = "/tests/frame/0001-in.jsonld", text: object = "</code>") -> dict:
+    return {"@id": f"{_FILES}{address}", "prov:value": text}
+
+
+def _describe(key: str = "mf:name", described: object = "<b>Name</b>") -> dict:
+    source = f"{_FILES}/tests/frame-manifest.jsonld#L1"
+    return {"@id": _TEST, "dc:source": source, "mf:action": _suite_file(), key: described}
 
 
 def test_failed() -> None:
@@ -45,8 +49,11 @@ def test_passed() -> None:
 
 @pytest.mark.parametrize("description", [
     pytest.param(_describe("@id", "https://w3c.github.io/x#y"), id="unknown test"),
-    pytest.param(_describe("mf:action", "https://example.org/tests/x"), id="another site"),
-    pytest.param(_describe("mf:action", f"{_FILES}/tests/../../x"), id="folder outside the suite"),
+    pytest.param(_describe("dc:source", "https://example.org/tests/x"), id="another site"),
+    pytest.param(_describe("mf:action", _suite_file("/tests/../../x")), id="folder outside the suite"),
+    pytest.param(_describe("mf:action", _suite_file(text=["x"])), id="file without a text"),
+    pytest.param(_describe("mf:action", _suite_file(text="x" * 100001)), id="file with a long text"),
+    pytest.param(_describe("mf:action", f"{_FILES}/tests/x"), id="file as an address"),
     pytest.param(_describe("dc:title", "x"), id="unknown key"),
     pytest.param(_describe("jld:option", "x"), id="options as a text"),
 ])
