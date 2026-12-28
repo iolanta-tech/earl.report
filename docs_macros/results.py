@@ -1,23 +1,50 @@
 """Show the result of a run."""
 
+from collections.abc import Iterator
+from typing import NamedTuple
+
 from docs_macros.history import Report
 
 
-def result_link(report: Report) -> str:
-    """Return the number of passed tests, with an icon and a link to the report.
+class _Part(NamedTuple):
+    """All tests of a run with one kind of result."""
 
-    `report.css` gives the table cell the color of its class.
+    kind: str
+    number: int
+    text: str
+
+
+def result_link(report: Report, skipped: str) -> str:
+    """Return a bar with a part for each kind of result, and their numbers, with a link to the report.
+
+    The number of skipped tests is a text, because it can have the difference from the run before.
     """
-    icon, name, meaning = _verdict(report)
-    tooltip = f'{meaning} (tested on {report.date})'
-    text = f':{icon}:{{ title="{tooltip}" }} {report.passed} of {report.total}'
-    return f'[{text}](/{report.path}){{ .result--{name} }}'
+    parts = list(_parts(report, skipped))
+    segments = ''.join(map(_segment, parts))
+    numbers = ' '.join(map(_number, parts))
+    text = f'<span class="test-bar" aria-hidden="true">{segments}</span>{numbers}'
+    return f'[{text}](/{report.path}){{ .result title="Tested on {report.date}" }}'
 
 
-def _verdict(report: Report) -> tuple[str, str, str]:
-    """Return the icon of a result, the name of its color and its meaning."""
-    if not report.passed:
-        return 'x', 'failed', 'No test passed'
-    if report.passed == report.total:
-        return 'white_check_mark', 'passed', 'All tests passed'
-    return 'warning', 'partly', 'Some tests did not pass'
+def _parts(report: Report, skipped: str) -> Iterator[_Part]:
+    # A report where no test passed says so.
+    yield _Part('passed', report.passed, str(report.passed))
+    other = report.total - report.passed - report.failed
+    for kind, number in (('failed', report.failed), ('other', other)):
+        if number:
+            yield _Part(kind, number, str(number))
+    if report.skipped is None:
+        # An older report does not have these tests.
+        yield _Part('skipped', 0, 'unknown')
+    elif skipped:
+        yield _Part('skipped', report.skipped or 0, skipped)
+
+
+def _segment(part: _Part) -> str:
+    if not part.number:
+        return ''
+    return f'<span class="test-bar__{part.kind}" style="flex-grow: {part.number}"></span>'
+
+
+def _number(part: _Part) -> str:
+    return f'<span class="result__number result__number--{part.kind}">{part.text} {part.kind}</span>'
