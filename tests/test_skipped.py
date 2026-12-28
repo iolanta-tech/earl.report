@@ -25,7 +25,7 @@ def specification(tmp_path: Path) -> Path:
     """Return a suite whose last two tests have the same address."""
     tests = tmp_path / "tests"
     tests.mkdir()
-    entries = [{"@id": name} for name in ("#t1", "#t2", "#t3", "#t3")]
+    entries = [{"@id": name, "name": name} for name in ("#t1", "#t2", "#t3", "#t3")]
     _write_manifest(tests / "manifest.jsonld", sequence=["frame-manifest.jsonld"])
     _write_manifest(tests / "frame-manifest.jsonld", baseIri=_BASE, sequence=entries)
     return tmp_path
