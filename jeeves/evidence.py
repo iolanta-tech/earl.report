@@ -9,6 +9,7 @@ from pyoxigraph import Store
 
 from jeeves.conformance import check_conformance
 from jeeves.descriptions import check_descriptions
+from jeeves.platforms import check_platforms
 from jeeves.results import RESULT_QUERY, check_results
 from jeeves.shown import RESULTS_KEY, shown_images, shown_sources
 from jeeves.site import read_page
@@ -48,6 +49,7 @@ def check_report(report: dict, page: str, expected_sources: Sequence[tuple[str, 
     images = shown_images(report)
     if len(images) != 1 or not _IMAGE.fullmatch(images[0]):
         raise typer.BadParameter(f"The report does not name one container image: {images}")
+    check_platforms(report)
     check_results(report, _select(graph, RESULT_QUERY))
     _check_descriptions(report, expected_sources)
     check_conformance(graph)
