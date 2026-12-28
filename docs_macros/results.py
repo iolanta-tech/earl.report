@@ -8,14 +8,16 @@ def result_link(report: Report) -> str:
 
     `report.css` gives the table cell the color of its class.
     """
-    icon, name = _verdict(report)
-    text = f':{icon}:{{ title="Tested on {report.date}" }} {report.passed} of {report.total}'
+    icon, name, meaning = _verdict(report)
+    tooltip = f'{meaning} (tested on {report.date})'
+    text = f':{icon}:{{ title="{tooltip}" }} {report.passed} of {report.total}'
     return f'[{text}](/{report.path}){{ .result--{name} }}'
 
 
-def _verdict(report: Report) -> tuple[str, str]:
+def _verdict(report: Report) -> tuple[str, str, str]:
+    """Return the icon of a result, the name of its color and its meaning."""
     if report.passed == report.total:
-        return 'white_check_mark', 'passed'
+        return 'white_check_mark', 'passed', 'All tests passed'
     if report.passed:
-        return 'warning', 'partly'
-    return 'x', 'failed'
+        return 'warning', 'partly', 'Some tests did not pass'
+    return 'x', 'failed', 'No test passed'
