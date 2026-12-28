@@ -8,6 +8,7 @@ import typer
 
 from jeeves.checkout import git
 from jeeves.container import Container, run
+from jeeves.manifest import describe_tests
 from jeeves.project import PROJECT
 from jeeves.revisions import image_source, record_run, source
 
@@ -31,8 +32,8 @@ class Runner(NamedTuple):
     variables: dict[str, str]
 
 
-def run_suite(runner: Runner, implementation: Path, specification: Path) -> tuple[str, int]:
-    """Return the EARL report of an implementation, which names the sources, and the exit code of its tests."""
+def run_suite(runner: Runner, implementation: Path, specification: Path) -> str:
+    """Return the EARL report of an implementation, which names the sources."""
     sources = _sources(runner, implementation, specification)
     output, exit_code = run(_container(runner, implementation, specification), runner.script)
     if exit_code not in _FINISHED:
@@ -41,9 +42,10 @@ def run_suite(runner: Runner, implementation: Path, specification: Path) -> tupl
     # The first line is the version of the language.
     lines = output.partition("\n")
     sources[0]["schema:runtimePlatform"] = lines[0]
-    report = _parse_report(runner.label, lines[-1], exit_code)
+    report = _parse_report(runner.label, lines[-1])
     record_run(report, sources)
-    return _dump(runner.label, report), exit_code
+    describe_tests(report, specification, sources[1])
+    return _dump(runner.label, report)
 
 
 def _dump(label: str, report: dict) -> str:
@@ -67,19 +69,19 @@ def _container(runner: Runner, implementation: Path, specification: Path) -> Con
     )
 
 
-def _parse_report(label: str, text: str, exit_code: int) -> dict:
-    """Return a report with results, or stop with the exit code of the tests."""
+def _parse_report(label: str, text: str) -> dict:
+    """Return a report with results, or stop."""
     if not text.strip():
         typer.echo(f"{label} did not produce an EARL report.", err=True)
-        raise typer.Exit(exit_code or 1)
+        raise typer.Exit(1)
     try:
         report = json.loads(text)
     except (json.JSONDecodeError, RecursionError):
         typer.echo(f"{label} produced a report that is not JSON.", err=True)
-        raise typer.Exit(exit_code or 1) from None
+        raise typer.Exit(1) from None
     if not _has_results(report):
         typer.echo(f"{label} produced an EARL report without results.", err=True)
-        raise typer.Exit(exit_code or 1)
+        raise typer.Exit(1)
     return report
 
 
