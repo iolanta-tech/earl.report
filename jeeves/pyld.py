@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from jeeves.project import IMPLEMENTATIONS, RUN_REPORTS
+from jeeves.project import CAPTURE, IMPLEMENTATIONS, RUN_REPORTS
 from jeeves.run_reports import write_reports
 from jeeves.suite import Runner
 
@@ -14,8 +14,10 @@ cd /tmp/implementation
 uv sync --quiet --locked --no-default-groups --group test >&2
 uv run --no-sync python -c \\
     'import platform; print(platform.python_implementation(), platform.python_version())'
+mkdir /tmp/capture
+printf "%s" "$CAPTURE" > /tmp/capture/pytest_results.py
 exit_code=0
-uv run --no-sync python -m pytest tests/test_manifests.py \\
+PYTHONPATH=/tmp/capture uv run --no-sync python -m pytest -p pytest_results tests/test_manifests.py \\
     --tests=/tmp/specification/tests/manifest.jsonld --earl=/tmp/report.jsonld >&2 || exit_code=$?
 test ! -f /tmp/report.jsonld || cat /tmp/report.jsonld
 exit $exit_code
@@ -28,6 +30,7 @@ _RUNNER = Runner(
     image="ghcr.io/astral-sh/uv@sha256:c6596cb2d83b5631eadfed47fc0e764ff04410627982464a773739d93a8a23a6",
     script=_SCRIPT,
     variables={"UV_PYTHON": "/usr/local/bin/python"},
+    capture=CAPTURE / "pytest_results.py",
 )
 
 
