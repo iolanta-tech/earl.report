@@ -21,7 +21,7 @@ _CHANGES = (
 
 
 def _stored(skipped: int | None, **outcomes: str) -> Report:
-    return Report(PurePosixPath("report.md"), "runner", "2026-12-28T00:00:00Z", outcomes, 1, 1, skipped)
+    return Report(PurePosixPath("report.md"), "runner", "2026-12-28T00:00:00Z", outcomes, 1, 0, 1, skipped)
 
 
 def test_changed_tests() -> None:
