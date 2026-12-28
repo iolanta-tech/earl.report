@@ -13,13 +13,14 @@ from jeeves.registry import Repositories
 
 _HEADER = (
     (
-        '| Date :material-arrow-down:{ title="The newest run is first" } | Passed tests '
-        '| <span title="Tests of the suite that did not run, and the difference from the run before">Skipped tests</span> '
+        '| Date :material-arrow-down:{ title="The newest run is first" } '
+        '| <span title="A skipped test is in the suite but did not run. Its number can show the difference '
+        'from the run before.">Results</span> '
         '| Implementation commit | Test suite commit '
         '| <span title="The code of this site that ran the tests">Test runner</span> '
         '| <span title="Tests with another result than in the run before">Changed results</span> |'
     ),
-    '|---|---|---|---|---|---|---|',
+    '|---|---|---|---|---|---|',
 )
 
 
@@ -63,8 +64,7 @@ class History(NamedTuple):
 def _row(implementation: str, suite: str, report: Report, skipped: str, change: str) -> str:
     cells = ' | '.join((
         report.date,
-        result_link(report),
-        skipped,
+        result_link(report, skipped),
         commit_link(implementation, report.path.parts[2]),
         commit_link(suite, report.path.stem),
         commit_link(OWN_REPOSITORY, report.runner),
