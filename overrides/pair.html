@@ -1,0 +1,10 @@
+{#- The page of an implementation against a specification: its address names both of them. -#}
+{% extends "main.html" %}
+
+{% block content %}
+{% set folders = page.url.split("/") %}
+{% set macros = config.plugins["macros"].macros %}
+{% include "partials/actions.html" %}
+<h1>{% include "partials/pair.html" %}</h1>
+{{ macros.render_markdown(macros.report_history(folders[0], folders[1]), page, pages, config) }}
+{% endblock %}
