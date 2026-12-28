@@ -5,6 +5,7 @@ from pathlib import Path
 from mkdocs_macros.plugin import MacrosPlugin
 
 from docs_macros.adr import adr_metadata
+from docs_macros.fragment import render_markdown
 from docs_macros.history import Histories, read_histories
 from docs_macros.matrix import Matrix
 from docs_macros.runs import History
@@ -55,5 +56,6 @@ def define_env(env: MacrosPlugin) -> None:
     """Register the macros with mkdocs-macros-plugin."""
     reports = ReportMacros(env)
     env.macro(adr_metadata)
+    env.macro(render_markdown)
     env.macro(reports.report_history)
     env.macro(reports.report_matrix)
