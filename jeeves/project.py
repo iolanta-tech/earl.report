@@ -3,6 +3,7 @@
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-JSON_LD_API = PROJECT / "specifications" / "json-ld-api"
+SPECIFICATIONS = PROJECT / "specifications"
 PYLD = PROJECT / "implementations" / "pyld"
-REPORTS = PROJECT / "docs" / "reports"
+DOCUMENTATION = PROJECT / "docs"
+RUN_REPORTS = PROJECT / "reports"
