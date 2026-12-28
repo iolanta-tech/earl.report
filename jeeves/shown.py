@@ -2,6 +2,7 @@
 
 EARL = "http://www.w3.org/ns/earl#"
 RESULTS_KEY = "subjectOf"
+INCLUDED = "@included"
 _UNEXPECTED_FORM = (AttributeError, KeyError, TypeError, ValueError)
 
 
@@ -38,8 +39,8 @@ def _shown_result(assertion: dict) -> tuple[str, ...]:
 
 
 def _used_by_run(report: dict) -> list[dict]:
-    # The descriptions of tests follow the run.
-    run, *others = report["@included"]
+    # The descriptions of tests, modes and outcomes follow the run.
+    run, *others = report[INCLUDED]
     if any("prov:used" in other for other in others):
         raise ValueError("The page shows only one run.")
     return run["prov:used"]
