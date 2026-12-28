@@ -12,6 +12,7 @@ from jeeves.manifest import describe_tests
 from jeeves.project import PROJECT
 from jeeves.revisions import image_source, record_run, source
 from jeeves.skipped import add_skipped
+from jeeves.titles import add_titles
 
 # A script ends with 0 when all tests pass, and with 1 when some tests fail.
 _FINISHED = (0, 1)
@@ -49,6 +50,7 @@ def run_suite(runner: Runner, implementation: Path, specification: Path) -> str:
     add_skipped(report, specification)
     record_run(report, sources)
     describe_tests(report, specification, sources[1])
+    add_titles(report, specification)
     return _dump(runner.label, report)
 
 
