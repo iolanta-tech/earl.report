@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from jeeves.project import IMPLEMENTATIONS, RUN_REPORTS
+from jeeves.project import CAPTURE, IMPLEMENTATIONS, RUN_REPORTS
 from jeeves.run_reports import write_reports
 from jeeves.suite import Runner
 
@@ -29,8 +29,9 @@ done
 rm -r "test-suites/$SPECIFICATION"
 ln -s /tmp/specification "test-suites/$SPECIFICATION"
 node --print '`Node.js ${process.versions.node}`'
+printf "%s" "$CAPTURE" > /tmp/capture.cjs
 failures=0
-NODE_ENV=test EARL=/tmp/report.jsonld TEST_ENV=version npx --no-install mocha --delay --timeout 30000 \
+NODE_ENV=test EARL=/tmp/report.jsonld TEST_ENV=version npx --no-install mocha --require /tmp/capture.cjs --delay --timeout 30000 \
     --check-leaks --reporter dot \
     --grep '^(jsonld\.js jsonld\.js common|Writing EARL report|cleanup) ' tests/test-node.js >&2 || failures=$?
 test -f /tmp/report.jsonld || exit 2
@@ -50,6 +51,7 @@ _RUNNER = Runner(
     image="docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
     script=_SCRIPT,
     variables={},
+    capture=CAPTURE / "mocha_results.cjs",
 )
 
 
