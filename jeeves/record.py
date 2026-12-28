@@ -2,19 +2,20 @@
 
 import json
 from pathlib import Path
+from typing import Annotated
 
 import typer
 
 from jeeves.checkout import commit_of, git, repository_of
 from jeeves.evidence import check_report
 from jeeves.page import Source, render_page, render_title
-from jeeves.project import DOCUMENTATION, PROJECT, PYLD, RUN_REPORTS
+from jeeves.project import DOCUMENTATION, PROJECT, RUN_REPORTS
 from jeeves.registry import read_labels, read_repositories, tested_specifications
 
 
 def record(
+    implementation: Annotated[str, typer.Option()],
     specification: Path | None = None,
-    implementation: str = PYLD.name,
     reports: Path = RUN_REPORTS,
 ) -> None:
     """Write the page of each report, or of one specification, unless the commits pinned here have one."""
