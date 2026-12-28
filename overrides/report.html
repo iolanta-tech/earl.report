@@ -152,14 +152,29 @@
 {% set others = results | rejectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list %}
 {% set passed = results | length - others | length %}
 {% set sources = page.meta["@included"][0]["prov:used"] %}
-{% set verdict = "failed" if not passed else "partly" if others else "passed" %}
+{% set failed = results | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
+{% set runner = sources | selectattr("schema:name", "equalto", "Runner") | first %}
+{# The reports of these commits leave out the skipped tests. Their command is older too: it writes the report to its output. #}
+{% set is_old = runner["schema:version"][:7] in ("e6488f5", "bb3e652") %}
 <h1 class="report-title">
   <span>{% include "partials/pair.html" %}</span>
-  <span class="verdict verdict--{{ verdict }}">{{ passed }} of {{ results | length }} tests passed</span>
-  {% if skipped %}<a class="skipped" href="#tests" title="Tests of the suite that did not run">{{ skipped }} skipped</a>{% endif %}
   {% set date = all_results[0]["earl:result"]["dc:date"] %}
   <time datetime="{{ date }}" title="{{ date | replace('T', ' ') | replace('Z', ' UTC') }}">{{ date[:10] }}</time>
 </h1>
+
+{# `docs_macros/results.py` shows the same in the tables. #}
+{% set parts = [("passed", passed, "#tests"), ("failed", failed, "#failures"), ("other", others | length - failed, "#failures"), ("skipped", skipped, "#tests")] %}
+<div class="result result--page">
+  <span class="test-bar" aria-hidden="true">
+    {% for kind, number, _ in parts if number %}
+    <span class="test-bar__{{ kind }}" style="flex-grow: {{ number }}"></span>
+    {% endfor %}
+  </span>
+  {% for kind, number, address in parts if number or kind == "passed" %}
+  <a class="result__number result__number--{{ kind }}" href="{{ address }}">{{ number }} {{ kind }}</a>
+  {% endfor %}
+  {% if is_old %}<span class="result__number result__number--skipped">unknown skipped</span>{% endif %}
+</div>
 
 <div class="md-tags" id="versions">
   {% for source in sources %}
@@ -230,10 +245,7 @@
 </details>
 {% endfor %}
 
-{% set runner = sources | selectattr("schema:name", "equalto", "Runner") | first %}
 {% set runner_address = runner["schema:codeRepository"]["@id"] %}
-{# These commits have an older command, which writes the report to its output. #}
-{% set is_old = runner["schema:version"][:7] in ("e6488f5", "bb3e652") %}
 <details class="example" id="replay">
   <summary>Replay</summary>
   <p>
