@@ -7,7 +7,8 @@ from ruamel.yaml import YAML
 
 from jeeves.page import Source
 from jeeves.project import DOCUMENTATION
-from jeeves.shown import RESULTS_KEY, shown_sources
+from jeeves.shown import INCLUDED, RESULTS_KEY, shown_sources
+from jeeves.titles import terms
 
 type Place = tuple[str | int, ...]
 type Changes = dict[Place, object]
@@ -26,11 +27,22 @@ _PAGE = Path(
 
 
 def _read_good_report() -> dict:
-    """Return a stored report with only its first two results, which makes the tests fast."""
+    """Return the first two results of a stored report, which makes the tests fast, with the titles of new reports."""
     frontmatter = DOCUMENTATION.joinpath(_PAGE).read_text().split("---\n")[1]
     page = YAML(typ="safe", pure=True).load(frontmatter)
     report = {key: page[key] for key in page if key not in _PAGE_KEYS}
-    return {**report, RESULTS_KEY: report[RESULTS_KEY][:2]}
+    return _with_titles({**report, RESULTS_KEY: report[RESULTS_KEY][:2]})
+
+
+def _with_titles(report: dict) -> dict:
+    """Add what this old report leaves out: it includes only the run."""
+    titles = [
+        {"@id": assertion["earl:test"], "@type": "earl:TestCase", "dc:title": "Name"}
+        for assertion in report[RESULTS_KEY]
+    ]
+    included = [*report[INCLUDED], *titles, *terms()]
+    context = {**report["@context"], "dc:date": {"@type": "xsd:dateTime"}}
+    return {**report, "@context": context, INCLUDED: included}
 
 
 _GOOD_REPORT = _read_good_report()
