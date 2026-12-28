@@ -17,6 +17,8 @@ class Matrix(NamedTuple):
     tested: set[tuple[str, str]]
     # The names of the implementations and specifications by their addresses.
     labels: dict[str, str]
+    # The names of the icons of the implementations by their addresses.
+    icons: dict[str, str]
 
     def render(self) -> str:
         """Return the table as Markdown."""
@@ -30,7 +32,8 @@ class Matrix(NamedTuple):
     def _row(self, implementation: str) -> str:
         address = self.repositories.implementations[implementation]
         cells = [self._cell(implementation, name) for name in self.repositories.specifications]
-        return _line(self._link(implementation, address), *cells)
+        icon = self.icons[address].replace('/', '-')
+        return _line(f':{icon}: {self._link(implementation, address)}', *cells)
 
     def _link(self, name: str, address: str) -> str:
         return page_link(name, self.labels[address])
