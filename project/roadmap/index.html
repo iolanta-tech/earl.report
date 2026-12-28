@@ -753,6 +753,7 @@
 
 
 <h1 id="roadmap"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15a3 3 0 0 1 3 3 3 3 0 0 1-3 3 2.99 2.99 0 0 1-2.83-2H14v-2h1.17c.41-1.17 1.52-2 2.83-2m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m0-9a1.43 1.43 0 0 0 1.43-1.43 1.43 1.43 0 1 0-2.86 0A1.43 1.43 0 0 0 18 8m0-5.43a4 4 0 0 1 4 4C22 9.56 18 14 18 14s-4-4.44-4-7.43a4 4 0 0 1 4-4M8.83 17H10v2H8.83A2.99 2.99 0 0 1 6 21a3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V14h2v1.17c.85.3 1.53.98 1.83 1.83M6 17a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M6 3a3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83V10H5V8.83A2.99 2.99 0 0 1 3 6a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m5 14v-2h2v2zm-4-6H5v-2h2z"/></svg></span> Roadmap</h1>
+<div class="diagram" style="--diagram-width: 938px">
 <pre class="mermaid"><code>flowchart LR
     node_f35acf76ede29db3db4244a7319fbdecdb3ed57fa6195da4e3c13184fee4e032("earl#46;report gives readers conformance results that they can trust #38; repeat#46;")
     node_fe6fabc38142d359b8b9c94d3bbae334c87429ec76128f2a6c0575bbe7f0bd52("Test the reports automatically on each change")
@@ -786,6 +787,7 @@
     class node_7df8dd183b1cbbb5d55d60163b3251bedae04e400b12bb0e29c802222e214cbe status_open
     class node_b2aa2ee570f6d97e9f7a0103fcb77d9e5fe092a35fe4db311df27ce340fc5c45 status_open
     class node_1bf87286b7182871c3d5b7dc0c029f4029551c954d84b1fff248edd58a52f947 status_open</code></pre>
+</div>
 <p>An arrow points from a task to the tasks or the goal that need it.</p>
 <h2 id="open-tasks">Open tasks</h2>
 <ul>
@@ -793,7 +795,7 @@
 <p><strong>Agree on the formats of profiles &amp; reports.</strong> Specifications, runners &amp; report pages need one shared description of what was tested &amp; what came out.</p>
 </li>
 <li>
-<p><strong>Keep other problems apart from failures of an implementation.</strong> Today, a lost network connection looks like a defect in the implementation, and skipped tests disappear. The report must show both as what they are. It must also tell two tests with the same ID apart.</p>
+<p><strong>Keep other problems apart from failures of an implementation.</strong> Today, a lost network connection looks like a defect in the implementation. The report must show it as what it is. It must also tell two tests with the same ID apart.</p>
 </li>
 <li>
 <p><strong>Compare two versions of a test suite.</strong> Run both versions on the same implementation, then show only the results that the change of the suite caused.</p>

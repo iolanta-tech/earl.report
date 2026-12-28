@@ -40,7 +40,7 @@
   --verdict-color: var(--report-failed);
 }
 
-.md-typeset .report-title time {
+.md-typeset .report-title :is(time, .skipped) {
   font-size: .9rem;
 }
 
@@ -124,24 +124,34 @@
   background-color: var(--report-failed);
 }
 
-/* Each test that did not pass has a block with its description. */
-.md-typeset .failure {
-  margin: 1rem 0;
-  padding-left: .8rem;
-  border-left: .15rem solid var(--report-failed);
+.md-typeset .test-bar__skipped {
+  background-color: var(--md-default-fg-color--lighter);
 }
 
-.md-typeset .failure:not(:has(.test--failed)) {
-  border-color: var(--report-other);
+/* Each test that did not pass has a card. Two cards fit next to each other on a wide screen. */
+.md-typeset .grid.failures {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+}
+
+.md-typeset .grid.failures > .card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: .15rem solid var(--report-failed);
+}
+
+.md-typeset .grid.failures > .card:not(:has(.test--failed)) {
+  border-top-color: var(--report-other);
 }
 
 .md-typeset .failure h3 {
-  margin: 0 0 .3rem;
+  margin: 0;
   font-size: .8rem;
 }
 
 .md-typeset .failure p {
-  margin: .3rem 0;
+  margin: .4rem 0;
+  font-size: .7rem;
 }
 
 .md-typeset ul.failure__details {
@@ -158,6 +168,23 @@
   margin: 0;
 }
 
+.md-typeset .failure .tabbed-set {
+  margin: .2rem 0 0;
+}
+
+.md-typeset .failure pre {
+  margin: .4rem 0;
+}
+
+/* The card keeps its height when the reader selects another tab. */
+.md-typeset .failure pre > code {
+  height: 11rem;
+}
+
+.md-typeset .failure .tabbed-block > a {
+  font-size: .65rem;
+}
+
 .md-typeset .failure:target .headerlink,
 .md-typeset .failure:hover .headerlink {
   opacity: 1;
@@ -166,7 +193,7 @@
 .md-typeset ul.tests {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
-  gap: .1rem .4rem;
+  gap: .1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -177,43 +204,53 @@
   margin: 0;
 }
 
-/* Only a test that did not pass has a color. */
 .md-typeset .test {
   --test-color: var(--report-other);
-  --test-icon: var(--md-admonition-icon--question);
   color: var(--test-color);
   font-weight: 700;
   white-space: nowrap;
 }
 
-.md-typeset .test::before {
-  display: inline-block;
-  width: .7rem;
-  height: .7rem;
-  margin-right: .15rem;
-  vertical-align: -.1rem;
-  background-color: var(--test-color);
-  -webkit-mask: var(--test-icon) center / contain no-repeat;
-  mask: var(--test-icon) center / contain no-repeat;
-  content: "";
-}
-
 .md-typeset .test--failed {
   --test-color: var(--report-failed);
-  --test-icon: var(--md-admonition-icon--failure);
 }
 
-.md-typeset .test--passed {
+/* Each cell has the color of its result. Only a test that did not pass has a full color. */
+.md-typeset ul.tests .test {
+  display: block;
+  padding: .1rem 0;
+  border-radius: .1rem;
+  background-color: var(--test-color);
+  color: var(--md-default-bg-color);
+  text-align: center;
+}
+
+.md-typeset ul.tests .test--passed {
+  background-color: color-mix(in srgb, var(--report-passed) 18%, transparent);
+  color: var(--md-default-fg-color);
+  font-weight: 400;
+}
+
+/* A skipped test has no result, so its cell has only a border. */
+.md-typeset ul.tests .test--skipped {
+  outline: .05rem dashed var(--md-default-fg-color--light);
+  outline-offset: -.05rem;
+  background-color: transparent;
   color: var(--md-default-fg-color--light);
   font-weight: 400;
 }
 
-.md-typeset .test--passed::before {
-  content: none;
-}
-
 .md-typeset .test:hover {
   color: var(--md-accent-fg-color);
+}
+
+.md-typeset ul.tests .test:hover {
+  outline: .1rem solid var(--md-accent-fg-color);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset ul.tests .test:not(.test--passed):hover {
+  color: var(--md-default-bg-color);
 }
 
 .md-typeset td a code {
