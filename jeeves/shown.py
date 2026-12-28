@@ -38,10 +38,11 @@ def _shown_result(assertion: dict) -> tuple[str, ...]:
 
 
 def _used_by_run(report: dict) -> list[dict]:
-    runs = report["@included"]
-    if len(runs) != 1:
+    # The descriptions of tests follow the run.
+    run, *others = report["@included"]
+    if any("prov:used" in other for other in others):
         raise ValueError("The page shows only one run.")
-    return runs[0]["prov:used"]
+    return run["prov:used"]
 
 
 def _shown_source(used: dict) -> tuple[str, ...]:
