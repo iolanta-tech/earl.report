@@ -71,6 +71,8 @@ Before this decision, the workflow [:fontawesome-brands-github: `test-pyld.yml`]
 
 Dependabot proposes the newest commit of each implementation & specification weekly, after the seven-day cooldown set in [:fontawesome-brands-github: `dependabot.yml`](https://github.com/iolanta-tech/earl.report/blob/main/.github/dependabot.yml). A maintainer merges it. Then:
 
+<div class="diagram" style="--diagram-width: 680px" markdown>
+
 ```mermaid
 flowchart LR
   DependabotUpdate["Dependabot update"] --> MergeUpdate["Merge"]
@@ -78,6 +80,8 @@ flowchart LR
   RunPair --> CommitReport["Check & commit"]
   CommitReport --> PublishSite["Publish"]
 ```
+
+</div>
 
 - The push to `main` runs the tests with a read-only token. `j pyld` runs every specification in the frontmatter of `docs/<implementation>/index.md`, so CI names none. With `--skip-stored`, it skips the commits that already have a report. A pull request tests them again, because it can change the runner.
 - A separate job checks the report as untrusted data, commits it to `main` as `docs/<implementation>/<specification>/<implementation commit>/<suite commit>.md` & starts the publication of the site. That file is both the evidence & its page: the frontmatter is the EARL report as [YAML-LD](https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/), rendered by `overrides/report.html`.
