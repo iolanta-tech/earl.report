@@ -7,13 +7,13 @@ from pathlib import Path
 
 from jeeves.descriptions import (
     FILES,
-    LINKS,
     OPTIONS,
     SOURCE,
     TEXTS,
     files_address,
     tests_not_passed,
 )
+from jeeves.texts import FILE_TEXT
 
 _IDENTIFIER = "@id"
 _TEST = re.compile(r"https://w3c\.github\.io/[\w.-]+/(?P<manifest>tests/[\w-]{1,40}-manifest)(?P<name>#[\w.-]+)", re.ASCII)
@@ -27,7 +27,7 @@ def describe_tests(report: dict, specification: Path, suite: dict) -> None:
     report["@context"] |= {
         "mf": "http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#",
         "jld": "https://w3c.github.io/json-ld-api/tests/vocab#",
-        **{key: {"@type": _IDENTIFIER} for key in sorted(LINKS)},
+        SOURCE: {"@type": _IDENTIFIER},
     }
     files = files_address(repository[_IDENTIFIER], suite["schema:version"])
     for test in sorted(tests_not_passed(report)):
@@ -48,7 +48,7 @@ def _describe(test: str, specification: Path, files: str) -> Iterator[dict]:
             _IDENTIFIER: test,
             SOURCE: f"{files}{manifest}#L{line}",
             **_texts(entry),
-            **_links(entry, specification, files),
+            **_files(entry, specification, files),
         }
 
 
@@ -72,14 +72,16 @@ def _texts(entry: dict) -> dict:
     return {**texts, OPTIONS: _prefixed(entry.get("option", {}))}
 
 
-def _links(entry: dict, specification: Path, files: str) -> dict:
-    """Return the address of each file of a test; some addresses exist only on the server of the test suite."""
-    links = {}
+def _files(entry: dict, specification: Path, address: str) -> dict:
+    """Return the address and the text of each file; some files exist only on the server of the test suite."""
+    files = {}
     for field in sorted(FILES.keys() & entry.keys()):
         path = f"tests/{entry[field]}"
-        if specification.joinpath(path.partition("#")[0]).is_file():
-            links[FILES[field]] = files + path
-    return links
+        location = specification / path.partition("#")[0]
+        if location.is_file():
+            text = location.read_text(errors="replace")
+            files[FILES[field]] = {_IDENTIFIER: address + path, FILE_TEXT: text}
+    return files
 
 
 def _prefixed(options: dict) -> dict:
