@@ -1,0 +1,40 @@
+/* The colors of the site are quiet, because green, orange and red show the results of tests. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1f2a33;
+  --md-primary-fg-color--light: #1f2a33;
+  --md-primary-fg-color--dark: #1f2a33;
+  --md-typeset-a-color: #0a6482;
+  --md-accent-fg-color: #084c63;
+  --md-accent-fg-color--transparent: #0a64821a;
+  --md-code-bg-color: #f3f5f6;
+  --header-line: transparent;
+}
+
+/* Material sets the color of links in dark mode with both attributes. */
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-primary-fg-color: #161d23;
+  --md-primary-fg-color--light: #161d23;
+  --md-primary-fg-color--dark: #161d23;
+  --md-typeset-a-color: #5cc1e0;
+  --md-accent-fg-color: #9adcf0;
+  --md-accent-bg-color: #11161a;
+  --md-accent-fg-color--transparent: #5cc1e01a;
+  --md-default-bg-color: #11161a;
+  --md-code-bg-color: #1a2127;
+  --header-line: #2b353d;
+}
+
+.md-tabs {
+  border-bottom: .05rem solid var(--header-line);
+}
+
+.md-search__form {
+  background-color: color-mix(in srgb, var(--md-primary-bg-color) 12%, transparent);
+}
+
+/* The color of a link is too near to the color of the text around it. */
+.md-typeset :is(p, li) > a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: .05rem;
+  text-underline-offset: .15rem;
+}
