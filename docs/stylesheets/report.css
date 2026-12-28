@@ -53,15 +53,55 @@
 
 /* One bar shows the results of a group. */
 .md-typeset .test-group {
+  margin: 1.2rem 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+/* Material adds a shadow to a block that is open or has the focus. */
+.md-typeset .test-group,
+.md-typeset .test-group:focus-within {
+  box-shadow: none;
+}
+
+.md-typeset .test-group > summary {
   display: flex;
   align-items: center;
   gap: .8rem;
+  margin: 0 0 .3rem;
+  padding: .2rem 0;
+  background-color: transparent;
+  font-size: .8rem;
+  font-weight: 400;
+}
+
+.md-typeset .test-group h3 {
+  margin: 0;
+}
+
+/* On a narrow screen only the bar gets shorter. */
+.md-typeset .test-group :is(h3, small) {
+  white-space: nowrap;
+}
+
+/* The arrow of the group is before its name. */
+.md-typeset .test-group > summary::before {
+  content: none;
+}
+
+.md-typeset .test-group > summary::after {
+  position: static;
+  flex: none;
+  order: -1;
+  margin-right: -.5rem;
 }
 
 .md-typeset .test-bar {
   display: flex;
+  flex: 0 1 10rem;
   overflow: hidden;
-  width: 10rem;
+  min-width: 0;
   height: .4rem;
   border-radius: .2rem;
 }
