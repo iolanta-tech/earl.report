@@ -12,7 +12,7 @@ from jeeves.registry import Repositories
 
 _HEADER = (
     (
-        '| Date | Passed tests | Implementation commit | Test suite commit '
+        '| Date :material-arrow-down:{ title="The newest run is first" } | Passed tests | Implementation commit | Test suite commit '
         '| <span title="The code of this site that ran the tests">Test runner</span> '
         '| <span title="Tests with another result than in the run before">Changed results</span> |'
     ),
