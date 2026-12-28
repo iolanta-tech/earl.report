@@ -7,6 +7,7 @@ from typing import cast
 import typer
 from pyoxigraph import NamedNode, Quad, Store
 
+from jeeves.descriptions import check_descriptions
 from jeeves.results import RESULT_QUERY, check_results
 from jeeves.shown import RESULTS_KEY, shown_images, shown_sources
 from jeeves.site import read_page
@@ -20,6 +21,9 @@ _VOCABULARIES = (
     "http://www.w3.org/ns/prov#",
     "http://xmlns.com/foaf/0.1/",
     "https://schema.org/",
+    # The descriptions of tests use these two.
+    "http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#",
+    "https://w3c.github.io/json-ld-api/tests/vocab#",
 )
 _IMAGE = re.compile(r"[\w./-]+@sha256:[0-9a-f]{64}", re.ASCII)
 _SOURCE_QUERY = """
@@ -53,6 +57,13 @@ def check_report(report: dict, page: str, expected_sources: Sequence[tuple[str, 
     if len(images) != 1 or not _IMAGE.fullmatch(images[0]):
         raise typer.BadParameter(f"The report does not name one container image: {images}")
     check_results(report, _select(graph, RESULT_QUERY))
+    _check_descriptions(report, expected_sources)
+
+
+def _check_descriptions(report: dict, expected_sources: Sequence[tuple[str, str, str]]) -> None:
+    for role, repository, commit in expected_sources:
+        if role == "Test suite":
+            check_descriptions(report, repository, commit)
 
 
 def _check_keys(report: dict) -> None:
