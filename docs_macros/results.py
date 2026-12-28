@@ -16,8 +16,8 @@ def result_link(report: Report) -> str:
 
 def _verdict(report: Report) -> tuple[str, str, str]:
     """Return the icon of a result, the name of its color and its meaning."""
+    if not report.passed:
+        return 'x', 'failed', 'No test passed'
     if report.passed == report.total:
         return 'white_check_mark', 'passed', 'All tests passed'
-    if report.passed:
-        return 'warning', 'partly', 'Some tests did not pass'
-    return 'x', 'failed', 'No test passed'
+    return 'warning', 'partly', 'Some tests did not pass'
