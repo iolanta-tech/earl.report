@@ -21,10 +21,6 @@
 </ul>
 {% endautoescape %}{% endmacro %}
 
-{% macro subject(folder) %}{% autoescape true %}
-{% for file in pages if file.url == folder ~ "/" %}<a href="{{ file.url | url }}">{{ file.page.title }}</a>{% endfor %}
-{% endautoescape %}{% endmacro %}
-
 {% macro title(folder) %}{% autoescape true %}
 {%- for file in pages if file.url == folder ~ "/" %}{{ file.page.title }}{% endfor -%}
 {% endautoescape %}{% endmacro %}
@@ -41,7 +37,7 @@
 {% set sources = page.meta["@included"][0]["prov:used"] %}
 {% set verdict = "passed" if not others else "partly" if passed else "failed" %}
 <h1 class="report-title">
-  <span>{{ subject(folders[0]) }} against {{ subject(folders[1]) }}</span>
+  <span>{% include "partials/pair.html" %}</span>
   <span class="verdict verdict--{{ verdict }}">{{ passed }} of {{ results | length }} tests passed</span>
   {% set date = results[0]["earl:result"]["dc:date"] %}
   <time datetime="{{ date }}" title="{{ date | replace('T', ' ') | replace('Z', ' UTC') }}">{{ date[:10] }}</time>
@@ -52,8 +48,9 @@
   {% if source["schema:name"] == "Implementation" %}
   {{ commit(source, title(folders[0]), "The tested commit") }}
   {% if source["schema:runtimePlatform"] %}
-  <span class="md-tag" title="The version of Python that ran the implementation">
-    <span class="twemoji">{% include ".icons/fontawesome/brands/python.svg" %}</span>
+  {% set is_node = source["schema:runtimePlatform"].startswith("Node.js") %}
+  <span class="md-tag" title="The version of {{ 'Node.js' if is_node else 'Python' }} that ran the implementation">
+    <span class="twemoji">{% if is_node %}{% include ".icons/fontawesome/brands/node-js.svg" %}{% else %}{% include ".icons/fontawesome/brands/python.svg" %}{% endif %}</span>
     {{ source["schema:runtimePlatform"] }}</span>
   {% endif %}
   {% elif source["schema:name"] == "Test suite" %}
