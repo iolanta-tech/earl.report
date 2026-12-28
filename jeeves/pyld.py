@@ -1,90 +1,54 @@
-"""Run PyLD against a JSON-LD API specification checkout."""
+"""Run PyLD against the test suites of its specifications."""
 
-import json
 from pathlib import Path
 
 import typer
 
-from jeeves.container import Container, run
-from jeeves.project import JSON_LD_API, PROJECT, PYLD
-from jeeves.revisions import image_source, record_run, source
+from jeeves.project import PYLD, RUN_REPORTS, SPECIFICATIONS
+from jeeves.pyld_suite import run_suite
+from jeeves.registry import tested_specifications
 
 _MANIFEST = Path("tests", "manifest.jsonld")
-# Python 3.13.18 and uv 0.14.0, for x86-64 and ARM64.
-_IMAGE = "ghcr.io/astral-sh/uv@sha256:c6596cb2d83b5631eadfed47fc0e764ff04410627982464a773739d93a8a23a6"
-# Only the first line and the report go to the standard output.
-_SCRIPT = """
-set -eu
-tar --extract --no-same-owner --directory=/tmp
-cd /tmp/implementation
-uv sync --quiet --locked --no-default-groups --group test >&2
-uv run --no-sync python -c \\
-    'import platform; print(platform.python_implementation(), platform.python_version())'
-exit_code=0
-uv run --no-sync python -m pytest tests/test_manifests.py \\
-    --tests=/tmp/specification/tests/manifest.jsonld --earl=/tmp/report.jsonld >&2 || exit_code=$?
-test ! -f /tmp/report.jsonld || cat /tmp/report.jsonld
-exit $exit_code
-"""
 
 
-def pyld(specification: Path = JSON_LD_API, implementation: Path = PYLD) -> None:
-    """Run PyLD against the specification and print its EARL report."""
-    specification = specification.resolve()
+def pyld(
+    specification: Path | None = None,
+    implementation: Path = PYLD,
+    output: Path = RUN_REPORTS,
+) -> None:
+    """Run PyLD against its specifications, or against one checkout, and write an EARL report for each."""
     implementation = implementation.resolve()
-    _require_file(specification / _MANIFEST, "Manifest", "--specification")
     _require_file(implementation / "tests" / "test_manifests.py", "PyLD test runner", "--implementation")
-    sources = _sources(implementation, specification)
+    specifications = [specification.resolve()] if specification else _registered_specifications()
+    for checkout in specifications:
+        _require_file(checkout / _MANIFEST, "Manifest", "--specification")
 
-    report, exit_code = _run_suite(implementation, specification, sources)
-    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
-    if exit_code:
-        raise typer.Exit(exit_code)
+    output.mkdir(parents=True, exist_ok=True)
+    exit_codes = [_write_report(implementation, tested, output) for tested in specifications]
+    if any(exit_codes):
+        raise typer.Exit(1)
 
 
-def _sources(implementation: Path, specification: Path) -> list[dict]:
-    return [
-        source("Implementation", implementation),
-        source("Test suite", specification),
-        source("Runner", PROJECT, "jeeves", "pyproject.toml"),
-        image_source(_IMAGE),
-    ]
+def _registered_specifications() -> list[Path]:
+    return [SPECIFICATIONS / name for name in tested_specifications(PYLD.name)]
+
+
+def _write_report(implementation: Path, specification: Path, output: Path) -> int:
+    """Write the report of a specification and return the exit code of its tests."""
+    target = output / f"{specification.name}.jsonld"
+    # The report of an earlier run must not look like the report of this one.
+    target.unlink(missing_ok=True)
+    try:
+        text, exit_code = run_suite(implementation, specification)
+    except typer.Exit as failure:
+        # The other specifications can still get their reports.
+        typer.echo(f"{specification.name}: no report.", err=True)
+        return failure.exit_code
+    target.write_text(text)
+    typer.echo(target)
+    return exit_code
 
 
 def _require_file(path: Path, description: str, option: str) -> None:
     if not path.is_file():
         raise typer.BadParameter(f"{description} not found: {path}", param_hint=option)
-
-
-def _run_suite(implementation: Path, specification: Path, sources: list[dict]) -> tuple[dict, int]:
-    """Return the EARL report of PyLD, which names the sources, and the exit code of its tests."""
-    output, exit_code = run(_container(implementation, specification), _SCRIPT)
-    python_version, _, report_text = output.partition("\n")
-    sources[0]["schema:runtimePlatform"] = python_version
-    report = _parse_report(report_text, exit_code)
-    record_run(report, sources)
-    return report, exit_code
-
-
-def _container(implementation: Path, specification: Path) -> Container:
-    return Container(
-        _IMAGE,
-        {"implementation": implementation, "specification": specification},
-        {"HOME": "/tmp", "UV_PYTHON": "/usr/local/bin/python"},
-    )
-
-
-def _parse_report(text: str, exit_code: int) -> dict:
-    """Return a report with results, or stop with the exit code of the tests."""
-    if not text.strip():
-        typer.echo("PyLD did not produce an EARL report.", err=True)
-        raise typer.Exit(exit_code or 1)
-    try:
-        report = json.loads(text)
-    except json.JSONDecodeError:
-        typer.echo("PyLD produced a report that is not JSON.", err=True)
-        raise typer.Exit(exit_code or 1) from None
-    if not report.get("subjectOf"):
-        typer.echo("PyLD produced an empty EARL report.", err=True)
-        raise typer.Exit(exit_code or 1)
-    return report
