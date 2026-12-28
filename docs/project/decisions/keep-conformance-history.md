@@ -83,7 +83,7 @@ flowchart LR
 
 </div>
 
-- The push to `main` runs the tests with a read-only token. `j pyld` runs every specification in the frontmatter of `docs/<implementation>/index.md`, so CI names none. With `--skip-stored`, it skips the commits that already have a report. A pull request tests them again, because it can change the runner.
+- The push to `main` runs the tests with a read-only token. `j pyld` & `j jsonld-js`, the command of [:fontawesome-brands-github: `digitalbazaar/jsonld.js`](https://github.com/digitalbazaar/jsonld.js), run every specification in the frontmatter of `docs/<implementation>/index.md`, so CI names none. With `--skip-stored`, they skip the commits that already have a report. A pull request tests them again, because it can change the runner.
 - A separate job checks the report as untrusted data, commits it to `main` as `docs/<implementation>/<specification>/<implementation commit>/<suite commit>.md` & starts the publication of the site. That file is both the evidence & its page: the frontmatter is the EARL report as [YAML-LD](https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/), rendered by `overrides/report.html`.
 - The site builds from those files with [SPARQL](https://www.w3.org/TR/sparql11-query/): the home page, Reports in the menu, shows a matrix of the latest run of each implementation (rows) against each specification (columns), & each implementation, specification & pair has a page with its history, such as [PyLD](/pyld/index.md). Both link to the report pages. Each report page ends with a Replay block: the exact commands for its commits.
 
@@ -92,10 +92,10 @@ Each report names the commit of this repository that ran it. That commit pins th
 ## :material-arrow-right-bold-outline: Consequences
 
 - Dependabot opens one pull request for each submodule, so neighbouring reports normally differ in one input.
-- At most ≈200 reports a year: a PyLD update gives 2 runs, a specification update 1, so at most 4 a week.
-- History starts with PyLD `c9a68bc` & `06315c2`, from earlier CI runs on `main`.
+- At most ≈400 reports a year: an update of one of the two implementations or two specifications gives 2 runs, so at most 8 a week.
+- History starts with PyLD `c9a68bc` & jsonld.js `7a93609`.
 - Only runs on `main` are stored: a pull request run names GitHub's temporary merge commit as the runner version, which others may not find later.
 - A push with `GITHUB_TOKEN` [starts no workflow](https://docs.github.com/en/actions/concepts/security/github_token), so the recording job starts the publication with `workflow_dispatch`.
 - The recording job loads the page with [:fontawesome-brands-github: `iolanta-tech/sparqld`](https://github.com/iolanta-tech/sparqld), exactly as the site does. It accepts only expected vocabularies, test addresses, outcomes & source commits, & refuses data outside the page's own graph or about the project itself, & page keys such as `template`. It cannot detect a forged result.
-- A later run does not replace a stored report. Until the roadmap task [Keep other problems apart from failures of an implementation](/project/roadmap.md) is closed, a lost network connection is stored as a failed test. To correct it, delete the file in a commit: for the commits pinned now, that push to `main` starts the tests again. For older commits, re-run the workflow run of that time, which GitHub allows [for 30 days](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs). A re-run restores only reports that the workflow stored: the first four (`c9a68bc` & `06315c2`) came from runs without a recording job, & Git history has them.
+- A later run does not replace a stored report. Until the roadmap task [Keep other problems apart from failures of an implementation](/project/roadmap.md) is closed, a lost network connection is stored as a failed test. To correct it, delete the file in a commit: for the commits pinned now, that push to `main` starts the tests again. For older commits, re-run the workflow run of that time, which GitHub allows [for 30 days](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs). A re-run restores only reports that the workflow stored: the two of PyLD `c9a68bc` came from a CI run without a recording job, & Git history has them.
 - A run without a usable report stores nothing & fails the workflow.
