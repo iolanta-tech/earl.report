@@ -21,20 +21,79 @@
 {{- test_name(assertion) | replace(" ", "-") | replace("#", "-") -}}
 {% endautoescape %}{% endmacro %}
 
+{# The name of a file of the test suite, above its text. #}
+{% macro file_link(file) %}{% autoescape true %}
+<a class="file-link" href="{{ file['@id'] }}" title="Open this file of the test suite on GitHub"><span class="twemoji">{% include ".icons/fontawesome/brands/github.svg" %}</span>{{ file["@id"].split("/tests/")[-1] }}</a>
+{% endautoescape %}{% endmacro %}
+
+{% macro code(text, language) %}{% autoescape true %}
+<pre><code>{{ highlighted_lines(text, language) | join("\n") }}</code></pre>
+{% endautoescape %}{% endmacro %}
+
+{# The expected output and what the implementation returned: one column shows where they differ. #}
+{% macro output(description, result) %}{% autoescape true %}
+{% set file = description["mf:result"] if description["mf:result"] and description["mf:result"]["prov:value"] is defined else none %}
+{% set expected = file["prov:value"] if file else description["jld:expectErrorCode"] %}
+{% set language = language_of(file["@id"]) if file else "text" %}
+{% set actual = result["prov:value"] %}
+<div class="highlight">
+{% if expected is string and actual is string %}
+  {% set blocks = difference(expected, actual, language) %}
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected{% if not file %} error{% endif %}</span>
+    {% if file %}{{ file_link(file) }}{% endif %}
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    {% if blocks | rejectattr("state", "equalto", "equal") | list | length == 0 %}<p>Both outputs have the same text in this form.</p>{% endif %}
+    {% for block in blocks %}
+    {% if block.is_folded %}<details><summary>{{ block.lines | length }} equal lines</summary>{% endif %}
+    <pre class="diff__{{ block.state }}"{% if block.state != "equal" %} aria-label="{{ block.state | capitalize }}"{% endif %}>
+{%- for line in block.lines %}<span class="diff__line">{{ line }}
+</span>{% endfor -%}
+    </pre>
+    {% if block.is_folded %}</details>{% endif %}
+    {% endfor %}
+  </div>
+{% else %}
+  {% if result["earl:info"] is string %}
+  <span class="filename"><strong class="output-error">The test stopped with an error</strong></span>
+  <pre class="output-error"><code>{{ result["earl:info"] }}</code></pre>
+  {% elif actual is string %}
+  <span class="filename"><span class="diff-key diff-key--actual">Actual</span></span>
+  {{ code(actual, language) }}
+  {% endif %}
+  {% if expected is string %}
+  <span class="filename"><span class="diff-key diff-key--expected">Expected{% if not file %} error{% endif %}</span>{% if file %} {{ file_link(file) }}{% endif %}</span>
+  {{ code(expected, language) }}
+  {% endif %}
+{% endif %}
+</div>
+{% endautoescape %}{% endmacro %}
+
 {# The tabs of Material: `number` makes their names unique on the page. #}
-{% macro failure_tabs(tabs, number) %}{% autoescape true %}
-<div class="tabbed-set tabbed-alternate" data-tabs="{{ number }}:{{ tabs | length }}">
-  {% for tab in tabs %}
-  <input{% if loop.first %} checked="checked"{% endif %} id="__tabbed_{{ number }}_{{ loop.index }}" name="__tabbed_{{ number }}" type="radio">
+{% macro failure_tabs(description, result, number) %}{% autoescape true %}
+{% set files = [] %}
+{% for key, label in [("mf:action", "Input"), ("jld:context", "Context"), ("jld:frame", "Frame")] if description[key] and description[key]["prov:value"] is defined %}
+{% set _ = files.append((label, description[key])) %}
+{% endfor %}
+{% set count = files | length + 1 %}
+<div class="tabbed-set tabbed-alternate" data-tabs="{{ number }}:{{ count }}">
+  {% for index in range(1, count + 1) %}
+  <input{% if loop.first %} checked="checked"{% endif %} id="__tabbed_{{ number }}_{{ index }}" name="__tabbed_{{ number }}" type="radio">
   {%- endfor %}
   <div class="tabbed-labels">
-    {%- for tab in tabs %}<label for="__tabbed_{{ number }}_{{ loop.index }}">{{ tab[0] }}</label>{% endfor -%}
+    <label for="__tabbed_{{ number }}_1">Output</label>
+    {%- for label, file in files %}<label for="__tabbed_{{ number }}_{{ loop.index + 1 }}">{{ label }}</label>{% endfor -%}
   </div>
   <div class="tabbed-content">
-    {% for label, text, address in tabs %}
+    <div class="tabbed-block">{{ output(description, result) }}</div>
+    {% for label, file in files %}
     <div class="tabbed-block">
-      <pre><code>{{ text }}</code></pre>
-      {% if address %}<a href="{{ address }}">{{ address.split("/tests/")[-1] }}</a>{% endif %}
+      <div class="highlight">
+        <span class="filename">{{ file_link(file) }}</span>
+        {{ code(file["prov:value"], language_of(file["@id"])) }}
+      </div>
     </div>
     {% endfor %}
   </div>
@@ -45,10 +104,11 @@
 {% macro failure(assertion, description, number, is_first) %}{% autoescape true %}
 {% set result = assertion["earl:result"] %}
 {% set options = description["jld:option"] or {} %}
+{% set input = description["mf:action"] or {} %}
 <section class="card failure"{% if is_first %} id="{{ anchor(assertion) }}"{% endif %}>
   <h3>
     <a class="test test--{{ outcome(assertion) | replace(' ', '-') }}" href="{{ description['dc:source'] or assertion['earl:test'] }}" title="The definition of this test">{{ test_name(assertion) }}</a>
-    {{ description["mf:name"] }}
+    {{ description["dc:title"] or description["mf:name"] }}
     {% if result["earl:outcome"] != "earl:failed" %}<small>{{ outcome(assertion) }}</small>{% endif %}
     {% if is_first %}<a class="headerlink" href="#{{ anchor(assertion) }}" title="Link to this test">&para;</a>{% endif %}
   </h3>
@@ -60,15 +120,10 @@
     <li><code>{{ key | replace("jld:", "") }}: {{ setting | tojson if setting is not string else setting }}</code></li>
     {% endfor %}
   </ul>
-  {% set tabs = [] %}
-  {% for key, label in [("mf:action", "Input"), ("jld:context", "Context"), ("jld:frame", "Frame"), ("mf:result", "Expected result")] if description[key] and description[key]["prov:value"] is defined %}
-  {% set _ = tabs.append((label, description[key]["prov:value"], description[key]["@id"])) %}
-  {% endfor %}
-  {% if description["jld:expectErrorCode"] %}{% set _ = tabs.append(("Expected error", description["jld:expectErrorCode"], "")) %}{% endif %}
-  {# An empty text is a result too. #}
-  {% if result["prov:value"] is defined %}{% set _ = tabs.append(("Actual result", result["prov:value"], "")) %}
-  {% elif result["earl:info"] is defined %}{% set _ = tabs.append(("Actual result", result["earl:info"], "")) %}{% endif %}
-  {% if tabs %}{{ failure_tabs(tabs, number) }}{% endif %}
+  {# Older reports have only the names of the files. #}
+  {% if result["prov:value"] is defined or result["earl:info"] is defined or input["prov:value"] is defined %}
+  {{ failure_tabs(description, result, number) }}
+  {% endif %}
 </section>
 {% endautoescape %}{% endmacro %}
 
@@ -170,7 +225,8 @@
   </span>
   <small>{% if group_run %}{{ group_passed }} of {{ group_run }} passed{% endif %}{% if group_failed %} &middot; <strong>{{ group_failed }} failed</strong>{% endif %}{% if group_other %} &middot; {{ group_other }} other{% endif %}{% if group_skipped %}{% if group_run %} &middot; {% endif %}{{ group_skipped }} skipped{% endif %}</small>
 </summary>
-{{ tests(group) }}
+{# A report has its skipped tests after all others. #}
+{{ tests(group | sort(attribute="earl:test")) }}
 </details>
 {% endfor %}
 
