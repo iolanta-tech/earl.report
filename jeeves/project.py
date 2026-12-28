@@ -4,6 +4,6 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
 SPECIFICATIONS = PROJECT / "specifications"
-PYLD = PROJECT / "implementations" / "pyld"
+IMPLEMENTATIONS = PROJECT / "implementations"
 DOCUMENTATION = PROJECT / "docs"
 RUN_REPORTS = PROJECT / "reports"
