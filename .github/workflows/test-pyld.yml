@@ -1,0 +1,30 @@
+name: Test PyLD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pyld:
+    name: PyLD, ${{ matrix.specification }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        specification: [json-ld-api, json-ld-framing]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run j pyld --specification specifications/${{ matrix.specification }} > report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pyld-${{ matrix.specification }}
+          path: report.json
