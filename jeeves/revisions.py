@@ -47,6 +47,9 @@ def record_run(report: dict, sources: list[dict]) -> None:
         "prov": "http://www.w3.org/ns/prov#",
         "schema": "https://schema.org/",
         "prov:wasGeneratedBy": {_TYPE: "@id"},
+        # The test code of the implementations writes the time too, but calls it a date.
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "dc:date": {_TYPE: "xsd:dateTime"},
     }
     for assertion in report["subjectOf"]:
         assertion["prov:wasGeneratedBy"] = _RUN
