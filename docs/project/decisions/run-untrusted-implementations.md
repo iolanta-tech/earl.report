@@ -16,7 +16,7 @@ hide: [toc]
 
 ## :material-text-box-outline: Context
 
-earl.report runs the test suites of specifications against implementations that other people wrote. Before this decision, the command `j pyld` ran [:fontawesome-brands-github: `digitalbazaar/pyld`](https://github.com/digitalbazaar/pyld), its dependencies and its test runner as an ordinary process of the user. Later implementations will be in other languages. Tests may use the network, because implementations such as PyLD [load test files over HTTP](https://github.com/digitalbazaar/pyld/blob/c9a68bc3a150504bb0d602a7e71d7ee82619e17b/tests/runtests.py#L828-L833).
+earl.report runs the test suites of specifications against implementations that other people wrote. Before this decision, the command `j pyld` ran [:fontawesome-brands-github: `digitalbazaar/pyld`](https://github.com/digitalbazaar/pyld), its dependencies and its test runner as an ordinary process of the user. Some implementations, such as [:fontawesome-brands-github: `digitalbazaar/jsonld.js`](https://github.com/digitalbazaar/jsonld.js), are in other languages. Tests may use the network, because implementations such as PyLD [load test files over HTTP](https://github.com/digitalbazaar/pyld/blob/c9a68bc3a150504bb0d602a7e71d7ee82619e17b/tests/runtests.py#L828-L833).
 
 The commits are pinned, but a pinned commit can itself be compromised. [:simple-dependabot: Dependabot](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates) now proposes new commits. Updates wait seven days ([:fontawesome-brands-github: `dependabot.yml`](https://github.com/iolanta-tech/earl.report/blob/main/.github/dependabot.yml)), which lowers this risk but does not remove it. Compromised code can read credentials, change files and use the network. In continuous integration (CI), it could [reach the token and secrets of its job](https://docs.github.com/en/actions/concepts/security/compromised-runners).
 
@@ -148,9 +148,9 @@ gVisor can be added later as a stricter runtime where Linux allows it.
 
 ## :material-arrow-right-bold-outline: Consequences
 
-- Running an implementation requires Docker. Without it, `j pyld` refuses to run.
+- Running an implementation requires Docker. Without it, `j pyld` and `j jsonld-js` refuse to run.
 - The container installs the dependencies and runs the tests, so package build code runs in the container too.
-- The implementation's code runs only in the container, also to read the Python version. Git on the host reads the checkout to name its revision and list its files, and obeys the checkout's own Git configuration. So use only checkouts that Git cloned, not folders from other people.
+- The implementation's code runs only in the container, also to read the version of Python or Node.js. Git on the host reads the checkout to name its revision and list its files, and obeys the checkout's own Git configuration. So use only checkouts that Git cloned, not folders from other people.
 - A run stops after 30 minutes or 100 MB of output, and Ctrl+C removes the container.
 - Proxy settings in the user's Docker client configuration [still reach the container](https://docs.docker.com/engine/cli/proxy/), with their passwords if they contain any.
 - The report names the container image by digest.
