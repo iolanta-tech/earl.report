@@ -1,4 +1,15 @@
 /* Diagram boxes have light fills in both color schemes, so their labels stay dark. */
 .md-typeset .mermaid {
+  --md-mermaid-node-bg-color: #d9eaf6;
+  --md-mermaid-node-fg-color: #999;
   --md-mermaid-label-fg-color: #222;
+}
+
+/* On a narrow screen a diagram keeps its size, so that its labels stay readable, and the reader scrolls it. */
+.md-typeset .diagram {
+  overflow-x: auto;
+}
+
+.md-typeset .diagram .mermaid {
+  min-width: var(--diagram-width);
 }
