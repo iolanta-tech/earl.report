@@ -4,7 +4,7 @@ import sh
 
 from jeeves.project import PROJECT
 
-_CODE = ("docs_macros.py", "jeeves")
+_CODE = ("docs_macros", "jeeves")
 
 
 def lint() -> None:
