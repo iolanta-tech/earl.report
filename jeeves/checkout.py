@@ -1,40 +1,12 @@
 """Read the state of a Git checkout."""
 
 import os
-import re
 from pathlib import Path
-from urllib.parse import SplitResult, urlsplit
 
 import sh
 import typer
 
-_WEB_SCHEMES = frozenset(("https", "http"))
-_SCHEMES = _WEB_SCHEMES | {"ssh", "git"}
-
-
-def public_url(remote: str) -> str | None:
-    """Return the HTTPS address of a remote, without credentials, or None if it has no public form."""
-    if "::" in remote:  # The address belongs to a Git remote helper.
-        return None
-    scp_style = re.fullmatch(r"(?:[^@/]+@)?(?P<host>[^:/]+):(?!//)(?P<repository>.+)", remote)
-    if scp_style:
-        host, repository = scp_style.group("host", "repository")
-    else:
-        address = urlsplit(remote)
-        host, repository = _host(address), address.path
-    if "." not in host:  # An alias from the SSH configuration, or a local host.
-        return None
-    repository = repository.strip("/").removesuffix(".git")
-    return f"https://{host}/{repository}"
-
-
-def _host(address: SplitResult) -> str:
-    if address.scheme not in _SCHEMES:
-        return ""
-    host = address.hostname or ""
-    if address.port and address.scheme in _WEB_SCHEMES:
-        return f"{host}:{address.port}"
-    return host
+from jeeves.address import public_url
 
 
 def commit_of(checkout: Path) -> str:
@@ -60,12 +32,22 @@ def repository_of(checkout: Path) -> str | None:
     return None
 
 
+def files_of(checkout: Path) -> list[str]:
+    """Return the relative paths of the tracked files and the new files, without the ignored ones."""
+    listing = _run(checkout, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--deduplicate")
+    return [os.fsdecode(path) for path in listing.split(b"\0") if path]
+
+
 def git(checkout: Path, *arguments: str) -> str:
     """Return the output of a Git command in a checkout."""
-    environment = _environment()
-    command = sh.git.bake(_cwd=str(checkout), _tty_out=False, _env=environment)
-    output = command(*arguments)
-    return str(output).strip()
+    return _run(checkout, *arguments).decode().strip()
+
+
+def _run(checkout: Path, *arguments: str) -> bytes:
+    # The configuration of a checkout can name a program for `core.fsmonitor`, which Git would run.
+    safe_git = sh.git.bake("-c", "core.fsmonitor=false")
+    command = safe_git.bake(_cwd=str(checkout), _env=_environment())
+    return command(*arguments, _tty_out=False, _return_cmd=True).stdout
 
 
 def _environment() -> dict[str, str]:
