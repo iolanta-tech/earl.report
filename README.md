@@ -93,7 +93,7 @@ An implementation agent must not infer the following:
 
 - the host organization;
 - the initial profiles and implementations in scope;
-- runner sandboxing and supply-chain policy;
+- supply-chain policy;
 - registry schema and authoritative release sources for each implementation;
 - authentication and cross-repository trigger permissions;
 - report retention and reproducibility policy;
