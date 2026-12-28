@@ -10,12 +10,14 @@
       <a href="{{ nav.homepage.url | url }}" class="md-path__link"><span class="md-ellipsis">{{ nav.homepage.title }}</span></a>
     </li>
     {% endif %}
-    {% for _ in parts[:-1] %}
+    {% for part in parts[:-1] %}
     {% set address = parts[:loop.index] | join("/") ~ "/" %}
-    {% for file in pages if file.url == address %}
+    {# Below an implementation, the name of the specification is enough. #}
+    {% set subject = part ~ "/" if loop.index == 2 and not is_project else address %}
+    {% for file in pages if file.url == subject %}
     <li class="md-path__item">
       <a href="{{ address | url }}" class="md-path__link">
-        <span class="md-ellipsis">{{ file.page.meta.breadcrumb or file.page.title }}</span>
+        <span class="md-ellipsis">{{ file.page.title }}</span>
       </a>
     </li>
     {% endfor %}
