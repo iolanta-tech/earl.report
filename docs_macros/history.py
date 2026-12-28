@@ -1,6 +1,7 @@
 """Collect the results of the stored EARL reports."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
+from itertools import chain
 from operator import attrgetter, itemgetter
 from pathlib import PurePosixPath
 from typing import NamedTuple
@@ -25,6 +26,7 @@ class Report(NamedTuple):
     time: str
     outcomes: dict[str, str]
     passed: int
+    failed: int
     # The tests that ran.
     total: int
     # Nothing if the report leaves them out.
@@ -64,7 +66,7 @@ def _is_changed(before: str, after: str) -> bool:
 
 def _report(rows: Rows) -> Report:
     outcomes = _outcomes(rows)
-    skipped = sum(names.count(SKIPPED) for names in outcomes.values())
+    numbers = Counter(chain.from_iterable(outcomes.values()))
     # A run starts with its first test.
     first = min(rows, key=itemgetter('date'))
     return Report(
@@ -72,9 +74,10 @@ def _report(rows: Rows) -> Report:
         runner=first['runner'],
         time=first['date'],
         outcomes={test: _joined(names) for test, names in outcomes.items()},
-        passed=sum(names.count('passed') for names in outcomes.values()),
-        total=len(rows) - skipped,
-        skipped=None if first['runner'].startswith(_OLD_RUNNERS) else skipped,
+        passed=numbers['passed'],
+        failed=numbers['failed'],
+        total=len(rows) - numbers[SKIPPED],
+        skipped=None if first['runner'].startswith(_OLD_RUNNERS) else numbers[SKIPPED],
     )
 
 
