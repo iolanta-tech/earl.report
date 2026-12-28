@@ -49,6 +49,8 @@
     
       <link rel="stylesheet" href="stylesheets/diagrams.css">
     
+      <link rel="stylesheet" href="stylesheets/report.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -108,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Home
+              Reports
             
           </span>
         </div>
@@ -214,10 +216,10 @@
   
   
     
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg>
     
   
-  Home
+  Reports
 
       </a>
     </li>
@@ -261,7 +263,7 @@
               
                 
               
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
                 <div class="md-sidebar__scrollwrap">
                   <div class="md-sidebar__inner">
                     
@@ -303,12 +305,12 @@
         
   
   
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg>
   
   <span class="md-ellipsis">
     
   
-    Home
+    Reports
   
 
     
@@ -436,6 +438,8 @@
       
         
       
+        
+      
     
     
     
@@ -503,7 +507,8 @@
     
   
   
-    <span class="md-status md-status--decided"></span>
+    <span class="md-status md-status--decided" title="Decided">
+    </span>
   
 
   
@@ -538,7 +543,44 @@
     
   
   
-    <span class="md-status md-status--decided"></span>
+    <span class="md-status md-status--decided" title="Decided">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="project/decisions/keep-conformance-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keep the report of each Dependabot update in the repository
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--decided" title="Decided">
+    </span>
   
 
   
@@ -595,6 +637,11 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
@@ -602,11 +649,35 @@
 
 
 
+  
+    <a href="https://github.com/iolanta-tech/earl.report/blob/main/docs/index.md?plain=1" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
 
 <h1 id="earlreport">earl.report</h1>
 <p><strong>Goal:</strong> earl.report gives readers conformance results that they can trust &amp; repeat.</p>
-<p>This project proposes a service that runs conformance tests and publishes reproducible evidence in the <a href="https://www.w3.org/TR/EARL10-Schema/">Evaluation and Report Language (EARL)</a>.</p>
-<p><a href="project/decisions/build-earl-report/">Read the architecture decision</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th style="text-align: center;"><a href="json-ld-api/">JSON-LD API</a></th>
+<th style="text-align: center;"><a href="json-ld-framing/">JSON-LD Framing</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="pyld/">PyLD</a></td>
+<td style="text-align: center;"><a class="result--passed" href="pyld/json-ld-api/06315c2cd5105d114246e170f561cdcaedf5a5bb/fd4f7eb41f679fb73a54923143c473c3a1d06093/"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title="All tests passed (tested on 2026-12-28)" /> 1258 of 1258</a></td>
+<td style="text-align: center;"><a class="result--passed" href="pyld/json-ld-framing/06315c2cd5105d114246e170f561cdcaedf5a5bb/3bf782ba9a40dd1b143435abe386d38df64f2b47/"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title="All tests passed (tested on 2026-12-28)" /> 91 of 91</a></td>
+</tr>
+</tbody>
+</table>
+<p>Select a result to see its exact versions &amp; the commands that replay it.</p>
+<p>The reports are in the <a href="https://www.w3.org/TR/EARL10-Schema/">Evaluation and Report Language (EARL)</a>. <a href="project/decisions/build-earl-report/">Read why we build this service</a>.</p>
 
 
 
@@ -661,7 +732,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.indexes"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "content.action.edit", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>

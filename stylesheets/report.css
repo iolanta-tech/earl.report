@@ -1,0 +1,189 @@
+:root {
+  --report-passed: #00853a;
+  --report-other: #b45f00;
+  --report-failed: #c62828;
+}
+
+[data-md-color-scheme="slate"] {
+  --report-passed: #4cc27a;
+  --report-other: #ffa94d;
+  --report-failed: #ff7b7b;
+}
+
+/* The result is a part of the title. */
+.md-typeset h1.report-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1rem;
+}
+
+.md-typeset .verdict {
+  padding: .3rem .7rem;
+  border-radius: .2rem;
+  background-color: var(--verdict-color);
+  color: var(--md-default-bg-color);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.md-typeset .verdict--passed {
+  --verdict-color: var(--report-passed);
+}
+
+.md-typeset .verdict--partly {
+  --verdict-color: var(--report-other);
+}
+
+.md-typeset .verdict--failed {
+  --verdict-color: var(--report-failed);
+}
+
+.md-typeset .report-title time {
+  font-size: .9rem;
+}
+
+/* The tags under the title name the exact versions. */
+.md-typeset .md-tag code {
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+}
+
+/* One bar shows the results of a group. */
+.md-typeset .test-group {
+  margin: 1.2rem 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+/* Material adds a shadow to a block that is open or has the focus. */
+.md-typeset .test-group,
+.md-typeset .test-group:focus-within {
+  box-shadow: none;
+}
+
+.md-typeset .test-group > summary {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0 0 .3rem;
+  padding: .2rem 0;
+  background-color: transparent;
+  font-size: .8rem;
+  font-weight: 400;
+}
+
+.md-typeset .test-group h3 {
+  margin: 0;
+}
+
+/* On a narrow screen only the bar gets shorter. */
+.md-typeset .test-group :is(h3, small) {
+  white-space: nowrap;
+}
+
+/* The arrow of the group is before its name. */
+.md-typeset .test-group > summary::before {
+  content: none;
+}
+
+.md-typeset .test-group > summary::after {
+  position: static;
+  flex: none;
+  order: -1;
+  margin-right: -.5rem;
+}
+
+.md-typeset .test-bar {
+  display: flex;
+  flex: 0 1 10rem;
+  overflow: hidden;
+  min-width: 0;
+  height: .4rem;
+  border-radius: .2rem;
+}
+
+.md-typeset .test-bar__passed {
+  background-color: var(--report-passed);
+}
+
+.md-typeset .test-bar__other {
+  background-color: var(--report-other);
+}
+
+.md-typeset .test-bar__failed {
+  background-color: var(--report-failed);
+}
+
+.md-typeset ul.tests {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
+  gap: .1rem .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .65rem;
+}
+
+.md-typeset ul.tests li {
+  margin: 0;
+}
+
+/* Only a test that did not pass has a color. */
+.md-typeset .test {
+  --test-color: var(--report-other);
+  --test-icon: var(--md-admonition-icon--question);
+  color: var(--test-color);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-typeset .test::before {
+  display: inline-block;
+  width: .7rem;
+  height: .7rem;
+  margin-right: .15rem;
+  vertical-align: -.1rem;
+  background-color: var(--test-color);
+  -webkit-mask: var(--test-icon) center / contain no-repeat;
+  mask: var(--test-icon) center / contain no-repeat;
+  content: "";
+}
+
+.md-typeset .test--failed {
+  --test-color: var(--report-failed);
+  --test-icon: var(--md-admonition-icon--failure);
+}
+
+.md-typeset .test--passed {
+  color: var(--md-default-fg-color--light);
+  font-weight: 400;
+}
+
+.md-typeset .test--passed::before {
+  content: none;
+}
+
+.md-typeset .test:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset td a code {
+  white-space: nowrap;
+}
+
+/* The cell of a result has the color of the result. */
+.md-typeset td:has(.result--passed) {
+  background-color: color-mix(in srgb, var(--report-passed) 18%, transparent);
+}
+
+.md-typeset td:has(.result--partly) {
+  background-color: color-mix(in srgb, var(--report-other) 22%, transparent);
+}
+
+.md-typeset td:has(.result--failed) {
+  background-color: color-mix(in srgb, var(--report-failed) 22%, transparent);
+}
