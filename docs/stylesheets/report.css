@@ -53,7 +53,7 @@
 
 /* One bar shows the results of a group. */
 .md-typeset .test-group {
-  margin: 1.2rem 0;
+  margin: .6rem 0;
   padding: 0;
   border: none;
   background-color: transparent;
@@ -99,11 +99,17 @@
 
 .md-typeset .test-bar {
   display: flex;
+  gap: .1rem;
   flex: 0 1 10rem;
   overflow: hidden;
   min-width: 0;
   height: .4rem;
   border-radius: .2rem;
+}
+
+/* One failed test in hundreds is still visible. */
+.md-typeset .test-bar > span {
+  min-width: .4rem;
 }
 
 .md-typeset .test-bar__passed {
@@ -116,6 +122,45 @@
 
 .md-typeset .test-bar__failed {
   background-color: var(--report-failed);
+}
+
+/* Each test that did not pass has a block with its description. */
+.md-typeset .failure {
+  margin: 1rem 0;
+  padding-left: .8rem;
+  border-left: .15rem solid var(--report-failed);
+}
+
+.md-typeset .failure:not(:has(.test--failed)) {
+  border-color: var(--report-other);
+}
+
+.md-typeset .failure h3 {
+  margin: 0 0 .3rem;
+  font-size: .8rem;
+}
+
+.md-typeset .failure p {
+  margin: .3rem 0;
+}
+
+.md-typeset ul.failure__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .7rem;
+}
+
+.md-typeset ul.failure__details li {
+  margin: 0;
+}
+
+.md-typeset .failure:target .headerlink,
+.md-typeset .failure:hover .headerlink {
+  opacity: 1;
 }
 
 .md-typeset ul.tests {
