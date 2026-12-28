@@ -2,12 +2,14 @@
   --report-passed: #00853a;
   --report-other: #b45f00;
   --report-failed: #c62828;
+  --report-skipped: #7d8797;
 }
 
 [data-md-color-scheme="slate"] {
   --report-passed: #4cc27a;
   --report-other: #ffa94d;
   --report-failed: #ff7b7b;
+  --report-skipped: #7f8a9b;
 }
 
 /* The result is a part of the title. */
@@ -45,7 +47,8 @@
 }
 
 /* The tags under the title name the exact versions. */
-.md-typeset .md-tag code {
+.md-typeset .md-tag code,
+.md-typeset a.md-tag:is(:hover, :focus) code {
   padding: 0;
   background-color: transparent;
   color: inherit;
@@ -137,7 +140,7 @@
 }
 
 .md-typeset .test-bar__skipped {
-  background-color: var(--md-default-fg-color--lighter);
+  background-color: var(--report-skipped);
 }
 
 /* Each test that did not pass has a card. Two cards fit next to each other on a wide screen. */
@@ -405,15 +408,47 @@
   white-space: nowrap;
 }
 
-/* The cell of a result has the color of the result. */
-.md-typeset td:has(.result--passed) {
-  background-color: color-mix(in srgb, var(--report-passed) 18%, transparent);
+/* The result of a run in a table: a bar as wide as the whole suite, and its numbers below it. */
+.md-typeset td .result {
+  display: block;
+  /* The first result fits on a phone. */
+  width: min(13rem, 45vw);
+  text-align: left;
 }
 
-.md-typeset td:has(.result--partly) {
-  background-color: color-mix(in srgb, var(--report-other) 22%, transparent);
+.md-typeset td .result .test-bar {
+  height: .6rem;
+  margin: .2rem 0 .3rem;
 }
 
-.md-typeset td:has(.result--failed) {
-  background-color: color-mix(in srgb, var(--report-failed) 22%, transparent);
+.md-typeset .result__number {
+  margin-right: .5rem;
+  white-space: nowrap;
+}
+
+/* The key of the bar. */
+.md-typeset .result__number::before {
+  display: inline-block;
+  width: .45rem;
+  height: .45rem;
+  margin-right: .25rem;
+  border-radius: .1rem;
+  background-color: var(--number-color);
+  content: "";
+}
+
+.md-typeset .result__number--passed {
+  --number-color: var(--report-passed);
+}
+
+.md-typeset .result__number--failed {
+  --number-color: var(--report-failed);
+}
+
+.md-typeset .result__number--other {
+  --number-color: var(--report-other);
+}
+
+.md-typeset .result__number--skipped {
+  --number-color: var(--report-skipped);
 }
