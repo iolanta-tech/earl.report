@@ -118,7 +118,7 @@ cd {{ runner_address.split("/")[-1] }}
 git checkout {{ runner["schema:version"] }}
 git submodule update --init implementations/{{ folders[0] }} specifications/{{ folders[1] }}
 uv run j {{ folders[0] }} --specification specifications/{{ folders[1] }}{% if is_old %} &gt; report.json{% else %}
-uv run j record --specification specifications/{{ folders[1] }}{% endif %}
+uv run j record --implementation {{ folders[0] }} --specification specifications/{{ folders[1] }}{% endif %}
 </code></pre></div>
   {% if results | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list %}
   <p><code>j {{ folders[0] }}</code> ends with an error because some tests do not pass. The report is still complete.</p>
