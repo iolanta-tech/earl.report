@@ -1,3 +1,3 @@
 {#- The implementation and the specification of a page, from its address, as links to their pages. -#}
 {% set folders = page.url.split("/") %}
-{% for folder in folders[:2] %}{% for file in pages if file.url == folder ~ "/" %}<a href="{{ file.url | url }}">{{ file.page.title }}</a>{% endfor %}{% if loop.first %} against {% endif %}{% endfor %}
+{% for folder in folders[:2] %}{% for file in pages if file.url == folder ~ "/" %}<a href="{{ file.url | url }}">{{ file.page.title | e }}</a>{% endfor %}{% if loop.first %} against {% endif %}{% endfor %}
