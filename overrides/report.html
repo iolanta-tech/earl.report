@@ -171,9 +171,9 @@
     {% endfor %}
   </span>
   {% for kind, number, address in parts if number or kind == "passed" %}
-  <a class="result__number result__number--{{ kind }}" href="{{ address }}">{{ number }} {{ kind }}</a>
+  <a class="result__number result__number--{{ kind }}" href="{{ address }}" title="{{ result_titles[kind] }}">{{ number }} {{ kind }}</a>
   {% endfor %}
-  {% if is_old %}<span class="result__number result__number--skipped">unknown skipped</span>{% endif %}
+  {% if is_old %}<span class="result__number result__number--skipped" title="{{ result_titles['unknown'] }}">unknown skipped</span>{% endif %}
 </div>
 
 <div class="md-tags" id="versions">
@@ -230,9 +230,9 @@
 {% set group_skipped = group | selectattr("earl:result.earl:outcome", "equalto", "earl:untested") | list | length %}
 {% set group_run = group | length - group_skipped %}
 {% set group_other = group_run - group_passed - group_failed %}
-<details class="test-group" id="tests-{{ name }}">
+<details class="test-group" id="tests-{{ name }}"{% if group_skipped %} data-skipped{% endif %}>
 <summary>
-  <h3><a href="{{ files }}{{ manifest.split('/')[-1] }}.jsonld" title="The manifest of these tests">{{ name or manifest }}</a></h3>
+  <h3>{{ name or manifest }}</h3>
   <span class="test-bar" aria-hidden="true">
     {% for state, count in [("passed", group_passed), ("other", group_other), ("failed", group_failed), ("skipped", group_skipped)] if count %}
     <span class="test-bar__{{ state }}" style="flex-grow: {{ count }}"></span>
@@ -240,10 +240,22 @@
   </span>
   <small>{% if group_run %}{{ group_passed }} of {{ group_run }} passed{% endif %}{% if group_failed %} &middot; <strong>{{ group_failed }} failed</strong>{% endif %}{% if group_other %} &middot; {{ group_other }} other{% endif %}{% if group_skipped %}{% if group_run %} &middot; {% endif %}{{ group_skipped }} skipped{% endif %}</small>
 </summary>
+{% set file = manifest.split("/")[-1] ~ ".jsonld" %}
+<p class="test-group__source"><span class="twemoji">{% include ".icons/fontawesome/brands/github.svg" %}</span> <a href="{{ files }}{{ file }}" title="The manifest of these tests">{{ file }}</a></p>
 {# A report has its skipped tests after all others. #}
 {{ tests(group | sort(attribute="earl:test")) }}
 </details>
 {% endfor %}
+
+{# The number of skipped tests leads to the first group that has some, and opens all such groups. #}
+<script>
+  const skippedLink = document.querySelector(".result__number--skipped[href]");
+  const skippedGroups = document.querySelectorAll(".test-group[data-skipped]");
+  if (skippedLink && skippedGroups.length) {
+    skippedLink.hash = skippedGroups[0].id;
+    skippedLink.addEventListener("click", () => skippedGroups.forEach((group) => { group.open = true; }));
+  }
+</script>
 
 {% set runner_address = runner["schema:codeRepository"]["@id"] %}
 <details class="example" id="replay">
