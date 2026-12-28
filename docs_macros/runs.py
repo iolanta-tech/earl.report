@@ -8,15 +8,18 @@ from docs_macros.changes import render_changes
 from docs_macros.history import Histories, Pair, Report
 from docs_macros.repositories import OWN_REPOSITORY, commit_link, page_link
 from docs_macros.results import result_link
+from docs_macros.skipped import skipped_change
 from jeeves.registry import Repositories
 
 _HEADER = (
     (
-        '| Date :material-arrow-down:{ title="The newest run is first" } | Passed tests | Implementation commit | Test suite commit '
+        '| Date :material-arrow-down:{ title="The newest run is first" } | Passed tests '
+        '| <span title="Tests of the suite that did not run, and the difference from the run before">Skipped tests</span> '
+        '| Implementation commit | Test suite commit '
         '| <span title="The code of this site that ran the tests">Test runner</span> '
         '| <span title="Tests with another result than in the run before">Changed results</span> |'
     ),
-    '|---|---|---|---|---|---|',
+    '|---|---|---|---|---|---|---|',
 )
 
 
@@ -47,20 +50,21 @@ class History(NamedTuple):
 
     def _table(self, pair: Pair) -> str:
         reports = self.histories[pair]
-        implementation, suite = pair
         row = partial(
             _row,
-            self.repositories.implementations[implementation],
-            self.repositories.specifications[suite],
+            self.repositories.implementations[pair[0]],
+            self.repositories.specifications[pair[1]],
         )
-        rows = map(row, reversed(reports), reversed(render_changes(reports)))
-        return '\n'.join((*_HEADER, *rows))
+        skipped = list(map(skipped_change, (None, *reports), reports))
+        rows = map(row, reports, skipped, render_changes(reports))
+        return '\n'.join((*_HEADER, *reversed(list(rows))))
 
 
-def _row(implementation: str, suite: str, report: Report, change: str) -> str:
+def _row(implementation: str, suite: str, report: Report, skipped: str, change: str) -> str:
     cells = ' | '.join((
         report.date,
         result_link(report),
+        skipped,
         commit_link(implementation, report.path.parts[2]),
         commit_link(suite, report.path.stem),
         commit_link(OWN_REPOSITORY, report.runner),
