@@ -43,7 +43,8 @@
 <h1 class="report-title">
   <span>{{ subject(folders[0]) }} against {{ subject(folders[1]) }}</span>
   <span class="verdict verdict--{{ verdict }}">{{ passed }} of {{ results | length }} tests passed</span>
-  <time datetime="{{ results[0]['earl:result']['dc:date'] }}" title="The day of the run">{{ results[0]["earl:result"]["dc:date"][:10] }}</time>
+  {% set date = results[0]["earl:result"]["dc:date"] %}
+  <time datetime="{{ date }}" title="{{ date | replace('T', ' ') | replace('Z', ' UTC') }}">{{ date[:10] }}</time>
 </h1>
 
 <div class="md-tags" id="versions">
