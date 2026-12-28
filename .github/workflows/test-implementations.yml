@@ -30,6 +30,7 @@ jobs:
         include:
           - {name: pyld, label: PyLD}
           - {name: jsonld-js, label: jsonld.js}
+          - {name: ruby-json-ld, label: Ruby JSON-LD}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,6 +66,7 @@ jobs:
         include:
           - {name: pyld, label: PyLD}
           - {name: jsonld-js, label: jsonld.js}
+          - {name: ruby-json-ld, label: Ruby JSON-LD}
     permissions:
       actions: write
       contents: write
