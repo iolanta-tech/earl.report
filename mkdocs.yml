@@ -60,3 +60,4 @@ nav:
       - Assurance: assurance/index.md
       - Decisions:
           - project/decisions/build-earl-report.md
+          - project/decisions/run-untrusted-implementations.md
