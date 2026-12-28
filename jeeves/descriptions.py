@@ -6,6 +6,7 @@ from types import MappingProxyType
 import typer
 
 from jeeves.shown import RESULTS_KEY
+from jeeves.texts import FILE_TEXT, check_reasons, is_text
 
 # Each field of a test in a manifest, and its key in a report.
 TEXTS = MappingProxyType({
@@ -22,9 +23,12 @@ FILES = MappingProxyType({
 })
 OPTIONS = "jld:option"
 SOURCE = "dc:source"
-LINKS = frozenset((SOURCE, *FILES.values()))
 _IDENTIFIER = "@id"
-_KEYS = LINKS.union((_IDENTIFIER, OPTIONS), TEXTS.values())
+_OTHER_KEYS = frozenset((_IDENTIFIER, SOURCE, OPTIONS))
+_KEYS = _OTHER_KEYS.union(TEXTS.values(), FILES.values())
+_FILE_KEYS = frozenset((_IDENTIFIER, FILE_TEXT))
+# The page lists tests with these outcomes without a description.
+_NOT_DESCRIBED = ("earl:passed", "earl:untested")
 
 
 def files_address(repository: str, commit: str) -> str:
@@ -34,7 +38,7 @@ def files_address(repository: str, commit: str) -> str:
 
 def tests_not_passed(report: dict) -> set[str]:
     """Return the address of each test that a description can be about."""
-    others = (assertion for assertion in report[RESULTS_KEY] if not _is_passed(assertion))
+    others = (assertion for assertion in report[RESULTS_KEY] if _has_description(assertion))
     return {str(assertion.get("earl:test")) for assertion in others}
 
 
@@ -43,14 +47,15 @@ def check_descriptions(report: dict, repository: str, commit: str) -> None:
     address = re.escape(files_address(repository, commit))
     link = re.compile(rf"{address}tests(/[\w-][\w.-]*)+(#[\w-]+)?", re.ASCII)
     tests = tests_not_passed(report)
+    check_reasons(report)
     for description in report["@included"][1:]:
         if not _is_expected(description, tests, link):
             raise typer.BadParameter(f"The report has an unexpected description: {description}")
 
 
-def _is_passed(assertion: dict) -> bool:
+def _has_description(assertion: dict) -> bool:
     test_result = assertion.get("earl:result")
-    return isinstance(test_result, dict) and test_result.get("earl:outcome") == "earl:passed"
+    return not isinstance(test_result, dict) or test_result.get("earl:outcome") not in _NOT_DESCRIBED
 
 
 def _is_expected(description: object, tests: set[str], link: re.Pattern[str]) -> bool:
@@ -59,5 +64,16 @@ def _is_expected(description: object, tests: set[str], link: re.Pattern[str]) ->
     # The page lists the options.
     if not isinstance(description.get(OPTIONS, {}), dict):
         return False
-    links = [str(description[key]) for key in LINKS if key in description]
-    return _KEYS.issuperset(description) and all(map(link.fullmatch, links))
+    files = [description[key] for key in FILES.values() if key in description]
+    if not _KEYS.issuperset(description) or not all(map(_is_file, files)):
+        return False
+    links = [described[_IDENTIFIER] for described in files]
+    links.append(description.get(SOURCE))
+    return all(link.fullmatch(str(address)) for address in links)
+
+
+def _is_file(description: object) -> bool:
+    """Tell if this describes a file of the test suite with its address and its text."""
+    if not isinstance(description, dict) or description.keys() != _FILE_KEYS:
+        return False
+    return is_text(description[FILE_TEXT])
