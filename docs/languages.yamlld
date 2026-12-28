@@ -1,0 +1,20 @@
+# The languages that ran the implementations. A report names one in `schema:runtimePlatform`, such as `CPython 3.13.18`:
+# `platform` is the name in front of the version, and `icon` is a name from Material for MkDocs.
+"@context":
+  label: http://www.w3.org/2000/01/rdf-schema#label
+  icon: urn:earl-report:vocabulary:icon
+  platform: urn:earl-report:vocabulary:platform
+
+$graph:
+  - $id: https://www.python.org/
+    label: Python
+    platform: CPython
+    icon: fontawesome/brands/python
+  - $id: https://nodejs.org/
+    label: Node.js
+    platform: Node.js
+    icon: fontawesome/brands/node-js
+  - $id: https://www.ruby-lang.org/
+    label: Ruby
+    platform: Ruby
+    icon: simple/ruby
