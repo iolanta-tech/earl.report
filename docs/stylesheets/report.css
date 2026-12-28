@@ -61,6 +61,11 @@
   margin: 0;
 }
 
+.md-typeset .test-group__source {
+  margin: 0 0 .3rem;
+  font-size: .65rem;
+}
+
 .md-typeset .test-group :is(h3, small) {
   white-space: nowrap;
 }
@@ -235,11 +240,11 @@
   margin: 0 .8rem .4rem;
 }
 
-/* All blocks are as wide as the longest line, so that the colors are too. */
+/* Long lines wrap, so that a difference near their end is visible. */
 .md-typeset .diff pre {
-  width: max-content;
-  min-width: 100%;
   margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
   font-size: inherit;
   line-height: inherit;
 }
