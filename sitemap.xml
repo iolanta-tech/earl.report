@@ -100,4 +100,12 @@
          <loc>https://earl.report/ruby-json-ld/json-ld-framing/fe7a963fcb3ffeadb906cef0e2acf6a81d51b872/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
+    <url>
+         <loc>https://earl.report/sophia-rs/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://earl.report/sophia-rs/json-ld-api/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
 </urlset>

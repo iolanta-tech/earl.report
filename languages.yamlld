@@ -18,3 +18,7 @@ $graph:
     label: Ruby
     platform: Ruby
     icon: simple/ruby
+  - $id: https://www.rust-lang.org/
+    label: Rust
+    platform: Rust
+    icon: fontawesome/brands/rust
