@@ -7,3 +7,8 @@ SPECIFICATIONS = PROJECT / "specifications"
 IMPLEMENTATIONS = PROJECT / "implementations"
 DOCUMENTATION = PROJECT / "docs"
 RUN_REPORTS = PROJECT / "reports"
+
+
+def report_page(implementation: str, specification: str, commit: str, suite_commit: str) -> Path:
+    """Return the location of the stored report of an implementation commit and a test suite commit."""
+    return DOCUMENTATION / implementation / specification / commit / f"{suite_commit}.md"
