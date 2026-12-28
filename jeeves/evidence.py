@@ -1,7 +1,7 @@
 """Check EARL reports, which the tested implementation could change."""
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from typing import cast
 
 import typer
@@ -33,7 +33,7 @@ SELECT ?role ?repository ?commit WHERE {
 """
 
 
-def check_report(report: dict, page: str, expected_sources: list[tuple[str, str, str]]) -> None:
+def check_report(report: dict, page: str, expected_sources: Sequence[tuple[str, str, str]]) -> None:
     """Refuse a report that is not only about this run.
 
     The site reads the `page` of the report, and `sparqld` finds more in it than JSON-LD has: `$id`, for example.
