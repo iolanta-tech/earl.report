@@ -1,12 +1,16 @@
-"""Give `overrides/report.html` functions to show the output of a test."""
+"""Give `overrides/report.html` functions to show the output of a test, and the languages of the implementations."""
 
 from typing import cast
 
 from jinja2 import Environment
+from mkdocs.config.defaults import MkDocsConfig
+from mkdocs_macros.plugin import MacrosPlugin
+
+_LANGUAGES = 'docs/queries/languages.rq'
 
 
-def on_env(env: Environment, **_: object) -> Environment:
-    """Register the functions; MkDocs calls this before it renders the pages."""
+def on_env(env: Environment, config: MkDocsConfig, **_: object) -> Environment:
+    """Register the names; MkDocs calls this before it renders the pages."""
     # The macros plugin makes this package available after MkDocs loads this file.
     from docs_macros.code import highlighted_lines, language_of
     from docs_macros.difference import difference
@@ -15,4 +19,7 @@ def on_env(env: Environment, **_: object) -> Environment:
     names = cast('dict[str, object]', env.globals)
     names.update(difference=difference, highlighted_lines=highlighted_lines, language_of=language_of)
     names['result_titles'] = RESULT_TITLES
+    macros = cast(MacrosPlugin, config.plugins['macros']).macros
+    languages = macros.stored_sparql(_LANGUAGES).rows
+    names['languages'] = {language['platform']: language for language in languages}
     return env
