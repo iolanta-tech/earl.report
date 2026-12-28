@@ -148,9 +148,9 @@ gVisor can be added later as a stricter runtime where Linux allows it.
 
 ## :material-arrow-right-bold-outline: Consequences
 
-- Running an implementation requires Docker. Without it, `j pyld` and `j jsonld-js` refuse to run.
+- Running an implementation requires Docker. Without it, the commands of the implementations, such as `j pyld`, refuse to run.
 - The container installs the dependencies and runs the tests, so package build code runs in the container too.
-- The implementation's code runs only in the container, also to read the version of Python or Node.js. Git on the host reads the checkout to name its revision and list its files, and obeys the checkout's own Git configuration. So use only checkouts that Git cloned, not folders from other people.
+- The implementation's code runs only in the container, also to read the version of its language. Git on the host reads the checkout to name its revision and list its files, and obeys the checkout's own Git configuration. So use only checkouts that Git cloned, not folders from other people.
 - A run stops after 30 minutes or 100 MB of output, and Ctrl+C removes the container.
 - Proxy settings in the user's Docker client configuration [still reach the container](https://docs.docker.com/engine/cli/proxy/), with their passwords if they contain any.
 - The report names the container image by digest.
