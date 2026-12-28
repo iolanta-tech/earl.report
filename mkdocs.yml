@@ -42,6 +42,8 @@ plugins:
       module_name: docs_macros
       modules: [mkdocs_macros_sparqld]
       on_error_fail: true
+hooks:
+  - docs_macros/hooks.py
 extra:
   # The tooltips of the status icons of the decisions in the menu.
   status:
