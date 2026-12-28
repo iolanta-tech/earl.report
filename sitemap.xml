@@ -2,50 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://earl.report/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/techniques/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/runs/2026-12-27-configuration-checks/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/runs/2026-12-27-fault-injection/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/runs/2026-12-27-linting-and-types/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/runs/2026-12-27-linting/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/runs/2026-12-27-manual-try/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/assurance/runs/2026-12-27-repeated-run/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://earl.report/assurance/runs/2026-12-28-docker-container/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/roadmap/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/decisions/build-earl-report/</loc>
-         <lastmod>2026-12-27</lastmod>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://earl.report/project/decisions/run-untrusted-implementations/</loc>
+         <lastmod>2026-12-28</lastmod>
     </url>
 </urlset>
