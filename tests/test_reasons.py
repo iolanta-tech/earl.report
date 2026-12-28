@@ -2,10 +2,10 @@
 
 import pytest
 import typer
-from reports import SOURCES, changed_report
 
 from jeeves.evidence import check_report
 from jeeves.page import render_page
+from tests.reports import SOURCES, changed_report
 
 _KEYS = ("prov:value", "earl:info")
 _LONG_TEXT = "x" * 100001
