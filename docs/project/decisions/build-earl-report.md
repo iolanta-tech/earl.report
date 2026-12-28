@@ -1,7 +1,7 @@
 ---
 title: Build earl.report
 status: decided
-date: 2026-11-29
+date: 2026-12-28
 author: Anatoly Scherbakov
 tags: [decision]
 hide: [toc]
@@ -87,5 +87,5 @@ A dedicated service gives the project control of cross-suite profiles and the ev
 ## :material-arrow-right-bold-outline: Consequences
 
 - The project owns the shared runner, implementation registry and report publication. Specification repositories can call the service from their pull requests.
-- Running untrusted code depends on sandbox and supply-chain policies that remain open.
+- Untrusted code runs in [Docker containers](/project/decisions/run-untrusted-implementations.md). The supply-chain policy remains open.
 - Public reports show demonstrated capabilities. An untested capability remains distinct from a failing test.
