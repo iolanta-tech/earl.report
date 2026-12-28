@@ -1,11 +1,10 @@
 {#- The page of an EARL report: its frontmatter has the results, which come from the tested code. -#}
 {% extends "main.html" %}
 
-{% macro commit(source) %}{% autoescape true %}
-{% set repository = source["schema:codeRepository"]["@id"] %}
-<a href="{{ repository }}/commit/{{ source['schema:version'] }}">
+{% macro commit(source, label, description) %}{% autoescape true %}
+<a class="md-tag" title="{{ description }}: {{ source['schema:codeRepository']['@id'] | replace('https://github.com/', '') }}" href="{{ source['schema:codeRepository']['@id'] }}/commit/{{ source['schema:version'] }}">
   <span class="twemoji">{% include ".icons/fontawesome/brands/github.svg" %}</span>
-  <code>{{ repository | replace("https://github.com/", "") }}</code> <code>{{ source["schema:version"][:7] }}</code></a>
+  {{ label }} <code>{{ source["schema:version"][:7] }}</code></a>
 {% endautoescape %}{% endmacro %}
 
 {% macro outcome(assertion) %}{% autoescape true %}
@@ -26,8 +25,14 @@
 {% for file in pages if file.url == folder ~ "/" %}<a href="{{ file.url | url }}">{{ file.page.title }}</a>{% endfor %}
 {% endautoescape %}{% endmacro %}
 
+{% macro title(folder) %}{% autoescape true %}
+{%- for file in pages if file.url == folder ~ "/" %}{{ file.page.title }}{% endfor -%}
+{% endautoescape %}{% endmacro %}
+
 {% block content %}
-{% include "partials/actions.html" %}
+{% if page.edit_url %}
+<a class="md-content__button md-icon" href="{{ page.edit_url }}" title="View the EARL data of this report">{% include ".icons/material/file-edit-outline.svg" %}</a>
+{% endif %}
 {% autoescape true %}
 {% set folders = page.url.split("/") %}
 {% set results = page.meta["subjectOf"] %}
@@ -38,7 +43,30 @@
 <h1 class="report-title">
   <span>{{ subject(folders[0]) }} against {{ subject(folders[1]) }}</span>
   <span class="verdict verdict--{{ verdict }}">{{ passed }} of {{ results | length }} tests passed</span>
+  <time datetime="{{ results[0]['earl:result']['dc:date'] }}" title="The day of the run">{{ results[0]["earl:result"]["dc:date"][:10] }}</time>
 </h1>
+
+<div class="md-tags" id="versions">
+  {% for source in sources %}
+  {% if source["schema:name"] == "Implementation" %}
+  {{ commit(source, title(folders[0]), "The tested commit") }}
+  {% if source["schema:runtimePlatform"] %}
+  <span class="md-tag" title="The version of Python that ran the implementation">
+    <span class="twemoji">{% include ".icons/fontawesome/brands/python.svg" %}</span>
+    {{ source["schema:runtimePlatform"] }}</span>
+  {% endif %}
+  {% elif source["schema:name"] == "Test suite" %}
+  {{ commit(source, title(folders[1]) ~ " tests", "The commit of the test suite") }}
+  {% elif source["schema:name"] == "Runner" %}
+  {{ commit(source, "Test runner", "The code of this site that ran the tests") }}
+  {% else %}
+  {% set image, digest = source["schema:identifier"].split("@sha256:") %}
+  <span class="md-tag" title="The container image that the tests ran in: {{ source['schema:identifier'] }}">
+    <span class="twemoji">{% include ".icons/fontawesome/brands/docker.svg" %}</span>
+    {{ image.split("/")[-1] }} <code>{{ digest[:7] }}</code></span>
+  {% endif %}
+  {% endfor %}
+</div>
 
 {% if others %}
 <h2 id="not-passed"><span class="twemoji">{% include ".icons/material/close-circle-outline.svg" %}</span> Not passed</h2>
@@ -49,35 +77,7 @@
 </ul>
 {% endif %}
 
-<h2 id="versions"><span class="twemoji">{% include ".icons/material/source-commit.svg" %}</span> Exact versions</h2>
-<table>
-  <tr>
-    <th scope="row">Tested on</th>
-    <td><span class="twemoji">{% include ".icons/material/calendar.svg" %}</span> {{ results[0]["earl:result"]["dc:date"][:10] }}</td>
-  </tr>
-  {% for source in sources %}
-  <tr>
-    {% if source["schema:name"] == "Implementation" %}
-    <th scope="row">{{ subject(folders[0]) }}</th>
-    <td>{{ commit(source) }} on {{ source["schema:runtimePlatform"] }}</td>
-    {% elif source["schema:name"] == "Test suite" %}
-    <th scope="row">Tests of {{ subject(folders[1]) }}</th>
-    <td>{{ commit(source) }}</td>
-    {% elif source["schema:name"] == "Runner" %}
-    <th scope="row"><span title="The code of this site that started the tests and wrote the report">Test runner</span></th>
-    <td>{{ commit(source) }}</td>
-    {% else %}
-    {% set image, digest = source["schema:identifier"].split("@sha256:") %}
-    <th scope="row"><span title="The isolated environment that the tests ran in">Container image</span></th>
-    <td><span class="twemoji">{% include ".icons/fontawesome/brands/docker.svg" %}</span>
-      <code title="{{ source['schema:identifier'] }}">{{ image }}@sha256:{{ digest[:7] }}</code></td>
-    {% endif %}
-  </tr>
-  {% endfor %}
-</table>
-
 <h2 id="tests"><span class="twemoji">{% include ".icons/material/clipboard-check-outline.svg" %}</span> All tests</h2>
-<p>Each test checks one behaviour that {{ subject(folders[1]) }} describes. Select a test to read its definition.</p>
 {% set manifests = [] %}
 {% for assertion in results %}
 {% set manifest = assertion["earl:test"].split("#")[0] %}
@@ -89,16 +89,18 @@
 {% set name = manifest.split("/")[-1] | replace("-manifest", "") %}
 {% set group_passed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list | length %}
 {% set group_failed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
-<h3 id="{{ name }}" class="test-group">
-  <span>{{ name }}</span>
+<details class="test-group" id="tests-{{ name }}" open>
+<summary>
+  <h3><a href="{{ manifest }}" title="The manifest of these tests">{{ name or manifest }}</a></h3>
   <span class="test-bar" aria-hidden="true">
     <span class="test-bar__passed" style="flex-grow: {{ group_passed }}"></span>
     <span class="test-bar__other" style="flex-grow: {{ group | length - group_passed - group_failed }}"></span>
     <span class="test-bar__failed" style="flex-grow: {{ group_failed }}"></span>
   </span>
   <small>{{ group_passed }} of {{ group | length }} passed</small>
-</h3>
+</summary>
 {{ tests(group) }}
+</details>
 {% endfor %}
 
 {% set runner = sources | selectattr("schema:name", "equalto", "Runner") | first %}
@@ -120,7 +122,7 @@ git submodule update --init implementations/{{ folders[0] }} specifications/{{ f
 uv run j {{ folders[0] }} --specification specifications/{{ folders[1] }}{% if is_old %} &gt; report.json{% else %}
 uv run j record --specification specifications/{{ folders[1] }}{% endif %}
 </code></pre></div>
-  {% if others %}
+  {% if results | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list %}
   <p><code>j {{ folders[0] }}</code> ends with an error because some tests do not pass. The report is still complete.</p>
   {% endif %}
   {% if is_old %}
