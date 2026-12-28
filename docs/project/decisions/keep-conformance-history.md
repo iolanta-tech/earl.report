@@ -79,7 +79,7 @@ flowchart LR
   CommitReport --> PublishSite["Publish"]
 ```
 
-- The push to `main` runs the tests with a read-only token. `j pyld` runs every specification in the frontmatter of `docs/<implementation>/index.md`, so CI names none.
+- The push to `main` runs the tests with a read-only token. `j pyld` runs every specification in the frontmatter of `docs/<implementation>/index.md`, so CI names none. With `--skip-stored`, it skips the commits that already have a report. A pull request tests them again, because it can change the runner.
 - A separate job checks the report as untrusted data, commits it to `main` as `docs/<implementation>/<specification>/<implementation commit>/<suite commit>.md` & starts the publication of the site. That file is both the evidence & its page: the frontmatter is the EARL report as [YAML-LD](https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/), rendered by `overrides/report.html`.
 - The site builds from those files with [SPARQL](https://www.w3.org/TR/sparql11-query/): the home page, Reports in the menu, shows a matrix of the latest run of each implementation (rows) against each specification (columns), & each implementation, specification & pair has a page with its history, such as [PyLD](/pyld/index.md). Both link to the report pages. Each report page ends with a Replay block: the exact commands for its commits.
 
