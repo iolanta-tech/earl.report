@@ -1,9 +1,7 @@
 "@context":
-  - urn:assurance:context
-  - pm: https://vocab.methodandstructure.com/process-model#
+  pm: https://vocab.methodandstructure.com/process-model#
+  label: http://www.w3.org/2000/01/rdf-schema#label
 
 $id: urn:earl-report:goal
-# The outcome that the project wants, and the claim that its assurance page examines
-$type: [pm:Goal, Claim]
-label: &goal earl.report gives readers conformance results that they can trust & repeat.
-statement: *goal
+$type: pm:Goal
+label: earl.report gives readers conformance results that they can trust & repeat.
