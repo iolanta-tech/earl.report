@@ -1,12 +1,18 @@
 site_name: earl.report
 site_description: Independent conformance evidence for RDF and Linked Data
 site_url: https://earl.report/
+# The pencil opens the source of a page, which is the EARL data for a report.
+edit_uri_template: https://github.com/iolanta-tech/earl.report/blob/main/docs/{path}?plain=1
 theme:
   name: material
+  custom_dir: overrides
   font: false
   features:
     - navigation.tabs
     - navigation.indexes
+    - navigation.path
+    - content.action.edit
+    - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -18,6 +24,10 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+# The home page links to the pages of the implementations, the specifications and their reports.
+not_in_nav: |
+  /*/**
+  !/project/**
 exclude_docs: |
   AGENTS.md
   CLAUDE.md
@@ -32,9 +42,15 @@ plugins:
       module_name: docs_macros
       modules: [mkdocs_macros_sparqld]
       on_error_fail: true
+extra:
+  # The tooltips of the status icons of the decisions in the menu.
+  status:
+    decided: Decided
+    undecided: Not decided yet
 extra_css:
   - stylesheets/adr.css
   - stylesheets/diagrams.css
+  - stylesheets/report.css
 markdown_extensions:
   - admonition
   - attr_list
@@ -50,10 +66,11 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 nav:
-  - Home: index.md
+  - Reports: index.md
   - Project:
       - project/index.md
       - Roadmap: project/roadmap.md
       - Decisions:
           - project/decisions/build-earl-report.md
           - project/decisions/run-untrusted-implementations.md
+          - project/decisions/keep-conformance-history.md
