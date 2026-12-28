@@ -154,7 +154,7 @@ gVisor can be added later as a stricter runtime where Linux allows it.
 - The implementation's code runs only in the container, also to read the Python version. Git on the host reads the checkout to name its revision and list its files, and obeys the checkout's own Git configuration. So use only checkouts that Git cloned, not folders from other people.
 - A run stops after 30 minutes or 100 MB of output, and Ctrl+C removes the container.
 - Proxy settings in the user's Docker client configuration [still reach the container](https://docs.docker.com/engine/cli/proxy/), with their passwords if they contain any.
-- The report names the container image by digest. A [recorded run](/assurance/runs/2026-12-28-docker-container.md) shows the results.
+- The report names the container image by digest.
 - CI must not run untrusted code under [`pull_request_target`](https://docs.github.com/en/actions/reference/security/secure-use). The publishing job must treat [artifacts](https://docs.github.com/en/actions/reference/security/secure-use) and [caches](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching) from the test job as untrusted.
 - Remaining limit: with network, compromised code can still reach other machines on the user's local network, and services on the user's own machine that accept network connections (our inference), and use the connection for attacks.
 - Remaining limit: tests that load files over HTTP can read the live published copy, not the suite revision that the report names.
