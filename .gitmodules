@@ -7,3 +7,6 @@
 [submodule "specifications/json-ld-framing"]
 	path = specifications/json-ld-framing
 	url = https://github.com/w3c/json-ld-framing.git
+[submodule "implementations/jsonld-js"]
+	path = implementations/jsonld-js
+	url = https://github.com/digitalbazaar/jsonld.js.git
