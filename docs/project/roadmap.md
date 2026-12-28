@@ -118,3 +118,11 @@ $included:
 # :material-map-marker-path: Roadmap
 
 {{ roadmap_mermaid('docs/queries/roadmap.rq', 'urn:earl-report:goal') }}
+
+An arrow points from a task to the tasks or the goal that need it.
+
+## Open tasks
+
+{% for task in stored_sparql('docs/queries/roadmap-items.rq').rows %}
+- **{{ task.title }}.** {{ task.description }}
+{% endfor %}
