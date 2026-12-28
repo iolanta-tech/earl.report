@@ -38,8 +38,8 @@ $included:
     $type: pm:Task
     label: Keep other problems apart from failures of an implementation
     description: >-
-      Today, a lost network connection looks like a defect in the implementation, and skipped tests
-      disappear. The report must show both as what they are. It must also tell two tests with the same ID apart.
+      Today, a lost network connection looks like a defect in the implementation. The report must show it as
+      what it is. It must also tell two tests with the same ID apart.
     status: open
 
   - $id: roadmap:formats
@@ -117,7 +117,11 @@ $included:
 
 # :material-map-marker-path: Roadmap
 
+<div class="diagram" style="--diagram-width: 938px" markdown>
+
 {{ roadmap_mermaid('docs/queries/roadmap.rq', 'urn:earl-report:goal') }}
+
+</div>
 
 An arrow points from a task to the tasks or the goal that need it.
 
