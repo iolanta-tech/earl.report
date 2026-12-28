@@ -21,7 +21,15 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
+         <loc>https://earl.report/jsonld-js/json-ld-api/7a93609e475edeebef372ba17ae8e3508b4a324f/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
          <loc>https://earl.report/jsonld-js/json-ld-framing/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://earl.report/jsonld-js/json-ld-framing/7a93609e475edeebef372ba17ae8e3508b4a324f/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -53,11 +61,19 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
+         <loc>https://earl.report/pyld/json-ld-api/06315c2cd5105d114246e170f561cdcaedf5a5bb/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
          <loc>https://earl.report/pyld/json-ld-api/c9a68bc3a150504bb0d602a7e71d7ee82619e17b/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/json-ld-framing/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://earl.report/pyld/json-ld-framing/06315c2cd5105d114246e170f561cdcaedf5a5bb/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
