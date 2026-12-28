@@ -3,5 +3,6 @@
 from jeeves.documentation import build, serve
 from jeeves.linting import lint
 from jeeves.pyld import pyld
+from jeeves.record import record
 
-__all__ = ("build", "lint", "pyld", "serve")
+__all__ = ("build", "lint", "pyld", "record", "serve")
