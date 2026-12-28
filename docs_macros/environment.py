@@ -6,11 +6,13 @@ from mkdocs_macros.plugin import MacrosPlugin
 
 from docs_macros.adr import adr_metadata
 from docs_macros.history import Histories, read_histories
-from docs_macros.matrix import render_matrix
-from docs_macros.repositories import Repositories, read_repositories
-from docs_macros.runs import render_history
+from docs_macros.matrix import Matrix
+from docs_macros.runs import History
+from jeeves.registry import Repositories, read_repositories
 
-_QUERY = 'docs/queries/report-results.rq'
+_OUTCOMES = 'docs/queries/report-results.rq'
+_TESTED = 'docs/queries/tested-specifications.rq'
+_LABELS = 'docs/queries/labels.rq'
 
 
 class ReportMacros:
@@ -20,16 +22,24 @@ class ReportMacros:
         """Keep the environment, which has the macros of sparqld."""
         self._env = env
 
-    def report_history(self) -> str:
-        """Return a table of runs for each implementation and test suite."""
-        return render_history(self._histories(), self._repositories())
+    def report_history(self, implementation: str = '', specification: str = '') -> str:
+        """Return the runs of an implementation, against a specification, or of both together."""
+        history = History(self._histories(), self._repositories(), self._labels())
+        return history.render(implementation, specification)
 
     def report_matrix(self) -> str:
         """Return the newest result of each implementation against each specification."""
-        return render_matrix(self._histories(), self._repositories())
+        rows = self._env.macros.stored_sparql(_TESTED).rows
+        tested = {(row['implementation'], row['specification']) for row in rows}
+        matrix = Matrix(self._histories(), self._repositories(), tested, self._labels())
+        return matrix.render()
 
     def _histories(self) -> Histories:
-        return read_histories(self._env.macros.stored_sparql(_QUERY).rows)
+        return read_histories(self._env.macros.stored_sparql(_OUTCOMES).rows)
+
+    def _labels(self) -> dict[str, str]:
+        rows = self._env.macros.stored_sparql(_LABELS).rows
+        return {row['address']: row['label'] for row in rows}
 
     def _repositories(self) -> Repositories:
         return read_repositories(Path(self._env.project_dir))
