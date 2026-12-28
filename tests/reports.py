@@ -20,7 +20,7 @@ _PAGE_KEYS = ("title", "template", "hide", "search")
 _PAGE = Path(
     "pyld",
     "json-ld-framing",
-    "06315c2cd5105d114246e170f561cdcaedf5a5bb",
+    "c9a68bc3a150504bb0d602a7e71d7ee82619e17b",
     "3bf782ba9a40dd1b143435abe386d38df64f2b47.md",
 )
 
