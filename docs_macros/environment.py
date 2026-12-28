@@ -13,6 +13,7 @@ from jeeves.registry import Repositories, read_repositories
 _OUTCOMES = 'docs/queries/report-results.rq'
 _TESTED = 'docs/queries/tested-specifications.rq'
 _LABELS = 'docs/queries/labels.rq'
+_ICONS = 'docs/queries/implementation-icons.rq'
 
 
 class ReportMacros:
@@ -31,8 +32,9 @@ class ReportMacros:
         """Return the newest result of each implementation against each specification."""
         rows = self._env.macros.stored_sparql(_TESTED).rows
         tested = {(row['implementation'], row['specification']) for row in rows}
-        matrix = Matrix(self._histories(), self._repositories(), tested, self._labels())
-        return matrix.render()
+        labels = self._labels()
+        icons = self._icons()
+        return Matrix(self._histories(), self._repositories(), tested, labels, icons).render()
 
     def _histories(self) -> Histories:
         return read_histories(self._env.macros.stored_sparql(_OUTCOMES).rows)
@@ -40,6 +42,10 @@ class ReportMacros:
     def _labels(self) -> dict[str, str]:
         rows = self._env.macros.stored_sparql(_LABELS).rows
         return {row['address']: row['label'] for row in rows}
+
+    def _icons(self) -> dict[str, str]:
+        rows = self._env.macros.stored_sparql(_ICONS).rows
+        return {row['implementation']: row['icon'] for row in rows}
 
     def _repositories(self) -> Repositories:
         return read_repositories(Path(self._env.project_dir))
