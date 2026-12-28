@@ -1,0 +1,5 @@
+# The names of the implementations and specifications, by their addresses.
+SELECT ?address ?label WHERE {
+  ?address <http://www.w3.org/2000/01/rdf-schema#label> ?label .
+  FILTER(STRSTARTS(STR(?address), "https://github.com/"))
+}
