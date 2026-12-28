@@ -33,7 +33,7 @@ Our measurement on one [:fontawesome-brands-linux: Linux](https://kernel.org/) m
 | Test suite folder is protected from writing | :x:{ title="Measured on 28 December 2026: could write in it" } | :white_check_mark:{ title="Measured on 28 December 2026: could not write in it" } | :white_check_mark:{ title="Measured on 28 December 2026: could not write in it" } |
 | Tests passed | 1258 | 1256 (no network) :warning:{ title="The two failures needed the network" } | 1258 |
 
-In this trial, the Docker container ran with network, as a non-root user with `--read-only --cap-drop ALL --security-opt no-new-privileges`, memory and process limits, read-only mounts of only the needed folders, and one writable output folder. In this trial, dependencies were installed beforehand and mounted read-only.
+In this trial, the Docker container ran with network, as a non-root user with `--read-only --cap-drop ALL --security-opt no-new-privileges`, memory and process limits, read-only mounts of only the needed folders, and one writable output folder. Dependencies were installed beforehand and mounted read-only.
 
 ## :material-arrow-decision-outline: Decision
 
@@ -140,7 +140,6 @@ Reasons:
 
 - Unlike Bubblewrap, it also works on a Mac.
 - Compared with a virtual machine, there is less to maintain and it starts quicker (our inference).
-- It keeps the earlier decision.
 - Docker passed all PyLD tests in our measurement.
 
 The price: on Linux, isolation is weaker than with a virtual machine.
