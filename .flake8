@@ -12,3 +12,5 @@ allowed-module-metadata = __all__
 per-file-ignores =
     # Jeeves finds the project's commands through the imports in this file.
     jeeves/__init__.py: WPS412
+    # MkDocs-Macros finds `define_env` through the import in this file.
+    docs_macros/__init__.py: WPS412
