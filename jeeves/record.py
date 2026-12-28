@@ -1,16 +1,22 @@
 """Store the EARL reports of test runs in the repository."""
 
-import json
+from functools import partial
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
-from jeeves.checkout import commit_of, git, repository_of
-from jeeves.evidence import check_report
-from jeeves.page import Source, render_page, render_title
+from jeeves.checkout import git
+from jeeves.page import Source
 from jeeves.project import PROJECT, RUN_REPORTS, report_page
-from jeeves.registry import read_labels, read_repositories, tested_specifications
+from jeeves.registry import tested_specifications
+from jeeves.reports import (
+    checked_page,
+    for_each,
+    read_report,
+    runner_source,
+    submodule_address,
+)
 
 
 def record(
@@ -20,19 +26,10 @@ def record(
 ) -> None:
     """Write the page of each report, or of one specification, unless the commits pinned here have one."""
     names = [specification.resolve().name] if specification else tested_specifications(implementation)
-    failed = False
-    for name in names:
-        try:
-            _store(reports / f"{name}.jsonld", name, implementation)
-        except (typer.BadParameter, RecursionError) as error:
-            # The other reports can still be good.
-            typer.echo(f"{name}: {error}", err=True)
-            failed = True
-    if failed:
-        raise typer.Exit(1)
+    for_each(reports, names, partial(_store, implementation))
 
 
-def _store(source: Path, specification: str, implementation: str) -> None:
+def _store(implementation: str, specification: str, source: Path) -> None:
     suite = _pinned_source("Test suite", f"specifications/{specification}")
     tested = _pinned_source("Implementation", f"implementations/{implementation}")
     target = report_page(implementation, specification, tested.commit, suite.commit)
@@ -40,14 +37,7 @@ def _store(source: Path, specification: str, implementation: str) -> None:
         # The run skipped these commits.
         _write("", target)
         return
-    report = _read(source)
-    page = render_page(report, render_title(tested, suite, read_labels()))
-    check_report(report, page, [tested, suite, _runner()])
-    _write(page, target)
-
-
-def _runner() -> Source:
-    return Source("Runner", repository_of(PROJECT) or "", commit_of(PROJECT))
+    _write(checked_page(read_report(source), tested, suite, runner_source()), target)
 
 
 def _write(page: str, target: Path) -> None:
@@ -59,21 +49,7 @@ def _write(page: str, target: Path) -> None:
     typer.echo(target.relative_to(PROJECT))
 
 
-def _read(source: Path) -> dict:
-    try:
-        report = json.loads(source.read_text())
-    except (OSError, ValueError) as error:
-        raise typer.BadParameter(f"The report is not readable: {error}") from None
-    if not isinstance(report, dict):
-        raise typer.BadParameter("The report is not a JSON object.")
-    return report
-
-
 def _pinned_source(role: str, submodule: str) -> Source:
     """Return the commit of a submodule in the current commit, which needs no checkout of the submodule."""
-    group, _, name = submodule.partition("/")
-    addresses = getattr(read_repositories(), group)
-    if name not in addresses:
-        raise typer.BadParameter(f"{submodule} is not a submodule.")
-    commit = git(PROJECT, "rev-parse", "--verify", f"HEAD:{submodule}")
-    return Source(role, addresses[name], commit)
+    address = submodule_address(submodule)
+    return Source(role, address, git(PROJECT, "rev-parse", "--verify", f"HEAD:{submodule}"))
