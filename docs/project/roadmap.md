@@ -26,44 +26,20 @@ hide: [toc]
       "@type": "@id"
 
 $included:
-  - $id: roadmap:exact-versions
-    $type: pm:Task
-    label: Name the exact versions in each report
-    description: >-
-      A reader can repeat a run only with the same inputs. The report must name the revisions of the
-      implementation, the test suite & the runner, and the Python version.
-    status: closed
-
-  - $id: roadmap:honest-outcomes
-    $type: pm:Task
-    label: Keep other problems apart from failures of an implementation
-    description: >-
-      Today, a lost network connection looks like a defect in the implementation. The report must show it as
-      what it is. It must also tell two tests with the same ID apart.
-    status: open
-
   - $id: roadmap:formats
     $type: pm:Task
-    label: Agree on the formats of profiles & reports
+    label: Agree on the format of profiles
     description: >-
-      Specifications, runners & report pages need one shared description of what was tested & what came out.
+      A profile states which test suites, or which parts of them, prove that an implementation supports a
+      specification. YAML-LD needs one, because its profile also includes the JSON-LD suites.
     status: open
-
-  - $id: roadmap:isolation
-    $type: pm:Task
-    label: Decide how to run code that we do not trust
-    description: >-
-      The service runs implementations that other people wrote. Choose how to isolate them before it runs
-      without a person present.
-    status: closed
 
   - $id: roadmap:automated-tests
     $type: pm:Task
     label: Test the reports automatically on each change
     description: >-
-      Automated tests with a correct & a broken implementation, together with a review by someone other than
-      the author, show that the reports stay right.
-    blockedBy: [roadmap:exact-versions, roadmap:honest-outcomes]
+      Each change already runs the tests of the report code & all implementations. Still missing are tests with
+      a correct & a broken implementation, & a review by someone other than the author.
     status: open
 
   - $id: roadmap:suite-comparison
@@ -71,31 +47,14 @@ $included:
     label: Compare two versions of a test suite
     description: >-
       Run both versions on the same implementation, then show only the results that the change of the suite caused.
-    blockedBy: [roadmap:exact-versions, roadmap:honest-outcomes]
-    status: open
-
-  - $id: roadmap:publication
-    $type: pm:Task
-    label: Publish reports that never change
-    description: >-
-      Readers see what each implementation can do, and they can open the evidence behind each result.
-      A published report stays as it was.
-    blockedBy: [roadmap:formats, roadmap:automated-tests]
+      The run history already shows changed results, but only between stored reports.
     status: open
 
   - $id: roadmap:pull-requests
     $type: pm:Task
     label: Show authors the effect of a suite change before they merge it
     description: A pull request to a specification receives the comparison as feedback.
-    blockedBy: [roadmap:suite-comparison, roadmap:isolation]
-    status: open
-
-  - $id: roadmap:scheduled-runs
-    $type: pm:Task
-    label: Keep the published results current
-    description: Run the suites again when a suite or an implementation has a new version.
-    blockedBy: [roadmap:publication, roadmap:isolation]
-    contributesTo: urn:earl-report:goal
+    blockedBy: roadmap:suite-comparison
     status: open
 
   - $id: roadmap:field-trial
@@ -109,8 +68,8 @@ $included:
   - $id: roadmap:more-specifications
     $type: pm:Task
     label: Add more specifications & implementations
-    description: Start with YAML-LD, because it also needs the JSON-LD suites. CBOR-LD, RDF & SPARQL follow.
-    blockedBy: roadmap:publication
+    description: Start with YAML-LD. CBOR-LD, RDF & SPARQL follow.
+    blockedBy: [roadmap:formats, roadmap:automated-tests]
     contributesTo: urn:earl-report:goal
     status: open
 ---
