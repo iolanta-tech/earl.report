@@ -24,7 +24,8 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
-# The home page links to the pages of the implementations, the specifications and their reports.
+# MkDocs puts all other pages into the menu. The home page links to the pages of the implementations, the
+# specifications and their reports.
 not_in_nav: |
   /*/**
   !/project/**
@@ -66,14 +67,7 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
-nav:
-  - Reports: index.md
-  - Project:
-      - project/index.md
-      - Roadmap: project/roadmap.md
-      - Decisions:
-          - project/decisions/build-earl-report.md
-          - project/decisions/run-untrusted-implementations.md
-          - project/decisions/keep-conformance-history.md
