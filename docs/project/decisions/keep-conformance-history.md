@@ -1,4 +1,6 @@
 ---
+"@context": urn:earl-report:context:decision
+$type: Decision
 title: Keep the report of each Dependabot update in the repository
 status: decided
 date: 2026-12-28
