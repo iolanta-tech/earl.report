@@ -1,8 +1,6 @@
 # The first steps in each container. The file of the language and the commands of the implementation follow.
 set -eu
 tar --extract --no-same-owner --directory=/tmp
-mkdir /tmp/capture
-printf "%s" "$CAPTURE" > "/tmp/capture/$CAPTURE_NAME"
 export RESULTS=/tmp/results.json
 cd /tmp/implementation
 
