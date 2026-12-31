@@ -1,4 +1,6 @@
 ---
+"@context": urn:earl-report:context:decision
+$type: Decision
 title: Build earl.report
 status: decided
 date: 2026-12-28
