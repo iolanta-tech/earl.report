@@ -13,7 +13,7 @@ install_packages --no-default-groups --group test
 PYTHONPATH=/tmp/capture uv run --no-sync python -m pytest -p pytest_results tests/test_manifests.py \\
     --tests=/tmp/specification/tests/manifest.jsonld >&2 || test $? -eq 1
 """
-_RUNNER = Runner(
+RUNNER = Runner(
     label="PyLD",
     checkout=_CHECKOUT,
     test_runner=Path("tests", "test_manifests.py"),
@@ -33,4 +33,4 @@ def pyld(
     skip_stored: bool = False,
 ) -> None:
     """Run PyLD against its specifications, or against one checkout, and write an EARL report for each."""
-    write_reports(_RUNNER, specification, implementation, output, skip_stored=skip_stored)
+    write_reports(RUNNER, specification, implementation, output, skip_stored=skip_stored)
