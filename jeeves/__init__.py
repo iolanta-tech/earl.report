@@ -4,6 +4,7 @@ from jeeves.check import check
 from jeeves.compare import compare
 from jeeves.documentation import build, serve
 from jeeves.jsonld_js import jsonld_js
+from jeeves.lean_yaml_ld import lean_yaml_ld
 from jeeves.linting import lint
 from jeeves.pyld import pyld
 from jeeves.record import record
@@ -17,6 +18,7 @@ __all__ = (
     "check",
     "compare",
     "jsonld_js",
+    "lean_yaml_ld",
     "lint",
     "pyld",
     "record",
