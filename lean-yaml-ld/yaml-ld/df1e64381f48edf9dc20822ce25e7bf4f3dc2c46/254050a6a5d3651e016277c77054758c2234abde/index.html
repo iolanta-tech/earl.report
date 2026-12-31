@@ -1,0 +1,3228 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Independent conformance evidence for RDF and Linked Data">
+      
+      
+      
+        <link rel="canonical" href="https://earl.report/lean-yaml-ld/yaml-ld/df1e64381f48edf9dc20822ce25e7bf4f3dc2c46/254050a6a5d3651e016277c77054758c2234abde/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Lean YAML-LD df1e643 against YAML-LD 254050a - earl.report</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/colors.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/adr.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/diagrams.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/report.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="earl.report" class="md-header__button md-logo" aria-label="earl.report" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            earl.report
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lean YAML-LD df1e643 against YAML-LD 254050a
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+          
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg>
+    
+  
+  Reports
+
+      </a>
+    </li>
+  
+
+        
+      
+        
+          
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../project/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg>
+    
+  
+  Project
+
+        </a>
+      </li>
+    
+  
+
+        
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="earl.report" class="md-nav__button md-logo" aria-label="earl.report" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    earl.report
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../project/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 18H4V8h16m0-2h-8l-2-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../project/roadmap/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15a3 3 0 0 1 3 3 3 3 0 0 1-3 3 2.99 2.99 0 0 1-2.83-2H14v-2h1.17c.41-1.17 1.52-2 2.83-2m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m0-9a1.43 1.43 0 0 0 1.43-1.43 1.43 1.43 0 1 0-2.86 0A1.43 1.43 0 0 0 18 8m0-5.43a4 4 0 0 1 4 4C22 9.56 18 14 18 14s-4-4.44-4-7.43a4 4 0 0 1 4-4M8.83 17H10v2H8.83A2.99 2.99 0 0 1 6 21a3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V14h2v1.17c.85.3 1.53.98 1.83 1.83M6 17a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M6 3a3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83V10H5V8.83A2.99 2.99 0 0 1 3 6a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m5 14v-2h2v2zm-4-6H5v-2h2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../project/decisions/build-earl-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build earl.report
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--decided" title="Decided">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../project/decisions/keep-conformance-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keep the report of each Dependabot update in the repository
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--decided" title="Decided">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../project/decisions/run-untrusted-implementations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run untrusted implementations in Docker containers
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--decided" title="Decided">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../project/decisions/show-the-effect-of-a-pull-request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Show pull request authors the changed test results in …
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--undecided" title="Not decided yet">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+<nav class="md-path" aria-label="Breadcrumbs">
+  <ol class="md-path__list">
+    
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link"><span class="md-ellipsis">Reports</span></a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li class="md-path__item">
+      <a href="../../../" class="md-path__link">
+        <span class="md-ellipsis">Lean YAML-LD</span>
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    <li class="md-path__item">
+      <a href="../../" class="md-path__link">
+        <span class="md-ellipsis">YAML-LD</span>
+      </a>
+    </li>
+    
+    
+    
+    
+    
+    
+    
+  </ol>
+</nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+
+<a class="md-content__button md-icon" href="https://github.com/iolanta-tech/earl.report/blob/main/docs/lean-yaml-ld/yaml-ld/df1e64381f48edf9dc20822ce25e7bf4f3dc2c46/254050a6a5d3651e016277c77054758c2234abde.md?plain=1" title="View the EARL data of this report"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg></a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1 class="report-title">
+  <span>
+<a href="../../../">Lean YAML-LD</a> against <a href="../../../../yaml-ld/">YAML-LD</a></span>
+  
+  <time datetime="2026-12-31T22:04:03Z" title="2026-12-31 22:04:03 UTC">2026-12-31</time>
+</h1>
+
+
+
+<div class="result result--page">
+  <span class="test-bar" aria-hidden="true">
+    
+    <span class="test-bar__passed" style="flex-grow: 69"></span>
+    
+    <span class="test-bar__failed" style="flex-grow: 19"></span>
+    
+    <span class="test-bar__skipped" style="flex-grow: 5"></span>
+    
+  </span>
+  
+  <a class="result__number result__number--passed" href="#tests" title="Tests with the expected result">69 passed</a>
+  
+  <a class="result__number result__number--failed" href="#failures" title="Tests with another result than expected">19 failed</a>
+  
+  <a class="result__number result__number--skipped" href="#tests" title="Tests of the suite that did not run">5 skipped</a>
+  
+  
+</div>
+
+<div class="md-tags" id="versions">
+  
+  
+  
+<a class="md-tag" title="The tested commit: V-Sekai-fire/lean-yaml-ld" href="https://github.com/V-Sekai-fire/lean-yaml-ld/commit/df1e64381f48edf9dc20822ce25e7bf4f3dc2c46">
+  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>
+  Lean YAML-LD <code>df1e643</code></a>
+
+  
+  
+  
+  <span class="md-tag" title="The version of Lean that ran the implementation">
+    <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6 20 4.16-12.09L9.34 6H8V4h2c.42 0 .78.26.93.63L16.66 18H18v2h-2c-.43 0-.79-.27-.93-.64l-3.74-8.71L8.12 20z"/></svg></span>
+    Lean 4.34.1</span>
+  
+  
+  
+  
+  
+<a class="md-tag" title="The commit of the test suite: w3c/yaml-ld" href="https://github.com/w3c/yaml-ld/commit/254050a6a5d3651e016277c77054758c2234abde">
+  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>
+  YAML-LD tests <code>254050a</code></a>
+
+  
+  
+  
+  
+<a class="md-tag" title="The code of this site that ran the tests: iolanta-tech/earl.report" href="https://github.com/iolanta-tech/earl.report/commit/9c7350bfd353d046c7ee4ef4cb4ce6f9ebf3dc0e">
+  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>
+  Test runner <code>9c7350b</code></a>
+
+  
+  
+  
+  
+  <span class="md-tag" title="The container image that the tests ran in: docker.io/library/python@sha256:bc8edbf3f626229631e7e47125380d510ac0388948aba83a9bfa0da98d4452a8">
+    <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg></span>
+    python <code>bc8edbf</code></span>
+  
+  
+</div>
+
+
+<h2 id="failures"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2m2.59 6L12 10.59 9.41 8 8 9.41 10.59 12 8 14.59 9.41 16 12 13.41 14.59 16 16 14.59 13.41 12 16 9.41z"/></svg></span> Failures</h2>
+
+
+<div class="grid failures">
+
+
+
+
+
+
+
+<section class="card failure" id="multiple-documents-default">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L10" title="The definition of this test">multiple-documents-default</a>
+    Reject multiple YAML documents by default
+    
+    <a class="headerlink" href="#multiple-documents-default" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading more than one YAML document MUST fail.</p>
+  <ul class="failure__details">
+    
+    
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2">
+  
+  <input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio">
+  <input id="__tabbed_1_2" name="__tabbed_1" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_1_1">Output</label><label for="__tabbed_1_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/two-documents-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/two-documents-in.yamlld</a>
+</span>
+        
+<pre><code>"@context":
+  "@base": https://schema.org/
+"@id": https://w3.org/yaml-ld/
+"@type": WebContent
+name: YAML-LD
+---
+"@context":
+  "@base": https://schema.org/
+"@id": https://www.w3.org/TR/json-ld11/
+"@type": WebContent
+name: JSON-LD</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="html-selected-stream">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L73" title="The definition of this test">html-selected-stream</a>
+    Reject a selected multi-document script
+    
+    <a class="headerlink" href="#html-selected-stream" title="Link to this test">&para;</a>
+  </h3>
+  <p>With extractAllScripts true, every selected YAML-LD script MUST satisfy Stream Processing.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2">
+  
+  <input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio">
+  <input id="__tabbed_2_2" name="__tabbed_2" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_2_1">Output</label><label for="__tabbed_2_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/html/unselected-stream.html" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/html/unselected-stream.html</a>
+</span>
+        
+<pre><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>HTML script selection<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"application/ld+yaml"</span><span class="p">&gt;</span>
+<span class="s2">"@id"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//example.org/item</span>
+<span class="nx">https</span><span class="o">:</span><span class="c1">//example.org/value: item</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"application/ld+yaml"</span><span class="p">&gt;</span>
+<span class="s2">"@id"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//example.org/item</span>
+<span class="nx">https</span><span class="o">:</span><span class="c1">//example.org/value: item</span>
+<span class="o">---</span>
+<span class="s2">"@id"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//example.org/item</span>
+<span class="nx">https</span><span class="o">:</span><span class="c1">//example.org/value: item</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="cir-scalar-other-3-negative">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L181" title="The definition of this test">cir-scalar-other-3-negative</a>
+    Scalar with a node tag outside the YAML Core Schema
+    
+    <a class="headerlink" href="#cir-scalar-other-3-negative" title="Link to this test">&para;</a>
+  </h3>
+  <p>A YAML scalar whose resolved node tag is outside the YAML Core Schema MUST cause loading document failed.</p>
+  <ul class="failure__details">
+    
+    
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2">
+  
+  <input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio">
+  <input id="__tabbed_3_2" name="__tabbed_3" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_3_1">Output</label><label for="__tabbed_3_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/cir-scalar-other-3-negative-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/cir-scalar-other-3-negative-in.yamlld</a>
+</span>
+        
+<pre><code>%TAG !xsd! http://www.w3.org/2001/XMLSchema%23
+---
+"@context":
+  "@vocab": http://example.com/
+date: !xsd!date "2022-08-08"</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="html-and-yaml-streams">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L300" title="The definition of this test">html-and-yaml-streams</a>
+    Reject multiple documents in a selected YAML-LD script
+    
+    <a class="headerlink" href="#html-and-yaml-streams" title="Link to this test">&para;</a>
+  </h3>
+  <p>Each selected YAML-LD script MUST satisfy Stream Processing.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2">
+  
+  <input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio">
+  <input id="__tabbed_4_2" name="__tabbed_4" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_4_1">Output</label><label for="__tabbed_4_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/html/stream.html" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/html/stream.html</a>
+</span>
+        
+<pre><code><span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"application/ld+yaml"</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="s2">"@context"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//json-ld.org/contexts/person.jsonld</span>
+<span class="w">        </span><span class="s2">"@id"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//dbpedia.org/resource/John_Lennon</span>
+<span class="w">        </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">John</span><span class="w"> </span><span class="nx">Lennon</span>
+<span class="w">        </span><span class="nx">born</span><span class="o">:</span><span class="w"> </span><span class="mf">1940</span><span class="o">-</span><span class="mf">10</span><span class="o">-</span><span class="mf">09</span>
+<span class="w">        </span><span class="nx">spouse</span><span class="o">:</span>
+<span class="w">          </span><span class="o">-</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//dbpedia.org/resource/Yoko_Ono</span>
+<span class="w">          </span><span class="o">-</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//dbpedia.org/resource/Cynthia_Lennon</span>
+<span class="o">---</span>
+<span class="w">        </span><span class="s2">"@context"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//json-ld.org/contexts/person.jsonld</span>
+<span class="w">        </span><span class="s2">"@id"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//dbpedia.org/resource/Yoko_Ono</span>
+<span class="w">        </span><span class="nx">born</span><span class="o">:</span><span class="w"> </span><span class="mf">1933</span><span class="o">-</span><span class="mo">02</span><span class="o">-</span><span class="mf">18</span>
+<span class="o">---</span>
+<span class="w">        </span><span class="s2">"@context"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//json-ld.org/contexts/person.jsonld</span>
+<span class="w">        </span><span class="s2">"@id"</span><span class="o">:</span><span class="w"> </span><span class="nx">https</span><span class="o">:</span><span class="c1">//dbpedia.org/resource/Cynthia_Lennon</span>
+<span class="w">        </span><span class="nx">born</span><span class="o">:</span><span class="w"> </span><span class="mf">1939</span><span class="o">-</span><span class="mf">09</span><span class="o">-</span><span class="mf">10</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hi!<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span></code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="two-documents-from-stream">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L342" title="The definition of this test">two-documents-from-stream</a>
+    Reject multiple YAML documents: two-documents-from-stream
+    
+    <a class="headerlink" href="#two-documents-from-stream" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2">
+  
+  <input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio">
+  <input id="__tabbed_5_2" name="__tabbed_5" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_5_1">Output</label><label for="__tabbed_5_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/two-documents-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/two-documents-in.yamlld</a>
+</span>
+        
+<pre><code>"@context":
+  "@base": https://schema.org/
+"@id": https://w3.org/yaml-ld/
+"@type": WebContent
+name: YAML-LD
+---
+"@context":
+  "@base": https://schema.org/
+"@id": https://www.w3.org/TR/json-ld11/
+"@type": WebContent
+name: JSON-LD</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="one-document-from-stream">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L357" title="The definition of this test">one-document-from-stream</a>
+    Reject multiple YAML documents: one-document-from-stream
+    
+    <a class="headerlink" href="#one-document-from-stream" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: false</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2">
+  
+  <input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio">
+  <input id="__tabbed_6_2" name="__tabbed_6" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_6_1">Output</label><label for="__tabbed_6_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/two-documents-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/two-documents-in.yamlld</a>
+</span>
+        
+<pre><code>"@context":
+  "@base": https://schema.org/
+"@id": https://w3.org/yaml-ld/
+"@type": WebContent
+name: YAML-LD
+---
+"@context":
+  "@base": https://schema.org/
+"@id": https://www.w3.org/TR/json-ld11/
+"@type": WebContent
+name: JSON-LD</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="shared-blank-node-from-stream">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L372" title="The definition of this test">shared-blank-node-from-stream</a>
+    Reject multiple YAML documents: shared-blank-node-from-stream
+    
+    <a class="headerlink" href="#shared-blank-node-from-stream" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2">
+  
+  <input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio">
+  <input id="__tabbed_7_2" name="__tabbed_7" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_7_1">Output</label><label for="__tabbed_7_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/shared-blank-node-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/shared-blank-node-in.yamlld</a>
+</span>
+        
+<pre><code>"@context":
+  ex: https://example.org/
+"@id": _:shared
+ex:first: first
+---
+"@context":
+  ex: https://example.org/
+"@id": _:shared
+ex:second: second</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="empty-document-from-stream">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L387" title="The definition of this test">empty-document-from-stream</a>
+    Reject multiple YAML documents: empty-document-from-stream
+    
+    <a class="headerlink" href="#empty-document-from-stream" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2">
+  
+  <input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio">
+  <input id="__tabbed_8_2" name="__tabbed_8" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_8_1">Output</label><label for="__tabbed_8_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/empty-document-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/empty-document-in.yamlld</a>
+</span>
+        
+<pre><code>"@context":
+  "@vocab": https://example.org/
+"@id": https://example.org/first
+value: first
+---
+---
+"@context":
+  "@vocab": https://example.org/
+"@id": https://example.org/second
+value: second</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="empty-document-from-stream-rdf">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L402" title="The definition of this test">empty-document-from-stream-rdf</a>
+    Reject multiple YAML documents: empty-document-from-stream-rdf
+    
+    <a class="headerlink" href="#empty-document-from-stream-rdf" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2">
+  
+  <input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio">
+  <input id="__tabbed_9_2" name="__tabbed_9" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_9_1">Output</label><label for="__tabbed_9_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/empty-document-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/empty-document-in.yamlld</a>
+</span>
+        
+<pre><code>"@context":
+  "@vocab": https://example.org/
+"@id": https://example.org/first
+value: first
+---
+---
+"@context":
+  "@vocab": https://example.org/
+"@id": https://example.org/second
+value: second</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="all-empty">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L547" title="The definition of this test">all-empty</a>
+    Reject multiple YAML documents: all-empty
+    
+    <a class="headerlink" href="#all-empty" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: false</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2">
+  
+  <input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio">
+  <input id="__tabbed_10_2" name="__tabbed_10" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_10_1">Output</label><label for="__tabbed_10_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/all-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/all-empty-in.yamlld</a>
+</span>
+        
+<pre><code>---
+---
+---</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="all-empty-all">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L562" title="The definition of this test">all-empty-all</a>
+    Reject multiple YAML documents: all-empty-all
+    
+    <a class="headerlink" href="#all-empty-all" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2">
+  
+  <input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio">
+  <input id="__tabbed_11_2" name="__tabbed_11" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_11_1">Output</label><label for="__tabbed_11_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/all-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/all-empty-in.yamlld</a>
+</span>
+        
+<pre><code>---
+---
+---</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="all-empty-rdf">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L577" title="The definition of this test">all-empty-rdf</a>
+    Reject multiple YAML documents: all-empty-rdf
+    
+    <a class="headerlink" href="#all-empty-rdf" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: false</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2">
+  
+  <input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio">
+  <input id="__tabbed_12_2" name="__tabbed_12" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_12_1">Output</label><label for="__tabbed_12_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/all-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/all-empty-in.yamlld</a>
+</span>
+        
+<pre><code>---
+---
+---</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="all-empty-rdf-all">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L592" title="The definition of this test">all-empty-rdf-all</a>
+    Reject multiple YAML documents: all-empty-rdf-all
+    
+    <a class="headerlink" href="#all-empty-rdf-all" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="13:2">
+  
+  <input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio">
+  <input id="__tabbed_13_2" name="__tabbed_13" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_13_1">Output</label><label for="__tabbed_13_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/all-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/all-empty-in.yamlld</a>
+</span>
+        
+<pre><code>---
+---
+---</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="leading-empty-all">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L607" title="The definition of this test">leading-empty-all</a>
+    Reject multiple YAML documents: leading-empty-all
+    
+    <a class="headerlink" href="#leading-empty-all" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2">
+  
+  <input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio">
+  <input id="__tabbed_14_2" name="__tabbed_14" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_14_1">Output</label><label for="__tabbed_14_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/leading-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/leading-empty-in.yamlld</a>
+</span>
+        
+<pre><code>---
+---
+"@id": https://example.org/item
+https://example.org/value: item</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="leading-empty-default">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L622" title="The definition of this test">leading-empty-default</a>
+    Reject multiple YAML documents: leading-empty-default
+    
+    <a class="headerlink" href="#leading-empty-default" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="15:2">
+  
+  <input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio">
+  <input id="__tabbed_15_2" name="__tabbed_15" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_15_1">Output</label><label for="__tabbed_15_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/leading-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/leading-empty-in.yamlld</a>
+</span>
+        
+<pre><code>---
+---
+"@id": https://example.org/item
+https://example.org/value: item</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="leading-empty-rdf">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L634" title="The definition of this test">leading-empty-rdf</a>
+    Reject multiple YAML documents: leading-empty-rdf
+    
+    <a class="headerlink" href="#leading-empty-rdf" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="16:2">
+  
+  <input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio">
+  <input id="__tabbed_16_2" name="__tabbed_16" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_16_1">Output</label><label for="__tabbed_16_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/leading-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/leading-empty-in.yamlld</a>
+</span>
+        
+<pre><code>---
+---
+"@id": https://example.org/item
+https://example.org/value: item</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="trailing-empty-all">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L649" title="The definition of this test">trailing-empty-all</a>
+    Reject multiple YAML documents: trailing-empty-all
+    
+    <a class="headerlink" href="#trailing-empty-all" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="17:2">
+  
+  <input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio">
+  <input id="__tabbed_17_2" name="__tabbed_17" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_17_1">Output</label><label for="__tabbed_17_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/trailing-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/trailing-empty-in.yamlld</a>
+</span>
+        
+<pre><code>"@id": https://example.org/item
+https://example.org/value: item
+---</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="trailing-empty-default">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L664" title="The definition of this test">trailing-empty-default</a>
+    Reject multiple YAML documents: trailing-empty-default
+    
+    <a class="headerlink" href="#trailing-empty-default" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="18:2">
+  
+  <input checked="checked" id="__tabbed_18_1" name="__tabbed_18" type="radio">
+  <input id="__tabbed_18_2" name="__tabbed_18" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_18_1">Output</label><label for="__tabbed_18_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/trailing-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/trailing-empty-in.yamlld</a>
+</span>
+        
+<pre><code>"@id": https://example.org/item
+https://example.org/value: item
+---</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card failure" id="trailing-empty-rdf">
+  <h3>
+    <a class="test test--failed" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld#L676" title="The definition of this test">trailing-empty-rdf</a>
+    Reject multiple YAML documents: trailing-empty-rdf
+    
+    <a class="headerlink" href="#trailing-empty-rdf" title="Link to this test">&para;</a>
+  </h3>
+  <p>Loading a YAML-LD stream with more than one document MUST fail, regardless of extractAllScripts.</p>
+  <ul class="failure__details">
+    
+    
+    
+    <li><code>extractAllScripts: true</code></li>
+    
+  </ul>
+  
+  
+  
+
+
+
+
+
+<div class="tabbed-set tabbed-alternate" data-tabs="19:2">
+  
+  <input checked="checked" id="__tabbed_19_1" name="__tabbed_19" type="radio">
+  <input id="__tabbed_19_2" name="__tabbed_19" type="radio">
+  <div class="tabbed-labels">
+    <label for="__tabbed_19_1">Output</label><label for="__tabbed_19_2">Input</label></div>
+  <div class="tabbed-content">
+    <div class="tabbed-block">
+
+
+
+
+<div class="highlight">
+
+  
+  <span class="filename">
+    <span class="diff-key diff-key--expected">Expected error</span>
+    
+    <span class="diff-key diff-key--actual">Actual</span>
+  </span>
+  <div class="diff" tabindex="0">
+    
+    
+    
+    <pre class="diff__expected" aria-label="Expected"><span class="diff__line">loading document failed
+</span></pre>
+    
+    
+    
+    <pre class="diff__actual" aria-label="Actual"><span class="diff__line">want error 'loading document failed', got a result
+</span></pre>
+    
+    
+  </div>
+
+</div>
+</div>
+    
+    <div class="tabbed-block">
+      <div class="highlight">
+        <span class="filename">
+<a class="file-link" href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/cases/streams/trailing-empty-in.yamlld" title="Open this file of the test suite on GitHub"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span>cases/streams/trailing-empty-in.yamlld</a>
+</span>
+        
+<pre><code>"@id": https://example.org/item
+https://example.org/value: item
+---</code></pre>
+
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+  
+</section>
+
+
+
+</div>
+
+
+<h2 id="tests"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg></span> All tests</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details class="test-group" id="tests-manifest" data-skipped>
+<summary>
+  <h3>manifest</h3>
+  <span class="test-bar" aria-hidden="true">
+    
+    <span class="test-bar__passed" style="flex-grow: 69"></span>
+    
+    <span class="test-bar__failed" style="flex-grow: 19"></span>
+    
+    <span class="test-bar__skipped" style="flex-grow: 5"></span>
+    
+  </span>
+  <small>69 of 88 passed &middot; <strong>19 failed</strong> &middot; 5 skipped</small>
+</summary>
+
+<p class="test-group__source"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span> <a href="https://github.com/w3c/yaml-ld/blob/254050a6a5d3651e016277c77054758c2234abde/tests/manifest.jsonld" title="The manifest of these tests">manifest.jsonld</a></p>
+
+
+
+
+<ul class="tests tests--long">
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#aa-cycles-1-positive" title="passed" aria-label="aa-cycles-1-positive: passed">aa-cycles-1-positive</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#aa-cycles-2-negative" title="passed" aria-label="aa-cycles-2-negative: passed">aa-cycles-2-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#aa-cycles-3-positive" title="passed" aria-label="aa-cycles-3-positive: passed">aa-cycles-3-positive</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#aa-information-1-positive" title="passed" aria-label="aa-information-1-positive: passed">aa-information-1-positive</a></li>
+  
+  
+  <li><a class="test test--failed" href="#all-empty" title="failed" aria-label="all-empty: failed">all-empty</a></li>
+  
+  
+  <li><a class="test test--failed" href="#all-empty-all" title="failed" aria-label="all-empty-all: failed">all-empty-all</a></li>
+  
+  
+  <li><a class="test test--failed" href="#all-empty-rdf" title="failed" aria-label="all-empty-rdf: failed">all-empty-rdf</a></li>
+  
+  
+  <li><a class="test test--failed" href="#all-empty-rdf-all" title="failed" aria-label="all-empty-rdf-all: failed">all-empty-rdf-all</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-document-content-1-negative" title="passed" aria-label="cir-document-content-1-negative: passed">cir-document-content-1-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-mapping-key-1-negative" title="passed" aria-label="cir-mapping-key-1-negative: passed">cir-mapping-key-1-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-mapping-key-2-negative" title="passed" aria-label="cir-mapping-key-2-negative: passed">cir-mapping-key-2-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-mapping-key-3-negative" title="passed" aria-label="cir-mapping-key-3-negative: passed">cir-mapping-key-3-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-mapping-key-4-negative" title="passed" aria-label="cir-mapping-key-4-negative: passed">cir-mapping-key-4-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-mapping-key-5-negative" title="passed" aria-label="cir-mapping-key-5-negative: passed">cir-mapping-key-5-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-mapping-key-6-negative" title="passed" aria-label="cir-mapping-key-6-negative: passed">cir-mapping-key-6-negative</a></li>
+  
+  
+  <li><a class="test test--skipped" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-scalar-core-1-positive" title="skipped" aria-label="cir-scalar-core-1-positive: skipped">cir-scalar-core-1-positive</a></li>
+  
+  
+  <li><a class="test test--skipped" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-scalar-core-2-positive" title="skipped" aria-label="cir-scalar-core-2-positive: skipped">cir-scalar-core-2-positive</a></li>
+  
+  
+  <li><a class="test test--skipped" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-scalar-i18n-1-positive" title="skipped" aria-label="cir-scalar-i18n-1-positive: skipped">cir-scalar-i18n-1-positive</a></li>
+  
+  
+  <li><a class="test test--skipped" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-scalar-other-1-positive" title="skipped" aria-label="cir-scalar-other-1-positive: skipped">cir-scalar-other-1-positive</a></li>
+  
+  
+  <li><a class="test test--skipped" href="https://w3c.github.io/yaml-ld/tests/manifest#cir-scalar-other-2-positive" title="skipped" aria-label="cir-scalar-other-2-positive: skipped">cir-scalar-other-2-positive</a></li>
+  
+  
+  <li><a class="test test--failed" href="#cir-scalar-other-3-negative" title="failed" aria-label="cir-scalar-other-3-negative: failed">cir-scalar-other-3-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#comments-only" title="passed" aria-label="comments-only: passed">comments-only</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#compact-local-json-ld-context" title="passed" aria-label="compact-local-json-ld-context: passed">compact-local-json-ld-context</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-bool-false" title="passed" aria-label="core-bool-false: passed">core-bool-false</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-bool-false-upper" title="passed" aria-label="core-bool-false-upper: passed">core-bool-false-upper</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-bool-true" title="passed" aria-label="core-bool-true: passed">core-bool-true</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-bool-true-title" title="passed" aria-label="core-bool-true-title: passed">core-bool-true-title</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-date-ymd" title="passed" aria-label="core-date-ymd: passed">core-date-ymd</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-basic" title="passed" aria-label="core-float-basic: passed">core-float-basic</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-inf-negative" title="passed" aria-label="core-float-inf-negative: passed">core-float-inf-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-nan-mixed-negative" title="passed" aria-label="core-float-nan-mixed-negative: passed">core-float-nan-mixed-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-nan-negative" title="passed" aria-label="core-float-nan-negative: passed">core-float-nan-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-nan-upper-negative" title="passed" aria-label="core-float-nan-upper-negative: passed">core-float-nan-upper-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-neg-inf-negative" title="passed" aria-label="core-float-neg-inf-negative: passed">core-float-neg-inf-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-plus-inf-negative" title="passed" aria-label="core-float-plus-inf-negative: passed">core-float-plus-inf-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-float-scientific" title="passed" aria-label="core-float-scientific: passed">core-float-scientific</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-int-decimal" title="passed" aria-label="core-int-decimal: passed">core-int-decimal</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-int-hex" title="passed" aria-label="core-int-hex: passed">core-int-hex</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-int-octal" title="passed" aria-label="core-int-octal: passed">core-int-octal</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-null-null" title="passed" aria-label="core-null-null: passed">core-null-null</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-null-tilde" title="passed" aria-label="core-null-tilde: passed">core-null-tilde</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-null-upper" title="passed" aria-label="core-null-upper: passed">core-null-upper</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-yaml11-no" title="passed" aria-label="core-yaml11-no: passed">core-yaml11-no</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-yaml11-off" title="passed" aria-label="core-yaml11-off: passed">core-yaml11-off</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-yaml11-on" title="passed" aria-label="core-yaml11-on: passed">core-yaml11-on</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-yaml11-yes" title="passed" aria-label="core-yaml11-yes: passed">core-yaml11-yes</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-yaml11-yes-title" title="passed" aria-label="core-yaml11-yes-title: passed">core-yaml11-yes-title</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#core-yaml11-yes-upper" title="passed" aria-label="core-yaml11-yes-upper: passed">core-yaml11-yes-upper</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cr-comments-1-positive" title="passed" aria-label="cr-comments-1-positive: passed">cr-comments-1-positive</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cr-utf8-1-positive" title="passed" aria-label="cr-utf8-1-positive: passed">cr-utf8-1-positive</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cr-utf8-2-negative" title="passed" aria-label="cr-utf8-2-negative: passed">cr-utf8-2-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cr-well-formed-1-positive" title="passed" aria-label="cr-well-formed-1-positive: passed">cr-well-formed-1-positive</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cr-well-formed-2-negative" title="passed" aria-label="cr-well-formed-2-negative: passed">cr-well-formed-2-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#cr-well-formed-3-negative" title="passed" aria-label="cr-well-formed-3-negative: passed">cr-well-formed-3-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#empty-document" title="passed" aria-label="empty-document: passed">empty-document</a></li>
+  
+  
+  <li><a class="test test--failed" href="#empty-document-from-stream" title="failed" aria-label="empty-document-from-stream: failed">empty-document-from-stream</a></li>
+  
+  
+  <li><a class="test test--failed" href="#empty-document-from-stream-rdf" title="failed" aria-label="empty-document-from-stream-rdf: failed">empty-document-from-stream-rdf</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#empty-document-rdf" title="passed" aria-label="empty-document-rdf: passed">empty-document-rdf</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#flatten" title="passed" aria-label="flatten: passed">flatten</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#frame-t0001" title="passed" aria-label="frame-t0001: passed">frame-t0001</a></li>
+  
+  
+  <li><a class="test test--failed" href="#html-and-yaml-streams" title="failed" aria-label="html-and-yaml-streams: failed">html-and-yaml-streams</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#html-dedent-needed" title="passed" aria-label="html-dedent-needed: passed">html-dedent-needed</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#html-dedent-not-needed" title="passed" aria-label="html-dedent-not-needed: passed">html-dedent-not-needed</a></li>
+  
+  
+  <li><a class="test test--failed" href="#html-selected-stream" title="failed" aria-label="html-selected-stream: failed">html-selected-stream</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#html-unselected-stream" title="passed" aria-label="html-unselected-stream: passed">html-unselected-stream</a></li>
+  
+  
+  <li><a class="test test--failed" href="#leading-empty-all" title="failed" aria-label="leading-empty-all: failed">leading-empty-all</a></li>
+  
+  
+  <li><a class="test test--failed" href="#leading-empty-default" title="failed" aria-label="leading-empty-default: failed">leading-empty-default</a></li>
+  
+  
+  <li><a class="test test--failed" href="#leading-empty-rdf" title="failed" aria-label="leading-empty-rdf: failed">leading-empty-rdf</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#local-json-ld-context" title="passed" aria-label="local-json-ld-context: passed">local-json-ld-context</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#mixed-script-types" title="passed" aria-label="mixed-script-types: passed">mixed-script-types</a></li>
+  
+  
+  <li><a class="test test--failed" href="#multiple-documents-default" title="failed" aria-label="multiple-documents-default: failed">multiple-documents-default</a></li>
+  
+  
+  <li><a class="test test--failed" href="#one-document-from-stream" title="failed" aria-label="one-document-from-stream: failed">one-document-from-stream</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-boolean-negative" title="passed" aria-label="root-boolean-negative: passed">root-boolean-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-float-negative" title="passed" aria-label="root-float-negative: passed">root-float-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-integer-negative" title="passed" aria-label="root-integer-negative: passed">root-integer-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-null-null" title="passed" aria-label="root-null-null: passed">root-null-null</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-null-tilde" title="passed" aria-label="root-null-tilde: passed">root-null-tilde</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-null-title" title="passed" aria-label="root-null-title: passed">root-null-title</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-null-upper" title="passed" aria-label="root-null-upper: passed">root-null-upper</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-quoted-null-negative" title="passed" aria-label="root-quoted-null-negative: passed">root-quoted-null-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-quoted-tilde-negative" title="passed" aria-label="root-quoted-tilde-negative: passed">root-quoted-tilde-negative</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#root-string-negative" title="passed" aria-label="root-string-negative: passed">root-string-negative</a></li>
+  
+  
+  <li><a class="test test--failed" href="#shared-blank-node-from-stream" title="failed" aria-label="shared-blank-node-from-stream: failed">shared-blank-node-from-stream</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#single-document-mapping" title="passed" aria-label="single-document-mapping: passed">single-document-mapping</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#single-document-nested-sequences" title="passed" aria-label="single-document-nested-sequences: passed">single-document-nested-sequences</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#single-document-sequence" title="passed" aria-label="single-document-sequence: passed">single-document-sequence</a></li>
+  
+  
+  <li><a class="test test--failed" href="#trailing-empty-all" title="failed" aria-label="trailing-empty-all: failed">trailing-empty-all</a></li>
+  
+  
+  <li><a class="test test--failed" href="#trailing-empty-default" title="failed" aria-label="trailing-empty-default: failed">trailing-empty-default</a></li>
+  
+  
+  <li><a class="test test--failed" href="#trailing-empty-rdf" title="failed" aria-label="trailing-empty-rdf: failed">trailing-empty-rdf</a></li>
+  
+  
+  <li><a class="test test--failed" href="#two-documents-from-stream" title="failed" aria-label="two-documents-from-stream: failed">two-documents-from-stream</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#whitespace-only" title="passed" aria-label="whitespace-only: passed">whitespace-only</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#zero-documents" title="passed" aria-label="zero-documents: passed">zero-documents</a></li>
+  
+  
+  <li><a class="test test--passed" href="https://w3c.github.io/yaml-ld/tests/manifest#zero-documents-rdf" title="passed" aria-label="zero-documents-rdf: passed">zero-documents-rdf</a></li>
+  
+</ul>
+
+</details>
+
+
+
+<script>
+  const skippedLink = document.querySelector(".result__number--skipped[href]");
+  const skippedGroups = document.querySelectorAll(".test-group[data-skipped]");
+  if (skippedLink && skippedGroups.length) {
+    skippedLink.hash = skippedGroups[0].id;
+    skippedLink.addEventListener("click", () => skippedGroups.forEach((group) => { group.open = true; }));
+  }
+</script>
+
+
+<details class="example" id="replay">
+  <summary>Replay</summary>
+  <p>
+    You need <a href="https://git-scm.com/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"/></svg></span> Git</a>,
+    <a href="https://docs.docker.com/get-started/get-docker/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg></span> Docker</a> &amp;
+    <a href="https://docs.astral.sh/uv/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m0 .106.05 11.95.04 9.56a2.39 2.39 0 0 0 2.4 2.379l9.56-.04 5.975-.026.608-.002c1.316-.006 2.38-1.097 2.38-2.413h1.094v2.39H24L23.9.005 12.905.051l.046 9.525v5.963h-1.958l.046-5.955-.046-9.525Z"/></svg></span> uv</a>.
+    These commands run the same tests on the commits of this report:
+  </p>
+  <div class="highlight"><pre><code>git clone https://github.com/iolanta-tech/earl.report.git
+cd earl.report
+git checkout 9c7350bfd353d046c7ee4ef4cb4ce6f9ebf3dc0e
+git submodule update --init implementations/lean-yaml-ld specifications/yaml-ld
+uv run j lean-yaml-ld --specification specifications/yaml-ld
+uv run j record --implementation lean-yaml-ld --specification specifications/yaml-ld
+</code></pre></div>
+  
+  <p>The last command writes your own copy of this page: <code>docs/lean-yaml-ld/yaml-ld/df1e64381f48edf9dc20822ce25e7bf4f3dc2c46/254050a6a5d3651e016277c77054758c2234abde.md</code>. Only its dates differ if the results are the same.</p>
+  
+</details>
+
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.path", "content.action.edit", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
