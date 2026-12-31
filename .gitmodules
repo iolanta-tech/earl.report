@@ -22,3 +22,6 @@
 [submodule "implementations/ruby-yaml-ld"]
 	path = implementations/ruby-yaml-ld
 	url = https://github.com/ruby-rdf/yaml-ld.git
+[submodule "implementations/lean-yaml-ld"]
+	path = implementations/lean-yaml-ld
+	url = https://github.com/V-Sekai-fire/lean-yaml-ld.git
