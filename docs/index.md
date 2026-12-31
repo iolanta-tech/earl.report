@@ -1,4 +1,5 @@
 ---
+title: Reports
 hide: [navigation, toc]
 icon: material/clipboard-check-outline
 ---
