@@ -36,7 +36,7 @@ With [:fontawesome-brands-github: `ruby-rdf/yaml-ld`](https://github.com/ruby-rd
 | `#cir-collection-other-3-negative` | :x:{ title="Failed" } |
 | `#cir-collection-other-4-negative` | :x:{ title="Failed" } |
 
-[:fontawesome-brands-github: `digitalbazaar/pyld`](https://github.com/digitalbazaar/pyld) (PyLD) has its YAML-LD support still in open pull requests, starting with [https://github.com/digitalbazaar/pyld/pull/299](https://github.com/digitalbazaar/pyld/pull/299), so earl.report tests only Ruby YAML-LD at first.
+[:fontawesome-brands-github: `digitalbazaar/pyld`](https://github.com/digitalbazaar/pyld) (PyLD) has its YAML-LD support still in open pull requests, starting with [https://github.com/digitalbazaar/pyld/pull/299](https://github.com/digitalbazaar/pyld/pull/299), so earl.report does not test PyLD against YAML-LD yet.
 
 ### Proposed for exclusion
 
