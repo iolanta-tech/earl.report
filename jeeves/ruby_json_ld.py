@@ -24,7 +24,7 @@ for outcome in passed failed; do
     fi
 done
 """
-_RUNNER = Runner(
+RUNNER = Runner(
     label="Ruby JSON-LD",
     checkout=_CHECKOUT,
     test_runner=Path("script", "tc"),
@@ -44,4 +44,4 @@ def ruby_json_ld(
     skip_stored: bool = False,
 ) -> None:
     """Run Ruby's JSON-LD against its specifications, or against one checkout, and write an EARL report for each."""
-    write_reports(_RUNNER, specification, implementation, output, skip_stored=skip_stored)
+    write_reports(RUNNER, specification, implementation, output, skip_stored=skip_stored)
