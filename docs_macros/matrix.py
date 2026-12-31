@@ -1,12 +1,10 @@
 """Render the newest result of each implementation against each specification."""
 
-from collections.abc import Iterator
 from typing import NamedTuple
 
 from docs_macros.history import Histories, Report
 from docs_macros.repositories import page_link
 from docs_macros.results import result_link
-from docs_macros.skipped import skipped_difference
 from jeeves.registry import Repositories
 
 
@@ -26,12 +24,11 @@ class Matrix(NamedTuple):
         """Return the table as Markdown."""
         specifications = self.repositories.specifications
         links = [self._link(*specification) for specification in specifications.items()]
-        table = '\n'.join((
+        return '\n'.join((
             _line('Implementation', *links),
             _line('---', *(':-:' for _ in specifications)),
             *map(self._row, self.repositories.implementations),
         ))
-        return '\n\n'.join((table, *self._differences()))
 
     def _row(self, implementation: str) -> str:
         address = self.repositories.implementations[implementation]
@@ -52,21 +49,6 @@ class Matrix(NamedTuple):
             return ''
         reports = self.histories.get((implementation, specification))
         return _newest_result(reports[-1]) if reports else ':question:{ title="No report yet" }'
-
-    def _differences(self) -> Iterator[str]:
-        """Name each specification whose implementations skip different numbers of tests."""
-        for specification, address in self.repositories.specifications.items():
-            difference = skipped_difference(self.labels[address], self._newest(specification))
-            if difference:
-                yield difference
-
-    def _newest(self, specification: str) -> dict[str, Report]:
-        """Return the newest report of each implementation, by the name of the implementation."""
-        return {
-            self.labels[address]: self.histories[name, specification][-1]
-            for name, address in self.repositories.implementations.items()
-            if (name, specification) in self.histories
-        }
 
 
 def _newest_result(report: Report) -> str:
