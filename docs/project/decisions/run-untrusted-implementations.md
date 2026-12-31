@@ -1,4 +1,6 @@
 ---
+"@context": urn:earl-report:context:decision
+$type: Decision
 title: Run untrusted implementations in Docker containers
 status: decided
 date: 2026-12-28
