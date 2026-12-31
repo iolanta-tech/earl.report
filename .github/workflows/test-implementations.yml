@@ -35,6 +35,7 @@ jobs:
           - {name: ruby-json-ld, label: Ruby JSON-LD}
           - {name: ruby-yaml-ld, label: Ruby YAML-LD}
           - {name: sophia-rs, label: Sophia}
+          - {name: lean-yaml-ld, label: Lean YAML-LD}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,6 +74,7 @@ jobs:
           - {name: ruby-json-ld, label: Ruby JSON-LD}
           - {name: ruby-yaml-ld, label: Ruby YAML-LD}
           - {name: sophia-rs, label: Sophia}
+          - {name: lean-yaml-ld, label: Lean YAML-LD}
     permissions:
       actions: write
       contents: write
