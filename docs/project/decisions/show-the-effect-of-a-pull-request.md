@@ -151,5 +151,5 @@ D, a pull request comment from [`pull_request_target`](https://docs.github.com/e
 
 #### Implementation Steps
 
-- [ ] Add the YAML-LD suite & Ruby YAML-LD to earl.report. This suite has all tests in one manifest, while the JSON-LD suites have a list of manifests. Ruby gives the tests other addresses than the suite does, so the reports must translate them.
+- [x] Add the YAML-LD suite & Ruby YAML-LD to earl.report. This suite has all tests in one manifest, while the JSON-LD suites have a list of manifests. Ruby gives the tests other addresses than the suite does, so the reports must translate them.
 - [ ] Test PyLD against the YAML-LD suite when its support is merged.
