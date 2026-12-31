@@ -95,7 +95,7 @@ Each report names the commit of this repository that ran it. That commit pins th
 
 - Dependabot opens one pull request for each submodule, so neighbouring reports normally differ in one input.
 - Each pair of an implementation & a specification adds at most ≈100 reports a year: one for each weekly update of either.
-- The test program of Sophia is in a repository of its own, & `jeeves/sophia_rs.py` pins its commit. Dependabot does not update that commit. When Sophia gets a version that the test program does not accept, its runs fail until we change the commit.
+- The test program of Sophia & its command `sop` are in repositories of their own, & `jeeves/sophia_rs.py` pins their commits. Dependabot does not update those commits. When Sophia gets a version that one of these programs does not accept, its runs fail until we change the commit.
 - History starts with PyLD `c9a68bc`, [:fontawesome-brands-github: `digitalbazaar/jsonld.js`](https://github.com/digitalbazaar/jsonld.js) `7a93609`, [:fontawesome-brands-github: `ruby-rdf/json-ld`](https://github.com/ruby-rdf/json-ld) `fe7a963` & [:fontawesome-brands-github: `pchampin/sophia_rs`](https://github.com/pchampin/sophia_rs) `2b5d847`.
 - Only runs on `main` are stored: a pull request run names GitHub's temporary merge commit as the runner version, which others may not find later.
 - A push with `GITHUB_TOKEN` [starts no workflow](https://docs.github.com/en/actions/concepts/security/github_token), so the recording job starts the publication with `workflow_dispatch`.
