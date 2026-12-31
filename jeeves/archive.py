@@ -1,4 +1,4 @@
-"""Copy Git checkouts into an archive."""
+"""Copy folders of Git checkouts into an archive."""
 
 import tarfile
 from pathlib import Path
@@ -9,11 +9,11 @@ import typer
 from jeeves.checkout import files_of
 
 
-def write_archive(destination: IO[bytes], checkouts: dict[str, Path]) -> None:
-    """Write a tar archive with each checkout under its name, without `.git` and the files that Git ignores."""
+def write_archive(destination: IO[bytes], folders: dict[str, Path]) -> None:
+    """Write a tar archive with each folder under its name, without `.git` and the files that Git ignores."""
     with tarfile.open(fileobj=destination, mode="w") as archive_file:
-        for name, checkout in checkouts.items():
-            _add(archive_file, name, checkout)
+        for name, folder in folders.items():
+            _add(archive_file, name, folder)
 
 
 def _add(archive_file: tarfile.TarFile, name: str, checkout: Path) -> None:
