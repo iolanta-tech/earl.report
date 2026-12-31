@@ -5,9 +5,8 @@ from pathlib import PurePosixPath
 import pytest
 
 from docs_macros.history import Report, changed_tests
-from docs_macros.skipped import skipped_change, skipped_difference
+from docs_macros.skipped import skipped_change
 
-_DIFFERENCE = "The number of skipped API tests differs: A skips 26, B skips 99."
 # The numbers of two runs, and the text about the second one.
 _CHANGES = (
     (26, 99, "99 (+73)"),
@@ -38,13 +37,3 @@ def test_changed_tests() -> None:
 def test_skipped_change(before: int | None, after: int | None, text: str) -> None:
     """Show the difference only if both reports count their skipped tests."""
     assert skipped_change(_stored(before), _stored(after)) == text
-
-
-@pytest.mark.parametrize(
-    ("other", "text"),
-    [(99, _DIFFERENCE), (26, ""), (None, "")],
-)
-def test_skipped_difference(other: int | None, text: str) -> None:
-    """Name the numbers only if two implementations have different ones."""
-    reports = {"A": _stored(26), "B": _stored(other)}
-    assert skipped_difference("API", reports) == text
