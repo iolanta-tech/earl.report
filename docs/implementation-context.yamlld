@@ -1,0 +1,10 @@
+# The pages of the implementations use this context by its address. `jeeves/registry.py` loads this file by its path.
+"@context":
+  title: http://www.w3.org/2000/01/rdf-schema#label
+  icon: urn:earl-report:vocabulary:icon
+  testedAgainst:
+    "@id": urn:earl-report:vocabulary:testedAgainst
+    "@type": "@id"
+$type: http://www.w3.org/ns/json-ld#Context
+http://schema.org/contentUrl:
+  $id: urn:earl-report:context:implementation
