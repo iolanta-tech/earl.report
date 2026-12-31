@@ -1,6 +1,7 @@
 """Local project commands."""
 
 from jeeves.check import check
+from jeeves.compare import compare
 from jeeves.documentation import build, serve
 from jeeves.jsonld_js import jsonld_js
 from jeeves.linting import lint
@@ -10,4 +11,16 @@ from jeeves.ruby_json_ld import ruby_json_ld
 from jeeves.sophia_rs import sophia_rs
 from jeeves.testing import test
 
-__all__ = ("build", "check", "jsonld_js", "lint", "pyld", "record", "ruby_json_ld", "serve", "sophia_rs", "test")
+__all__ = (
+    "build",
+    "check",
+    "compare",
+    "jsonld_js",
+    "lint",
+    "pyld",
+    "record",
+    "ruby_json_ld",
+    "serve",
+    "sophia_rs",
+    "test",
+)
