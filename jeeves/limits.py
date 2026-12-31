@@ -71,5 +71,10 @@ def fail(message: str) -> NoReturn:
 
 def clean_up_on_termination() -> None:
     """Make SIGTERM end Python as an exception, because by default Python would end without any cleanup."""
-    exit_code = _SIGNAL_EXIT_CODE + signal.SIGTERM
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(exit_code))
+    signal.signal(signal.SIGTERM, _exit)
+
+
+def _exit(signal_number: int, _frame: object) -> NoReturn:
+    # A second signal must not interrupt the cleanup.
+    signal.signal(signal_number, signal.SIG_IGN)
+    sys.exit(_SIGNAL_EXIT_CODE + signal_number)
