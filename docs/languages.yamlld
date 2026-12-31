@@ -22,3 +22,7 @@ $graph:
     label: Rust
     platform: Rust
     icon: fontawesome/brands/rust
+  - $id: https://lean-lang.org/
+    label: Lean
+    platform: Lean
+    icon: material/lambda
