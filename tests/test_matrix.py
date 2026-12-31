@@ -18,4 +18,4 @@ def test_cells() -> None:
         icons={_TOOL: "material/tools"},
     )
     row = matrix.render().splitlines()[-1]
-    assert row.endswith('| unsupported | :question:{ title="No report yet" } |')
+    assert row.endswith('|  | :question:{ title="No report yet" } |')
