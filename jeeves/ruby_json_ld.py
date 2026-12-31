@@ -7,22 +7,13 @@ from jeeves.run_reports import write_reports
 from jeeves.runner import Runner
 
 _CHECKOUT = IMPLEMENTATIONS / "ruby-json-ld"
-# The results must have the same numbers as the report that the test harness writes itself.
 _SCRIPT = r"""
 link_suite spec "json-ld-api json-ld-framing json-ld-star" "expand-manifest.jsonld compact-manifest.jsonld \
     flatten-manifest.jsonld fromRdf-manifest.jsonld html-manifest.jsonld remote-doc-manifest.jsonld \
     toRdf-manifest.jsonld frame-manifest.jsonld"
 export BUNDLE_WITHOUT=debug
 install_packages
-bundle exec ruby -r/tmp/capture/tc_results.rb script/tc --earl --output /tmp/report.ttl >/dev/null
-for outcome in passed failed; do
-    expected=$(grep --count "earl:outcome earl:$outcome;" /tmp/report.ttl || true)
-    reported=$(grep --only-matching "\"outcome\":\"$outcome\"" "$RESULTS" | wc -l)
-    if test "$expected" -ne "$reported"; then
-        echo "The harness has $expected results \"$outcome\", but this run has $reported." >&2
-        exit 2
-    fi
-done
+run_harness
 """
 RUNNER = Runner(
     label="Ruby JSON-LD",
