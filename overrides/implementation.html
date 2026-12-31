@@ -1,0 +1,8 @@
+{#- The page of an implementation, which its address names: the text of the page, and then the runs of its tests. -#}
+{% extends "main.html" %}
+
+{% block content %}
+{{ super() }}
+{% set macros = config.plugins["macros"].macros %}
+{{ macros.render_markdown(macros.report_history(implementation=page.url.split("/")[0]), page, pages, config) }}
+{% endblock %}
