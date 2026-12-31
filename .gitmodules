@@ -19,3 +19,6 @@
 [submodule "specifications/yaml-ld"]
 	path = specifications/yaml-ld
 	url = https://github.com/w3c/yaml-ld.git
+[submodule "implementations/ruby-yaml-ld"]
+	path = implementations/ruby-yaml-ld
+	url = https://github.com/ruby-rdf/yaml-ld.git
