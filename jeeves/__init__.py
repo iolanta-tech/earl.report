@@ -8,6 +8,7 @@ from jeeves.linting import lint
 from jeeves.pyld import pyld
 from jeeves.record import record
 from jeeves.ruby_json_ld import ruby_json_ld
+from jeeves.ruby_yaml_ld import ruby_yaml_ld
 from jeeves.sophia_rs import sophia_rs
 from jeeves.testing import test
 
@@ -20,6 +21,7 @@ __all__ = (
     "pyld",
     "record",
     "ruby_json_ld",
+    "ruby_yaml_ld",
     "serve",
     "sophia_rs",
     "test",
