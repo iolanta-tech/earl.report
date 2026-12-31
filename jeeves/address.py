@@ -5,6 +5,7 @@ from urllib.parse import SplitResult, urlsplit
 
 _WEB_SCHEMES = frozenset(("https", "http"))
 _SCHEMES = _WEB_SCHEMES | {"ssh", "git"}
+_SHORT_COMMIT = 7
 
 
 def public_url(remote: str) -> str | None:
@@ -21,6 +22,12 @@ def public_url(remote: str) -> str | None:
         return None
     repository = repository.strip("/").removesuffix(".git")
     return f"https://{host}/{repository}"
+
+
+def commit_link(repository: str, commit: str) -> str:
+    """Return a Markdown link to a commit of a repository."""
+    short_commit = commit[:_SHORT_COMMIT]
+    return f"[`{short_commit}`]({repository}/commit/{commit})"
 
 
 def _host(address: SplitResult) -> str:
