@@ -11,8 +11,9 @@ from sparqld import Sparqld
 
 from jeeves.project import DOCUMENTATION, PROJECT
 
-# The pages of the implementations and the specifications, without the pages of their reports.
-_PAGES = ("*/index.md",)
+# The pages of the implementations and the specifications, without the pages of their reports, and the context that the
+# pages of the implementations use.
+_PAGES = ("*/index.md", "implementation-context.yamlld")
 
 
 class Repositories(NamedTuple):
