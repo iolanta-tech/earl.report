@@ -10,7 +10,7 @@ from jeeves.registry import tested_specifications
 from jeeves.runner import Runner
 from jeeves.suite import run_suite
 
-_MANIFEST = Path("tests", "manifest.jsonld")
+MANIFEST = Path("tests", "manifest.jsonld")
 
 
 def write_reports(
@@ -26,10 +26,10 @@ def write_reports(
     A failed test is a result, so only a missing report is an error.
     """
     implementation = implementation.resolve()
-    _require_file(implementation / runner.test_runner, f"{runner.label} test runner", "--implementation")
+    require_file(implementation / runner.test_runner, f"{runner.label} test runner", "--implementation")
     specifications = [specification.resolve()] if specification else _registered_specifications(runner)
     for checkout in specifications:
-        _require_file(checkout / _MANIFEST, "Manifest", "--specification")
+        require_file(checkout / MANIFEST, "Manifest", "--specification")
 
     if skip_stored:
         specifications = [tested for tested in specifications if not _is_stored(runner, implementation, tested)]
@@ -70,6 +70,7 @@ def _write_report(runner: Runner, implementation: Path, specification: Path, out
     return True
 
 
-def _require_file(path: Path, description: str, option: str) -> None:
+def require_file(path: Path, description: str, option: str) -> None:
+    """Refuse the value of an option if it leads to no file."""
     if not path.is_file():
         raise typer.BadParameter(f"{description} not found: {path}", param_hint=option)
