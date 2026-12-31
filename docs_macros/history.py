@@ -1,17 +1,16 @@
 """Collect the results of the stored EARL reports."""
 
 from collections import Counter, defaultdict
-from itertools import chain
 from operator import attrgetter, itemgetter
 from pathlib import PurePosixPath
 from typing import NamedTuple
 
+from jeeves.outcomes import NO_TEST, SKIPPED, changed_outcomes, outcomes_by_test
+
 _GRAPH_PREFIX = 'sparqld:'
-_NO_TEST = 'no test'
-SKIPPED = 'untested'
 # Reports of these versions of the runner leave out the tests that did not run.
 _OLD_RUNNERS = ('bb3e652', 'e6488f5')
-_NOT_RUN = frozenset((_NO_TEST, SKIPPED))
+_NOT_RUN = frozenset((NO_TEST, SKIPPED))
 
 type Rows = list[dict[str, str]]
 type Pair = tuple[str, ...]
@@ -52,43 +51,23 @@ def read_histories(rows: Rows) -> Histories:
 
 def changed_tests(before: Report, after: Report) -> list[tuple[str, str, str]]:
     """Return the address and both outcomes of each test with a new outcome."""
-    tests = sorted(before.outcomes.keys() | after.outcomes.keys())
-    pairs = [
-        (test, before.outcomes.get(test, _NO_TEST), after.outcomes.get(test, _NO_TEST))
-        for test in tests
-    ]
-    return [pair for pair in pairs if _is_changed(*pair[1:])]
-
-
-def _is_changed(before: str, after: str) -> bool:
-    return before != after and not _NOT_RUN.issuperset((before, after))
+    changes = changed_outcomes(before.outcomes, after.outcomes)
+    # An old report can leave out a test that did not run.
+    return [change for change in changes if not _NOT_RUN.issuperset(change[1:])]
 
 
 def _report(rows: Rows) -> Report:
-    outcomes = _outcomes(rows)
-    numbers = Counter(chain.from_iterable(outcomes.values()))
+    names = [row['outcome'].rpartition('#')[-1] for row in rows]
+    numbers = Counter(names)
     # A run starts with its first test.
     first = min(rows, key=itemgetter('date'))
     return Report(
         path=PurePosixPath(first['report'].removeprefix(_GRAPH_PREFIX)),
         runner=first['runner'],
         time=first['date'],
-        outcomes={test: _joined(names) for test, names in outcomes.items()},
+        outcomes=outcomes_by_test(zip(map(itemgetter('test'), rows), names, strict=True)),
         passed=numbers['passed'],
         failed=numbers['failed'],
         total=len(rows) - numbers[SKIPPED],
         skipped=None if first['runner'].startswith(_OLD_RUNNERS) else numbers[SKIPPED],
     )
-
-
-def _outcomes(rows: Rows) -> dict[str, list[str]]:
-    """Return the outcomes by test address, because two tests of a suite can have the same address."""
-    outcomes = defaultdict(list)
-    for row in rows:
-        name = row['outcome'].rpartition('#')[-1]
-        outcomes[row['test']].append(name)
-    return outcomes
-
-
-def _joined(names: list[str]) -> str:
-    return ', '.join(sorted(names))
