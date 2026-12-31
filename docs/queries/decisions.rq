@@ -1,0 +1,8 @@
+# The decision records. The name of the graph of a record is its path in `docs/`.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX vocabulary: <urn:earl-report:vocabulary:>
+SELECT ?path ?title WHERE {
+  GRAPH ?page { ?decision a vocabulary:Decision ; rdfs:label ?title }
+  BIND(STRAFTER(STR(?page), "sparqld:") AS ?path)
+}
+ORDER BY ?title
