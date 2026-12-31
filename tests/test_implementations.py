@@ -8,6 +8,7 @@ from ruamel.yaml import YAML
 from jeeves import __all__ as commands
 from jeeves import registry
 from jeeves.project import DOCUMENTATION, PROJECT
+from jeeves.runners import RUNNERS
 
 _WORKFLOW = Path(".github", "workflows", "test-implementations.yml")
 _IMPLEMENTATIONS = tuple(registry.read_repositories().implementations)
@@ -17,6 +18,11 @@ _IMPLEMENTATIONS = tuple(registry.read_repositories().implementations)
 def test_command(name: str) -> None:
     """Each implementation has a command."""
     assert name.replace("-", "_") in commands
+
+
+def test_runners() -> None:
+    """`j compare` runs each implementation."""
+    assert sorted(RUNNERS) == sorted(_IMPLEMENTATIONS)
 
 
 @pytest.mark.parametrize("name", _IMPLEMENTATIONS)
