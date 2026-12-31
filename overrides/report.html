@@ -12,9 +12,9 @@
 {{- {"cantTell": "cannot tell", "untested": "skipped"}.get(name, name) -}}
 {% endautoescape %}{%- endmacro %}
 
-{# The name of a test on this page, such as `expand tdi13`. #}
+{# The name of a test on this page, such as `expand tdi13`, or only `tdi13` if the suite has one manifest. #}
 {% macro test_name(assertion) %}{% autoescape true %}
-{{- assertion["earl:test"].split("/")[-1] | replace("-manifest#", " ") -}}
+{{- assertion["earl:test"].split("/")[-1] | replace("-manifest#", " ") | replace("manifest#", "") -}}
 {% endautoescape %}{% endmacro %}
 
 {% macro anchor(assertion) %}{% autoescape true %}
@@ -128,7 +128,9 @@
 {% endautoescape %}{% endmacro %}
 
 {% macro tests(assertions) %}{% autoescape true %}
-<ul class="tests">
+{% set long = [] %}
+{% for assertion in assertions if assertion["earl:test"].split("#")[-1] | length > 8 %}{% set _ = long.append(assertion) %}{% endfor %}
+<ul class="tests{% if long %} tests--long{% endif %}">
   {% for assertion in assertions %}
   {% set name = assertion["earl:test"].split("#")[-1] %}
   <li><a class="test test--{{ outcome(assertion) | replace(' ', '-') }}" href="{% if assertion['earl:result']['earl:outcome'] in ('earl:passed', 'earl:untested') %}{{ assertion['earl:test'] }}{% else %}#{{ anchor(assertion) }}{% endif %}" title="{{ outcome(assertion) }}" aria-label="{{ name }}: {{ outcome(assertion) }}">{{ name }}</a></li>
