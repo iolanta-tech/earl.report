@@ -5,15 +5,16 @@ from typing import NamedTuple
 
 from jeeves.checkout import git
 from jeeves.container import Container
-from jeeves.project import SHELL
+from jeeves.project import CAPTURE, SHELL
 
 
 class Runner(NamedTuple):
     """How to test an implementation in a container.
 
-    The script comes after `shell/start.sh` and the file of its language. It calls `install_packages`, and starts the
-    tests with the file `capture`, which is in `/tmp/capture`. That file writes the results to `$RESULTS`, and
-    `run_results.py` describes their form. A script fails only if some tests did not run to their end.
+    The script in `shell/implementations`, which has the name of the checkout, comes after `shell/start.sh` and the file
+    of the language. It calls `install_packages`, and starts the tests, usually with a file of the folder `capture`,
+    which is in `/tmp/capture`. The results go to `$RESULTS`, and `run_results.py` describes their form. A script fails
+    only if some tests did not run to their end.
     """
 
     label: str
@@ -23,8 +24,6 @@ class Runner(NamedTuple):
     image: str
     # The name of a file in `shell`.
     language: str
-    script: str
-    capture: Path
 
 
 def full_script(runner: Runner) -> str:
@@ -32,24 +31,22 @@ def full_script(runner: Runner) -> str:
     parts = [
         _read_shell("start"),
         _read_shell(runner.language),
-        runner.script,
+        _read_shell(runner.checkout.name, SHELL / "implementations"),
         _read_shell("end"),
     ]
     return "\n".join(parts)
 
 
 def container(runner: Runner, implementation: Path, specification: Path) -> Container:
-    """Return the container that gets the checkouts of an implementation and a specification."""
+    """Return the container that gets an implementation, a specification and the files that capture results."""
     variables = {
         "HOME": "/tmp",
         "SPECIFICATION": specification.name,
         "COMMIT_DATE": git(implementation, "log", "-1", "--format=%cI"),
-        "CAPTURE_NAME": runner.capture.name,
-        "CAPTURE": runner.capture.read_text(),
     }
-    checkouts = {"implementation": implementation, "specification": specification}
-    return Container(runner.image, checkouts, variables)
+    folders = {"implementation": implementation, "specification": specification, "capture": CAPTURE}
+    return Container(runner.image, folders, variables)
 
 
-def _read_shell(name: str) -> str:
-    return SHELL.joinpath(f"{name}.sh").read_text()
+def _read_shell(name: str, folder: Path = SHELL) -> str:
+    return folder.joinpath(f"{name}.sh").read_text()
