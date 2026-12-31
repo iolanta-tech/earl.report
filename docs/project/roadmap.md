@@ -59,7 +59,7 @@ $included:
   - $id: roadmap:more-specifications
     $type: pm:Task
     label: Add more specifications & implementations
-    description: YAML-LD still needs an implementation that reads YAML. CBOR-LD, RDF & SPARQL follow.
+    description: CBOR-LD, RDF & SPARQL follow YAML-LD.
     blockedBy: [roadmap:formats, roadmap:automated-tests]
     contributesTo: urn:earl-report:goal
     status: open
