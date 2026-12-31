@@ -43,13 +43,13 @@ class Matrix(NamedTuple):
         return page_link(name, self.labels[address])
 
     def _cell(self, implementation: str, specification: str) -> str:
-        """Return the newest result, or say that the implementation does not support the specification."""
+        """Return the newest result, or nothing if the implementation does not support the specification."""
         addresses = (
             self.repositories.implementations[implementation],
             self.repositories.specifications[specification],
         )
         if addresses not in self.tested:
-            return 'unsupported'
+            return ''
         reports = self.histories.get((implementation, specification))
         return _newest_result(reports[-1]) if reports else ':question:{ title="No report yet" }'
 
