@@ -35,24 +35,24 @@ _SHELL = ("timeout", str(TIME_LIMIT), "sh", "-c")
 
 
 class Container(NamedTuple):
-    """An image, the checkouts that it gets by their name in `/tmp`, and its environment variables."""
+    """An image, the folders in Git checkouts that it gets by their name in `/tmp`, and its environment variables."""
 
     image: str
-    checkouts: dict[str, Path]
+    folders: dict[str, Path]
     variables: dict[str, str]
 
 
 def run(container: Container, script: str) -> tuple[str, int]:
     """Run a shell script in a new container and return its standard output and exit code.
 
-    The script gets a tar archive of the checkouts as its standard input. It can write only to `/tmp`,
+    The script gets a tar archive of the folders as its standard input. It can write only to `/tmp`,
     and it can use the network.
     """
     docker = _docker()
     clean_up_on_termination()
     name = f"earl-report-{uuid4()}"
     with ExitStack() as cleanup, TemporaryFile() as archive:
-        write_archive(archive, container.checkouts)
+        write_archive(archive, container.folders)
         archive.seek(0)
         # The container can outlive the Docker command, for example after Ctrl+C.
         cleanup.callback(docker, "rm", "--force", name, _ok_code=ANY_EXIT_CODE)
