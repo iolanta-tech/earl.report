@@ -22,12 +22,12 @@ _OPTIONS = (
     "--init",
     "--interactive",
     "--read-only",
-    "--tmpfs=/tmp:rw,exec,nosuid,nodev,mode=1777,size=2g",
+    "--tmpfs=/tmp:rw,exec,nosuid,nodev,mode=1777,size=4g",
     "--user=65534:65534",
     "--cap-drop=ALL",
     "--security-opt=no-new-privileges",
     "--pids-limit=512",
-    "--memory=4g",
+    "--memory=6g",
     "--log-driver=none",  # Docker would keep a copy of the output on the disk.
 )
 # The limit in the container works even if this process is gone, but hostile code can stop it.
