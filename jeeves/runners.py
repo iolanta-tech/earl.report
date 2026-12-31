@@ -5,6 +5,7 @@ from types import MappingProxyType
 import typer
 
 from jeeves.jsonld_js import RUNNER as JSONLD_JS
+from jeeves.lean_yaml_ld import RUNNER as LEAN_YAML_LD
 from jeeves.pyld import RUNNER as PYLD
 from jeeves.registry import tested_specifications
 from jeeves.ruby_json_ld import RUNNER as RUBY_JSON_LD
@@ -13,7 +14,7 @@ from jeeves.run_reports import require_file
 from jeeves.runner import Runner
 from jeeves.sophia_rs import RUNNER as SOPHIA_RS
 
-_ALL = (PYLD, JSONLD_JS, RUBY_JSON_LD, RUBY_YAML_LD, SOPHIA_RS)
+_ALL = (PYLD, JSONLD_JS, RUBY_JSON_LD, RUBY_YAML_LD, SOPHIA_RS, LEAN_YAML_LD)
 # By the names of the checkouts.
 RUNNERS = MappingProxyType({runner.checkout.name: runner for runner in _ALL})
 
