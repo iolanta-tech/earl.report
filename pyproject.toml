@@ -19,6 +19,7 @@ dependencies = [
 dev = [
     "pytest>=9,<10",
     "ruff>=0.9",
+    "shellcheck-py>=0.10,<1",
     "ty>=1.5,<2",
     "wemake-python-styleguide>=1.9,<2",
 ]
