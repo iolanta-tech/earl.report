@@ -31,3 +31,17 @@ File.write("Gemfile", <<~DATE + gemfile)
 DATE
 PIN
 }
+
+# Run `script/tc`, the test harness that the implementations of `ruby-rdf` share.
+# The results must have the same numbers as the report that it writes itself.
+run_harness() {
+    bundle exec ruby -r/tmp/capture/tc_results.rb script/tc --earl --output /tmp/report.ttl >/dev/null
+    for outcome in passed failed; do
+        expected=$(grep --count "earl:outcome earl:$outcome;" /tmp/report.ttl || true)
+        reported=$(grep --only-matching "\"outcome\":\"$outcome\"" "$RESULTS" | wc -l)
+        if test "$expected" -ne "$reported"; then
+            echo "The harness has $expected results \"$outcome\", but this run has $reported." >&2
+            exit 2
+        fi
+    done
+}
