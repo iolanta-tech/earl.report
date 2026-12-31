@@ -42,19 +42,10 @@ $included:
       a correct & a broken implementation, & a review by someone other than the author.
     status: open
 
-  - $id: roadmap:suite-comparison
-    $type: pm:Task
-    label: Compare two versions of a test suite
-    description: >-
-      Run both versions on the same implementation, then show only the results that the change of the suite caused.
-      The run history already shows changed results, but only between stored reports.
-    status: open
-
   - $id: roadmap:pull-requests
     $type: pm:Task
     label: Show authors the effect of a suite change before they merge it
-    description: A pull request to a specification receives the comparison as feedback.
-    blockedBy: roadmap:suite-comparison
+    description: A pull request to a specification receives the table of `j compare` as feedback.
     status: open
 
   - $id: roadmap:field-trial
