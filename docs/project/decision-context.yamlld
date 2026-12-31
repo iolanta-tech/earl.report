@@ -1,0 +1,7 @@
+# The decision records use this context by its address, so this file can move.
+"@context":
+  Decision: urn:earl-report:vocabulary:Decision
+  title: http://www.w3.org/2000/01/rdf-schema#label
+$type: http://www.w3.org/ns/json-ld#Context
+http://schema.org/contentUrl:
+  $id: urn:earl-report:context:decision
