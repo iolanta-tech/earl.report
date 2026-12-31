@@ -6,9 +6,10 @@ from typing import NamedTuple
 
 from docs_macros.changes import render_changes
 from docs_macros.history import Histories, Pair, Report
-from docs_macros.repositories import OWN_REPOSITORY, commit_link, page_link
+from docs_macros.repositories import OWN_REPOSITORY, page_link
 from docs_macros.results import result_link
 from docs_macros.skipped import skipped_change
+from jeeves.address import commit_link
 from jeeves.registry import Repositories
 
 _HEADER = (
