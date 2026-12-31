@@ -31,6 +31,7 @@ jobs:
           - {name: pyld, label: PyLD}
           - {name: jsonld-js, label: jsonld.js}
           - {name: ruby-json-ld, label: Ruby JSON-LD}
+          - {name: ruby-yaml-ld, label: Ruby YAML-LD}
           - {name: sophia-rs, label: Sophia}
     steps:
       - uses: actions/checkout@v4
@@ -68,6 +69,7 @@ jobs:
           - {name: pyld, label: PyLD}
           - {name: jsonld-js, label: jsonld.js}
           - {name: ruby-json-ld, label: Ruby JSON-LD}
+          - {name: ruby-yaml-ld, label: Ruby YAML-LD}
           - {name: sophia-rs, label: Sophia}
     permissions:
       actions: write
