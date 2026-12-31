@@ -26,7 +26,7 @@ if(failures !== Math.min(reported, 255)) {
 }
 CHECK
 """
-_RUNNER = Runner(
+RUNNER = Runner(
     label="jsonld.js",
     checkout=_CHECKOUT,
     test_runner=Path("tests", "test-node.js"),
@@ -46,4 +46,4 @@ def jsonld_js(
     skip_stored: bool = False,
 ) -> None:
     """Run jsonld.js against its specifications, or against one checkout, and write an EARL report for each."""
-    write_reports(_RUNNER, specification, implementation, output, skip_stored=skip_stored)
+    write_reports(RUNNER, specification, implementation, output, skip_stored=skip_stored)
