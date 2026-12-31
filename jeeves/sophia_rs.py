@@ -36,7 +36,7 @@ if ! target/debug/sophia-tests --config /tmp/tests.yml 2> "$MESSAGES"; then
     exit 2
 fi
 """
-_RUNNER = Runner(
+RUNNER = Runner(
     label="Sophia",
     checkout=_CHECKOUT,
     test_runner=Path("sophia", "Cargo.toml"),
@@ -56,4 +56,4 @@ def sophia_rs(
     skip_stored: bool = False,
 ) -> None:
     """Run Sophia against its specifications, or against one checkout, and write an EARL report for each."""
-    write_reports(_RUNNER, specification, implementation, output, skip_stored=skip_stored)
+    write_reports(RUNNER, specification, implementation, output, skip_stored=skip_stored)
