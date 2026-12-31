@@ -2,19 +2,11 @@
 
 from pathlib import Path
 
-from jeeves.project import CAPTURE, IMPLEMENTATIONS, RUN_REPORTS
+from jeeves.project import IMPLEMENTATIONS, RUN_REPORTS
 from jeeves.run_reports import write_reports
 from jeeves.runner import Runner
 
 _CHECKOUT = IMPLEMENTATIONS / "ruby-json-ld"
-_SCRIPT = r"""
-link_suite spec "json-ld-api json-ld-framing json-ld-star" "expand-manifest.jsonld compact-manifest.jsonld \
-    flatten-manifest.jsonld fromRdf-manifest.jsonld html-manifest.jsonld remote-doc-manifest.jsonld \
-    toRdf-manifest.jsonld frame-manifest.jsonld"
-export BUNDLE_WITHOUT=debug
-install_packages
-run_harness
-"""
 RUNNER = Runner(
     label="Ruby JSON-LD",
     checkout=_CHECKOUT,
@@ -22,8 +14,6 @@ RUNNER = Runner(
     # Ruby 4.0.10 and Bundler 4.0.20, for x86-64 and ARM64.
     image="docker.io/library/ruby@sha256:cac7ef0b451e3e19621bc7991f8dd0dd045f4ee57fe208ffbd2e23a9cfc38d49",
     language="ruby",
-    script=_SCRIPT,
-    capture=CAPTURE / "tc_results.rb",
 )
 
 
