@@ -334,6 +334,12 @@
   font-size: .65rem;
 }
 
+/* Long names do not fit in columns of one width. */
+.md-typeset ul.tests--long {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .md-typeset ul.tests li {
   margin: 0;
 }
@@ -357,6 +363,10 @@
   background-color: var(--test-color);
   color: var(--md-default-bg-color);
   text-align: center;
+}
+
+.md-typeset ul.tests--long .test {
+  padding: .1rem .3rem;
 }
 
 .md-typeset ul.tests .test--passed {
