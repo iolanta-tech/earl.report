@@ -16,7 +16,7 @@ from jeeves.descriptions import (
 from jeeves.texts import FILE_TEXT
 
 _IDENTIFIER = "@id"
-_TEST = re.compile(r"https://w3c\.github\.io/[\w.-]+/(?P<manifest>tests/[\w-]{1,40}-manifest)(?P<name>#[\w.-]+)", re.ASCII)
+_TEST = re.compile(r"https://w3c\.github\.io/[\w.-]+/(?P<manifest>tests/(?:[\w-]{1,40}-)?manifest)(?P<name>#[\w.-]+)", re.ASCII)
 
 
 def describe_tests(report: dict, specification: Path, suite: dict) -> None:
