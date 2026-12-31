@@ -77,6 +77,16 @@ The unmerged JSON-LD API five-pull-request stack is useful prior art:
 
 It performs implementation conformance checks on pull requests for Ruby RDF JSON-LD, PyLD, and jsonld.js against the candidate JSON-LD API suite. It compares generated EARL with checked-in report baselines, publishes a sticky summary, and fails on passing-to-failing regressions. It is intentionally not the final shared design: its implementation-specific runner machinery and SPARQL comparison tools make it complex. Reuse or extract proven pieces, but do not make that repository the implicit owner of broader RDF reporting.
 
+## Compare two versions of a test suite
+
+`j compare` shows how a change of a test suite changes the results. For example, for https://github.com/w3c/json-ld-api/pull/770:
+
+```sh
+j compare --specification json-ld-api --before fd4f7eb --after pull/770/head > comparison.md
+```
+
+It runs both versions on the current checkout of each implementation, and prints Markdown tables of the changed results, the new tests, and the removed tests. For a pull request, `--before` is the commit that its branch started from: a newer commit also shows other changes of the suite. `--implementation pyld` tests only PyLD.
+
 ## Phased implementation
 
 1. **Define contracts.** Specify profile, implementation-registry, run-request, result, and snapshot schemas; decide how EARL validation and canonical identifiers work. Start with one profile and a small, named implementation set.
