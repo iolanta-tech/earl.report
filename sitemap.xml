@@ -2,170 +2,158 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://earl.report/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/json-ld-api/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/json-ld-framing/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/jsonld-js/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/jsonld-js/json-ld-api/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/jsonld-js/json-ld-api/7a93609e475edeebef372ba17ae8e3508b4a324f/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/jsonld-js/json-ld-framing/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/jsonld-js/json-ld-framing/7a93609e475edeebef372ba17ae8e3508b4a324f/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/lean-yaml-ld/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/lean-yaml-ld/json-ld-api/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/lean-yaml-ld/json-ld-api/df1e64381f48edf9dc20822ce25e7bf4f3dc2c46/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/lean-yaml-ld/json-ld-framing/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/lean-yaml-ld/json-ld-framing/df1e64381f48edf9dc20822ce25e7bf4f3dc2c46/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/lean-yaml-ld/yaml-ld/</loc>
-         <lastmod>2026-12-31</lastmod>
-    </url>
-    <url>
-         <loc>https://earl.report/lean-yaml-ld/yaml-ld/df1e64381f48edf9dc20822ce25e7bf4f3dc2c46/254050a6a5d3651e016277c77054758c2234abde/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/roadmap/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/decisions/build-earl-report/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/decisions/keep-conformance-history/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/decisions/run-untrusted-implementations/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/project/decisions/show-the-effect-of-a-pull-request/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/json-ld-api/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/json-ld-api/06315c2cd5105d114246e170f561cdcaedf5a5bb/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/json-ld-api/c9a68bc3a150504bb0d602a7e71d7ee82619e17b/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/json-ld-framing/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/json-ld-framing/06315c2cd5105d114246e170f561cdcaedf5a5bb/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/pyld/json-ld-framing/c9a68bc3a150504bb0d602a7e71d7ee82619e17b/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/ruby-json-ld/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/ruby-json-ld/json-ld-api/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/ruby-json-ld/json-ld-api/fe7a963fcb3ffeadb906cef0e2acf6a81d51b872/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/ruby-json-ld/json-ld-framing/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/ruby-json-ld/json-ld-framing/fe7a963fcb3ffeadb906cef0e2acf6a81d51b872/3bf782ba9a40dd1b143435abe386d38df64f2b47/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/ruby-yaml-ld/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/ruby-yaml-ld/yaml-ld/</loc>
-         <lastmod>2026-12-31</lastmod>
-    </url>
-    <url>
-         <loc>https://earl.report/ruby-yaml-ld/yaml-ld/55c8c6ef2960a03ecca7ade5a5810e2f25699086/254050a6a5d3651e016277c77054758c2234abde/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/sophia-rs/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/sophia-rs/json-ld-api/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/sophia-rs/json-ld-api/2b5d8474b33b25e7cad46718764e3602599d4f93/fd4f7eb41f679fb73a54923143c473c3a1d06093/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/sophia-rs/yaml-ld/</loc>
-         <lastmod>2026-12-31</lastmod>
-    </url>
-    <url>
-         <loc>https://earl.report/sophia-rs/yaml-ld/2b5d8474b33b25e7cad46718764e3602599d4f93/254050a6a5d3651e016277c77054758c2234abde/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
     <url>
          <loc>https://earl.report/yaml-ld/</loc>
-         <lastmod>2026-12-31</lastmod>
+         <lastmod>2027-01-01</lastmod>
     </url>
 </urlset>
