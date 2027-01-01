@@ -1,0 +1,9 @@
+# The JSON-LD 1.0 tests of each test suite commit with a report. A commit without such tests has an empty ?test.
+# The name of a graph is the path of the list, which `j record` writes.
+PREFIX vocabulary: <urn:earl-report:vocabulary:>
+SELECT ?suite ?test WHERE {
+  GRAPH ?suite {
+    ?commit a vocabulary:TestSuiteCommit .
+    OPTIONAL { ?commit vocabulary:jsonLd10Test ?test }
+  }
+}

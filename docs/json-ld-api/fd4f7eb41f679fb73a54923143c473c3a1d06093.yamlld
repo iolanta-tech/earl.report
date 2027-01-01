@@ -1,0 +1,62 @@
+"@context":
+  vocabulary: 'urn:earl-report:vocabulary:'
+  jsonLd10Test:
+    "@id": vocabulary:jsonLd10Test
+    "@type": "@id"
+"@id": https://github.com/w3c/json-ld-api/commit/fd4f7eb41f679fb73a54923143c473c3a1d06093
+"@type": vocabulary:TestSuiteCommit
+jsonLd10Test:
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#t0038
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#t0075
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#t0106
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#te001
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep05
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep07
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep10
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep11
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep12
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep13
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep14
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tep15
+- https://w3c.github.io/json-ld-api/tests/compact-manifest#tp001
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#t0026
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#t0038
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#t0071
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#t0075
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#t0115
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#t0116
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#tc029
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#tep02
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#ter02
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#ter03
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#ter21
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#ter24
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#ter32
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#ter42
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#tes01
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#tpi01
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#tso01
+- https://w3c.github.io/json-ld-api/tests/expand-manifest#ttn01
+- https://w3c.github.io/json-ld-api/tests/flatten-manifest#t0014
+- https://w3c.github.io/json-ld-api/tests/flatten-manifest#t0026
+- https://w3c.github.io/json-ld-api/tests/flatten-manifest#t0038
+- https://w3c.github.io/json-ld-api/tests/fromRdf-manifest#t0008
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#t0118
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#tc029
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#te014
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#te026
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#te038
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#te071
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#te075
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#te115
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#te116
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#tep02
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#ter02
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#ter03
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#ter21
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#ter24
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#ter32
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#ter42
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#tpi01
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#tso01
+- https://w3c.github.io/json-ld-api/tests/toRdf-manifest#ttn01

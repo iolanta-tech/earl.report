@@ -1,5 +1,5 @@
 ---
-title: Sophia against YAML-LD
+title: Sophia against YAML-LD 1.0
 template: pair.html
 hide: [navigation, toc]
 ---

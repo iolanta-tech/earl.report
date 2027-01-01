@@ -16,10 +16,10 @@ _HEADER = (
     (
         '| Date :material-arrow-down:{ title="The newest run is first" } '
         '| <span title="A skipped test is in the suite but did not run. Its number can show the difference '
-        'from the run before.">Results</span> '
+        'from the run before. The numbers leave out the tests of JSON-LD 1.0, which the page of the report shows.">Results</span> '
         '| Implementation commit | Test suite commit '
         '| <span title="The code of this site that ran the tests">Test runner</span> '
-        '| <span title="Tests with another result than in the run before">Changed results</span> |'
+        '| <span title="Tests with another result than in the run before, also those of JSON-LD 1.0">Changed results</span> |'
     ),
     '|---|---|---|---|---|---|',
 )

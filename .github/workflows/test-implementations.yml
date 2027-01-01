@@ -93,6 +93,8 @@ jobs:
           pattern: ${{ matrix.name }}
           merge-multiple: true
           path: reports
+      # The site needs to know which tests of a suite are about JSON-LD 1.0. This job runs no code of the suites.
+      - run: git submodule update --init specifications
       - name: Check and store the reports
         id: store
         run: uv run j record --implementation ${{ matrix.name }}

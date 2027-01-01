@@ -41,7 +41,7 @@ def render_page(report: dict, title: str) -> str:
         "search": {"exclude": True},
         **report,
     }
-    return f"---\n{_dump(frontmatter)}---\n"
+    return f"---\n{dump_yaml(frontmatter)}---\n"
 
 
 def render_title(implementation: Source, suite: Source, labels: dict[str, str]) -> str:
@@ -53,7 +53,8 @@ def _name(source: Source, labels: dict[str, str]) -> str:
     return " ".join((labels[source.repository], source.commit[:_SHORT_COMMIT]))
 
 
-def _dump(frontmatter: dict) -> str:
+def dump_yaml(fields: dict) -> str:
+    """Return YAML that parsers of YAML 1.1 and 1.2 read in the same way."""
     yaml = YAML(typ="safe", pure=True)
     yaml.Representer = _Representer
     yaml.default_flow_style = False
@@ -61,5 +62,5 @@ def _dump(frontmatter: dict) -> str:
     # A long text stays on one line.
     yaml.width = sys.maxsize
     text = StringIO()
-    yaml.dump(frontmatter, text)
+    yaml.dump(fields, text)
     return text.getvalue()
