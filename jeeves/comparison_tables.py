@@ -10,7 +10,7 @@ def render_comparisons(comparisons: list[Comparison]) -> str:
     """Return tables of the tests with another result, the new tests and the removed tests."""
     before = union(comparison.before for comparison in comparisons)
     after = union(comparison.after for comparison in comparisons)
-    changed = _changed(comparisons, before & after)
+    changed = changed_tests(comparisons, before & after)
     tables = (
         _table("Changed results", comparisons, changed, Comparison.change),
         _table("New tests", comparisons, sorted(after - before), Comparison.new),
@@ -19,7 +19,7 @@ def render_comparisons(comparisons: list[Comparison]) -> str:
     return "\n\n".join(filter(None, tables)) or "Each test has the same result with both versions."
 
 
-def _changed(comparisons: list[Comparison], tests: set[str]) -> list[str]:
+def changed_tests(comparisons: list[Comparison], tests: set[str]) -> list[str]:
     """Return the tests with another result; the ones that fail only now are first."""
     changed = tests & union(map(Comparison.changed, comparisons))
     regressions = changed & union(map(Comparison.regressions, comparisons))
@@ -33,12 +33,22 @@ def _table(
     tests: list[str],
     outcome: Callable[[Comparison, str], str],
 ) -> str:
-    """Return a table with a row for each test and a column for each implementation; nothing without tests."""
+    """Return a table under its title; nothing without tests."""
     if not tests:
         return ""
+    rows = render_rows(comparisons, tests, outcome)
+    return f"## {title}\n\n{rows}"
+
+
+def render_rows(
+    comparisons: list[Comparison],
+    tests: list[str],
+    outcome: Callable[[Comparison, str], str],
+) -> str:
+    """Return a table with a row for each test and a column for each comparison."""
     header = ["Test", *(comparison.title for comparison in comparisons)]
     separator = ["---" for _ in header]
-    lines = [f"## {title}\n", _row(header), _row(separator)]
+    lines = [_row(header), _row(separator)]
     for test in tests:
         outcomes = [outcome(comparison, test) for comparison in comparisons]
         lines.append(_row([_link(test), *outcomes]))
