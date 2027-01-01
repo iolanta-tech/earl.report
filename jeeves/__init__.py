@@ -3,6 +3,7 @@
 from jeeves.check import check
 from jeeves.compare import compare
 from jeeves.documentation import build, serve
+from jeeves.implementation_commands import compare_implementation, comparison_comment
 from jeeves.jsonld_js import jsonld_js
 from jeeves.lean_yaml_ld import lean_yaml_ld
 from jeeves.linting import lint
@@ -17,6 +18,8 @@ __all__ = (
     "build",
     "check",
     "compare",
+    "compare_implementation",
+    "comparison_comment",
     "jsonld_js",
     "lean_yaml_ld",
     "lint",
