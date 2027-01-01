@@ -10,8 +10,8 @@ max-line-length = 120
 select = WPS
 allowed-module-metadata = __all__
 per-file-ignores =
-    # Jeeves finds the project's commands through the imports in this file.
-    jeeves/__init__.py: WPS412
+    # Jeeves finds the project's commands through the imports in this file, one for each command module.
+    jeeves/__init__.py: WPS201, WPS412
     # MkDocs-Macros finds `define_env` through the import in this file.
     docs_macros/__init__.py: WPS412
     # Test data repeats the keys of a report, and its numbers are examples.
