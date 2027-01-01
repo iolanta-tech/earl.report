@@ -85,7 +85,24 @@ It performs implementation conformance checks on pull requests for Ruby RDF JSON
 j compare --specification json-ld-api --before fd4f7eb --after pull/770/head > comparison.md
 ```
 
-It runs both versions on the current checkout of each implementation, and prints Markdown tables of the changed results, the new tests, and the removed tests. For a pull request, `--before` is the commit that its branch started from: a newer commit also shows other changes of the suite. `--implementation pyld` tests only PyLD.
+It runs both versions on the current checkout of each implementation, and prints Markdown tables of the changed results, the new tests, and the removed tests. For a pull request, `--before` is the commit that its branch started from: a newer commit also shows other changes of the suite. `--implementation pyld` tests only PyLD. `--checkout` selects another clone of the test suite; its folder must have the name of the specification.
+
+The repository of a specification can show this comparison in its pull requests. On `pull_request`, it calls [`compare-specification.yml`](.github/workflows/compare-specification.yml), which needs only `contents: read` and shows the tables in the job summary, also for pull requests from forks:
+
+```yaml
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    uses: iolanta-tech/earl.report/.github/workflows/compare-specification.yml@<commit>
+    with:
+      specification: yaml-ld
+```
+
+A failed test does not fail the workflow run, because a change of a test suite can be right even if implementations fail it.
 
 ## Compare two versions of an implementation
 
