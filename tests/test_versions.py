@@ -1,4 +1,4 @@
-"""Test how `j compare` gets two versions of a test suite."""
+"""Test how the commands get two versions of a repository."""
 
 from pathlib import Path
 
@@ -6,7 +6,8 @@ import pytest
 import typer
 
 from jeeves.checkout import git
-from jeeves.suite_versions import checked_out, find_commits
+from jeeves.run_reports import MANIFEST
+from jeeves.versions import checked_out, find_commits
 
 _IDENTITY = ("-c", "user.name=x", "-c", "user.email=x@example.org", "-c", "commit.gpgsign=false")
 
@@ -34,7 +35,7 @@ def _suite(tmp_path: Path) -> Path:
 def test_versions(suite: Path) -> None:
     """Check out both versions at the same time, and leave nothing behind."""
     commits = find_commits(suite, "main", "pull/1/head")
-    with checked_out(suite, commits) as versions:
+    with checked_out(suite, commits, MANIFEST) as versions:
         texts = [version.joinpath("tests", "manifest.jsonld").read_text() for version in versions]
         names = {version.name for version in versions}
     assert (texts, names) == (["old", "new"], {"suite"})
@@ -62,6 +63,18 @@ def test_no_manifest(suite: Path) -> None:
     git(suite, "rm", "-r", "tests")
     git(suite, *_IDENTITY, "commit", "--message=x")
     commit = git(suite, "rev-parse", "HEAD")
-    with pytest.raises(typer.BadParameter), checked_out(suite, [commit]):
+    with pytest.raises(typer.BadParameter), checked_out(suite, [commit], MANIFEST):
         pytest.fail("The version has no manifest.")
     assert len(git(suite, "worktree", "list").splitlines()) == 1
+
+
+def test_hook(suite: Path, tmp_path: Path) -> None:
+    """Never run a hook that the version brings, even if the configuration selects its folder."""
+    marker = tmp_path / "marker"
+    hook = suite / "tests" / "post-checkout"
+    hook.write_text(f"#!/bin/sh\ntouch {marker}\n")
+    hook.chmod(0o755)
+    commit = _commit(suite, "hook")
+    git(suite, "config", "core.hooksPath", "tests")
+    with checked_out(suite, [commit], MANIFEST):
+        assert not marker.exists()
