@@ -1,0 +1,42 @@
+name: Compare the implementations before and after a pull request to a test suite
+
+# A repository of a specification calls this workflow for its pull requests.
+on:
+  workflow_call:
+    inputs:
+      specification:
+        description: The name of a folder in `specifications` of earl.report
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Compare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # The commit of earl.report that the caller selected.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          submodules: true
+          persist-credentials: false
+      # The merge commit of the pull request; its first parent is the state before the pull request.
+      - uses: actions/checkout@v4
+        with:
+          path: tested/${{ inputs.specification }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Compare the results
+        env:
+          SPECIFICATION: ${{ inputs.specification }}
+        run: |
+          uv run j compare --specification "$SPECIFICATION" --checkout "tested/$SPECIFICATION" \
+            --before 'HEAD^1' --after HEAD > comparison.md || code=$?
+          cat comparison.md >> "$GITHUB_STEP_SUMMARY"
+          exit "${code:-0}"
