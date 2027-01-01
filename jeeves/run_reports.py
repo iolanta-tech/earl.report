@@ -70,6 +70,16 @@ def _write_report(runner: Runner, implementation: Path, specification: Path, out
     return True
 
 
+def find_suite(specification: str, checkout: Path | None) -> Path:
+    """Return the checkout of a test suite: the given one, or else the submodule."""
+    suite = checkout.resolve() if checkout else SPECIFICATIONS / specification
+    if suite.name != specification:  # The runners find out from this name which specification they test.
+        raise typer.BadParameter(f"The folder must have the name {specification}: {suite}", param_hint="--checkout")
+    # In an empty folder of a submodule, Git would read the commits of this project.
+    require_file(suite / MANIFEST, "Manifest", "--checkout" if checkout else "--specification")
+    return suite
+
+
 def require_file(path: Path, description: str, option: str) -> None:
     """Refuse the value of an option if it leads to no file."""
     if not path.is_file():
