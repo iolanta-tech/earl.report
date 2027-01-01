@@ -447,6 +447,8 @@
       
         
       
+        
+      
     
     
     
@@ -665,6 +667,42 @@
     
   
     Run untrusted implementations in Docker containers
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--decided" title="Decided">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../show-json-ld-1-0-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Show the results of JSON-LD 1.0 tests in a group of their own
   
 
     
@@ -914,7 +952,7 @@
 </div>
 <ul>
 <li>The push to <code>main</code> runs the tests with a read-only token. The command of an implementation, such as <code>j pyld</code>, runs every specification in the frontmatter of <code>docs/&lt;implementation&gt;/index.md</code>, so CI names none. With <code>--skip-stored</code>, it skips the commits that already have a report. A pull request tests them again, because it can change the runner.</li>
-<li>A separate job checks the report as untrusted data, commits it to <code>main</code> as <code>docs/&lt;implementation&gt;/&lt;specification&gt;/&lt;implementation commit&gt;/&lt;suite commit&gt;.md</code> &amp; starts the publication of the site. That file is both the evidence &amp; its page: the frontmatter is the EARL report as <a href="https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/">YAML-LD</a>, rendered by <code>overrides/report.html</code>.</li>
+<li>A separate job checks the report as untrusted data, commits it to <code>main</code> as <code>docs/&lt;implementation&gt;/&lt;specification&gt;/&lt;implementation commit&gt;/&lt;suite commit&gt;.md</code> &amp; starts the publication of the site. That file is both the evidence &amp; its page: the frontmatter is the EARL report as <a href="https://www.w3.org/community/reports/json-ld/CG-FINAL-yaml-ld-20231206/">YAML-LD</a>, rendered by <code>overrides/report.html</code>. For a new suite commit, the job also stores <a href="../show-json-ld-1-0-tests/">the list of its JSON-LD 1.0 tests</a>.</li>
 <li>The site builds from those files with <a href="https://www.w3.org/TR/sparql11-query/">SPARQL</a>: the home page, Reports in the menu, shows a matrix of the latest run of each implementation (rows) against each specification (columns), &amp; each implementation, specification &amp; pair has a page with its history, such as <a href="../../../pyld/">PyLD</a>. Both link to the report pages. Each report page ends with a Replay block: the exact commands for its commits.</li>
 </ul>
 <p>Each report names the commit of this repository that ran it. That commit pins the inputs as submodules, so <code>git checkout</code> of it, with its submodules, repeats the run.</p>

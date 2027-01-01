@@ -425,6 +425,11 @@
   margin-bottom: .4rem;
 }
 
+.md-typeset .result__label {
+  display: block;
+  font-size: .7rem;
+}
+
 .md-typeset .result__number {
   margin-right: .5rem;
   white-space: nowrap;
