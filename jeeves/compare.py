@@ -13,7 +13,7 @@ from jeeves.registry import read_repositories
 from jeeves.run_reports import MANIFEST, require_file
 from jeeves.runners import select_runners
 from jeeves.suite_runs import run_versions
-from jeeves.suite_versions import checked_out, find_commits
+from jeeves.versions import checked_out, find_commits
 
 
 def compare(
@@ -32,7 +32,7 @@ def compare(
     require_file(suite / MANIFEST, "Manifest", "--specification")
     clean_up_on_termination()
     commits = find_commits(suite, before, after)
-    with checked_out(suite, commits) as versions:
+    with checked_out(suite, commits, MANIFEST) as versions:
         comparisons = run_versions(runners, versions)
 
     typer.echo(_title(specification, commits))
