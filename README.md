@@ -92,10 +92,10 @@ It runs both versions on the current checkout of each implementation, and prints
 `j compare-implementation` shows how a change of an implementation changes the results. For example, for https://github.com/digitalbazaar/pyld/pull/422:
 
 ```sh
-j compare-implementation --implementation pyld --before 06315c2 --after pull/422/merge > comparison.md
+j compare-implementation --implementation pyld --before 5206214 --after pull/422/head > comparison.md
 ```
 
-It runs both versions on the current checkout of each test suite of the implementation. `--checkout` selects another clone of the implementation.
+It runs both versions on the current checkout of each test suite of the implementation. `--before` is the commit that the branch of the pull request started from. `--checkout` selects another clone of the implementation.
 
 The repository of an implementation can show this comparison in its pull requests, with two workflow files:
 
