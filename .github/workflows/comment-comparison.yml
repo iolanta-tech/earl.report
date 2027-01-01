@@ -1,0 +1,99 @@
+name: Comment the comparison of an implementation on its pull request
+
+# A repository of an implementation calls this workflow on `workflow_run`, after `compare-implementation.yml`.
+# That run can be from a fork, so its artifact is untrusted.
+on:
+  workflow_call:
+    inputs:
+      implementation:
+        description: The name of a folder in `implementations` of earl.report
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  write:
+    name: Write the comment
+    # A run with the conclusion `action_required` waits for the approval of a maintainer.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion != 'action_required'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          submodules: true
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        # Without a comparison, the comment says so. Otherwise, an older comment would look current.
+        continue-on-error: true
+        with:
+          name: comparison
+          path: ${{ runner.temp }}/comparison
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - name: Check the comparison and write the comment
+        env:
+          IMPLEMENTATION: ${{ inputs.implementation }}
+          COMPARISON: ${{ runner.temp }}/comparison/comparison.json
+          RUN: ${{ github.event.workflow_run.html_url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if ! uv run j comparison-comment --implementation "$IMPLEMENTATION" \
+            --comparison "$COMPARISON" --run "$RUN" > comment.md; then
+            echo "There is no conformance comparison for $HEAD_SHA: [see the workflow run]($RUN)." > comment.md
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comment
+          path: comment.md
+          overwrite: true
+
+  # This job can write, so it runs only the GitHub CLI.
+  post:
+    name: Post the comment
+    needs: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pull-requests: write
+    # Two runs at the same time could both add a comment.
+    concurrency: comment-comparison-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: comment
+      - name: Add or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          MARKER: <!-- earl.report ${{ inputs.implementation }} -->
+        run: |
+          # The event names no pull request from a fork. After a newer push, its own run comments.
+          number="$(gh api --method GET "repos/$GH_REPO/pulls" -f state=open -f "head=$HEAD" \
+            --jq 'map(select(.head.sha == env.HEAD_SHA)) | first | .number // empty')"
+          if test -z "$number"; then
+            echo "No open pull request has the commit $HEAD_SHA."
+            exit 0
+          fi
+          { echo "$MARKER"; cat comment.md; } > body.md
+          comments="$(gh api --paginate "repos/$GH_REPO/issues/$number/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith(env.MARKER))) | .id')"
+          comment="$(head -n 1 <<< "$comments")"
+          if test -n "$comment"; then
+            gh api --method PATCH "repos/$GH_REPO/issues/comments/$comment" -F body=@body.md --silent
+          else
+            gh api --method POST "repos/$GH_REPO/issues/$number/comments" -F body=@body.md --silent
+          fi
