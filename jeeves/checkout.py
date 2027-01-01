@@ -44,8 +44,9 @@ def git(checkout: Path, *arguments: str) -> str:
 
 
 def _run(checkout: Path, *arguments: str) -> bytes:
-    # The configuration of a checkout can name a program for `core.fsmonitor`, which Git would run.
-    safe_git = sh.git.bake("-c", "core.fsmonitor=false")
+    # The configuration can name a program for `core.fsmonitor`, or a folder of hooks inside the checkout.
+    # Git would run them.
+    safe_git = sh.git.bake("-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null")
     command = safe_git.bake(_cwd=str(checkout), _env=_environment())
     return command(*arguments, _tty_out=False, _return_cmd=True).stdout
 
