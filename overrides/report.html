@@ -100,8 +100,28 @@
 </div>
 {% endautoescape %}{% endmacro %}
 
+{# The results of a group of tests: `docs_macros/results.py` shows the same in the tables. `section` lists the tests. #}
+{% macro result_bar(assertions, section, label, is_old) %}{% autoescape true %}
+{% set results = assertions | rejectattr("earl:result.earl:outcome", "equalto", "earl:untested") | list %}
+{% set passed = results | selectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list | length %}
+{% set failed = results | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
+{% set parts = [("passed", passed, "#" ~ section), ("failed", failed, "#failures"), ("other", results | length - passed - failed, "#failures"), ("skipped", assertions | length - results | length, "#" ~ section)] %}
+<div class="result result--page">
+  {% if label %}<strong class="result__label">{{ label }}</strong>{% endif %}
+  <span class="test-bar" aria-hidden="true">
+    {% for kind, number, _ in parts if number %}
+    <span class="test-bar__{{ kind }}" style="flex-grow: {{ number }}"></span>
+    {% endfor %}
+  </span>
+  {% for kind, number, address in parts if number or kind == "passed" %}
+  <a class="result__number result__number--{{ kind }}" href="{{ address }}" title="{{ result_titles[kind] }}">{{ number }} {{ kind }}</a>
+  {% endfor %}
+  {% if is_old %}<span class="result__number result__number--skipped" title="{{ result_titles['unknown'] }}">unknown skipped</span>{% endif %}
+</div>
+{% endautoescape %}{% endmacro %}
+
 {# A test that did not pass, with its description from the test suite if the report has one. #}
-{% macro failure(assertion, description, number, is_first) %}{% autoescape true %}
+{% macro failure(assertion, description, number, is_first, is_old_version) %}{% autoescape true %}
 {% set result = assertion["earl:result"] %}
 {% set options = description["jld:option"] or {} %}
 {% set input = description["mf:action"] or {} %}
@@ -114,6 +134,7 @@
   </h3>
   {% if description["dc:description"] %}<p>{{ description["dc:description"] }}</p>{% endif %}
   <ul class="failure__details">
+    {% if is_old_version %}<li title="The result counts only for JSON-LD 1.0">JSON-LD 1.0</li>{% endif %}
     {% if options["jld:normative"] == false %}<li title="The specification does not require this">Not normative</li>{% endif %}
     {% if description["jld:requires"] %}<li>Optional feature: <code>{{ description["jld:requires"] }}</code></li>{% endif %}
     {% for key, setting in options.items() if key not in ("jld:normative", "jld:specVersion") %}
@@ -138,6 +159,40 @@
 </ul>
 {% endautoescape %}{% endmacro %}
 
+{# The tests of each manifest. #}
+{% macro test_groups(assertions, section, files) %}{% autoescape true %}
+{% set manifests = [] %}
+{% for assertion in assertions %}
+{% set manifest = assertion["earl:test"].split("#")[0] %}
+{% if manifest not in manifests %}{% set _ = manifests.append(manifest) %}{% endif %}
+{% endfor %}
+{% for manifest in manifests %}
+{% set group = [] %}
+{% for assertion in assertions if assertion["earl:test"].split("#")[0] == manifest %}{% set _ = group.append(assertion) %}{% endfor %}
+{% set name = manifest.split("/")[-1] | replace("-manifest", "") %}
+{% set group_passed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list | length %}
+{% set group_failed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
+{% set group_skipped = group | selectattr("earl:result.earl:outcome", "equalto", "earl:untested") | list | length %}
+{% set group_run = group | length - group_skipped %}
+{% set group_other = group_run - group_passed - group_failed %}
+<details class="test-group" id="{{ section }}-{{ name }}"{% if group_skipped %} data-skipped="{{ section }}"{% endif %}>
+<summary>
+  <h3>{{ name or manifest }}</h3>
+  <span class="test-bar" aria-hidden="true">
+    {% for state, count in [("passed", group_passed), ("other", group_other), ("failed", group_failed), ("skipped", group_skipped)] if count %}
+    <span class="test-bar__{{ state }}" style="flex-grow: {{ count }}"></span>
+    {% endfor %}
+  </span>
+  <small>{% if group_run %}{{ group_passed }} of {{ group_run }} passed{% endif %}{% if group_failed %} &middot; <strong>{{ group_failed }} failed</strong>{% endif %}{% if group_other %} &middot; {{ group_other }} other{% endif %}{% if group_skipped %}{% if group_run %} &middot; {% endif %}{{ group_skipped }} skipped{% endif %}</small>
+</summary>
+{% set file = manifest.split("/")[-1] ~ ".jsonld" %}
+<p class="test-group__source"><span class="twemoji">{% include ".icons/fontawesome/brands/github.svg" %}</span> <a href="{{ files }}{{ file }}" title="The manifest of these tests">{{ file }}</a></p>
+{# A report has its skipped tests after all others. #}
+{{ tests(group | sort(attribute="earl:test")) }}
+</details>
+{% endfor %}
+{% endautoescape %}{% endmacro %}
+
 {% macro title(folder) %}{% autoescape true %}
 {%- for file in pages if file.url == folder ~ "/" %}{{ file.page.title }}{% endfor -%}
 {% endautoescape %}{% endmacro %}
@@ -149,12 +204,15 @@
 {% autoescape true %}
 {% set folders = page.url.split("/") %}
 {% set all_results = page.meta["subjectOf"] %}
-{% set results = all_results | rejectattr("earl:result.earl:outcome", "equalto", "earl:untested") | list %}
-{% set skipped = all_results | length - results | length %}
-{% set others = results | rejectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list %}
-{% set passed = results | length - others | length %}
+{% set others = all_results | rejectattr("earl:result.earl:outcome", "in", ("earl:passed", "earl:untested")) | list %}
+{# A test about JSON-LD 1.0 says nothing about the specification of this page, so it counts separately. #}
+{% set old_version_addresses = old_version_tests(page.file.src_uri) %}
+{% set current_tests = [] %}
+{% set old_version_tests_here = [] %}
+{% for assertion in all_results %}
+{% set _ = (old_version_tests_here if assertion["earl:test"] in old_version_addresses else current_tests).append(assertion) %}
+{% endfor %}
 {% set sources = page.meta["@included"][0]["prov:used"] %}
-{% set failed = results | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
 {% set runner = sources | selectattr("schema:name", "equalto", "Runner") | first %}
 {# The reports of these commits leave out the skipped tests. Their command is older too: it writes the report to its output. #}
 {% set is_old = runner["schema:version"][:7] in ("e6488f5", "bb3e652") %}
@@ -164,19 +222,8 @@
   <time datetime="{{ date }}" title="{{ date | replace('T', ' ') | replace('Z', ' UTC') }}">{{ date[:10] }}</time>
 </h1>
 
-{# `docs_macros/results.py` shows the same in the tables. #}
-{% set parts = [("passed", passed, "#tests"), ("failed", failed, "#failures"), ("other", others | length - failed, "#failures"), ("skipped", skipped, "#tests")] %}
-<div class="result result--page">
-  <span class="test-bar" aria-hidden="true">
-    {% for kind, number, _ in parts if number %}
-    <span class="test-bar__{{ kind }}" style="flex-grow: {{ number }}"></span>
-    {% endfor %}
-  </span>
-  {% for kind, number, address in parts if number or kind == "passed" %}
-  <a class="result__number result__number--{{ kind }}" href="{{ address }}" title="{{ result_titles[kind] }}">{{ number }} {{ kind }}</a>
-  {% endfor %}
-  {% if is_old %}<span class="result__number result__number--skipped" title="{{ result_titles['unknown'] }}">unknown skipped</span>{% endif %}
-</div>
+{{ result_bar(current_tests, "tests", "JSON-LD 1.1" if old_version_tests_here else "", is_old) }}
+{% if old_version_tests_here %}{{ result_bar(old_version_tests_here, "tests-1-0", "JSON-LD 1.0", is_old) }}{% endif %}
 
 <div class="md-tags" id="versions">
   {% for source in sources %}
@@ -210,54 +257,31 @@
 {% for assertion in others %}
 {% set is_first = assertion["earl:test"] not in addresses %}
 {% set description = page.meta["@included"][1:] | selectattr("@id", "equalto", assertion["earl:test"]) | first if is_first else {} %}
-{{ failure(assertion, description or {}, loop.index, is_first) }}
+{{ failure(assertion, description or {}, loop.index, is_first, assertion["earl:test"] in old_version_addresses) }}
 {% set _ = addresses.append(assertion["earl:test"]) %}
 {% endfor %}
 </div>
 {% endif %}
 
-<h2 id="tests"><span class="twemoji">{% include ".icons/material/clipboard-check-outline.svg" %}</span> All tests</h2>
 {% set suite = sources | selectattr("schema:name", "equalto", "Test suite") | first %}
 {% set files = suite["schema:codeRepository"]["@id"] ~ "/blob/" ~ suite["schema:version"] ~ "/tests/" %}
-{% set manifests = [] %}
-{% for assertion in all_results %}
-{% set manifest = assertion["earl:test"].split("#")[0] %}
-{% if manifest not in manifests %}{% set _ = manifests.append(manifest) %}{% endif %}
-{% endfor %}
-{% for manifest in manifests %}
-{% set group = [] %}
-{% for assertion in all_results if assertion["earl:test"].split("#")[0] == manifest %}{% set _ = group.append(assertion) %}{% endfor %}
-{% set name = manifest.split("/")[-1] | replace("-manifest", "") %}
-{% set group_passed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:passed") | list | length %}
-{% set group_failed = group | selectattr("earl:result.earl:outcome", "equalto", "earl:failed") | list | length %}
-{% set group_skipped = group | selectattr("earl:result.earl:outcome", "equalto", "earl:untested") | list | length %}
-{% set group_run = group | length - group_skipped %}
-{% set group_other = group_run - group_passed - group_failed %}
-<details class="test-group" id="tests-{{ name }}"{% if group_skipped %} data-skipped{% endif %}>
-<summary>
-  <h3>{{ name or manifest }}</h3>
-  <span class="test-bar" aria-hidden="true">
-    {% for state, count in [("passed", group_passed), ("other", group_other), ("failed", group_failed), ("skipped", group_skipped)] if count %}
-    <span class="test-bar__{{ state }}" style="flex-grow: {{ count }}"></span>
-    {% endfor %}
-  </span>
-  <small>{% if group_run %}{{ group_passed }} of {{ group_run }} passed{% endif %}{% if group_failed %} &middot; <strong>{{ group_failed }} failed</strong>{% endif %}{% if group_other %} &middot; {{ group_other }} other{% endif %}{% if group_skipped %}{% if group_run %} &middot; {% endif %}{{ group_skipped }} skipped{% endif %}</small>
-</summary>
-{% set file = manifest.split("/")[-1] ~ ".jsonld" %}
-<p class="test-group__source"><span class="twemoji">{% include ".icons/fontawesome/brands/github.svg" %}</span> <a href="{{ files }}{{ file }}" title="The manifest of these tests">{{ file }}</a></p>
-{# A report has its skipped tests after all others. #}
-{{ tests(group | sort(attribute="earl:test")) }}
-</details>
-{% endfor %}
+<h2 id="tests"><span class="twemoji">{% include ".icons/material/clipboard-check-outline.svg" %}</span> {{ "JSON-LD 1.1 tests" if old_version_tests_here else "All tests" }}</h2>
+{{ test_groups(current_tests, "tests", files) }}
+{% if old_version_tests_here %}
+<h2 id="tests-1-0"><span class="twemoji">{% include ".icons/material/clipboard-check-outline.svg" %}</span> JSON-LD 1.0 tests</h2>
+<p>These tests measure backwards compatibility. The tables of this site do not count them.</p>
+{{ test_groups(old_version_tests_here, "tests-1-0", files) }}
+{% endif %}
 
-{# The number of skipped tests leads to the first group that has some, and opens all such groups. #}
+{# A number of skipped tests leads to the first group of its section that has some, and opens all such groups. #}
 <script>
-  const skippedLink = document.querySelector(".result__number--skipped[href]");
-  const skippedGroups = document.querySelectorAll(".test-group[data-skipped]");
-  if (skippedLink && skippedGroups.length) {
-    skippedLink.hash = skippedGroups[0].id;
-    skippedLink.addEventListener("click", () => skippedGroups.forEach((group) => { group.open = true; }));
-  }
+  document.querySelectorAll(".result__number--skipped[href]").forEach((link) => {
+    const groups = document.querySelectorAll(`.test-group[data-skipped="${link.hash.slice(1)}"]`);
+    if (groups.length) {
+      link.hash = groups[0].id;
+      link.addEventListener("click", () => groups.forEach((group) => { group.open = true; }));
+    }
+  });
 </script>
 
 {% set runner_address = runner["schema:codeRepository"]["@id"] %}
@@ -279,7 +303,7 @@ uv run j record --implementation {{ folders[0] }} --specification specifications
   {% if is_old %}
   <p>The new report is in <code>report.json</code>, because this version could not write a page yet.</p>
   {% else %}
-  <p>The last command writes your own copy of this page: <code>docs/{{ page.file.src_uri }}</code>. Only its dates differ if the results are the same.</p>
+  <p>The last command writes your own copy of this page: <code>docs/{{ page.file.src_uri }}</code>. Only its dates &amp; the version in its title can differ if the results are the same.</p>
   {% endif %}
 </details>
 {% endautoescape %}

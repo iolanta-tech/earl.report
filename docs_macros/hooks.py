@@ -1,5 +1,6 @@
-"""Give `overrides/report.html` functions to show the output of a test, and the languages of the implementations."""
+"""Give `overrides/report.html` functions to show the output and the version of a test, and the languages."""
 
+from pathlib import PurePosixPath
 from typing import cast
 
 from jinja2 import Environment
@@ -14,6 +15,7 @@ def on_env(env: Environment, config: MkDocsConfig, **_: object) -> Environment:
     # The macros plugin makes this package available after MkDocs loads this file.
     from docs_macros.code import highlighted_lines, language_of
     from docs_macros.difference import difference
+    from docs_macros.old_version import QUERY, read_old_version_tests, report_old_tests
     from docs_macros.results import RESULT_TITLES
 
     names = cast('dict[str, object]', env.globals)
@@ -22,4 +24,6 @@ def on_env(env: Environment, config: MkDocsConfig, **_: object) -> Environment:
     macros = cast(MacrosPlugin, config.plugins['macros']).macros
     languages = macros.stored_sparql(_LANGUAGES).rows
     names['languages'] = {language['platform']: language for language in languages}
+    old_version_tests = read_old_version_tests(macros.stored_sparql(QUERY).rows)
+    names['old_version_tests'] = lambda path: report_old_tests(PurePosixPath(path), old_version_tests)
     return env

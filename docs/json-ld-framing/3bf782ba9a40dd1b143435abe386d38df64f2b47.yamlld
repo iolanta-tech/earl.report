@@ -1,0 +1,27 @@
+"@context":
+  vocabulary: 'urn:earl-report:vocabulary:'
+  jsonLd10Test:
+    "@id": vocabulary:jsonLd10Test
+    "@type": "@id"
+"@id": https://github.com/w3c/json-ld-framing/commit/3bf782ba9a40dd1b143435abe386d38df64f2b47
+"@type": vocabulary:TestSuiteCommit
+jsonLd10Test:
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0001
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0002
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0003
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0004
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0005
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0006
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0007
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0008
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0009
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0010
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0016
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0017
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0018
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0020
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0021
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0022
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0046
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0049
+- https://w3c.github.io/json-ld-framing/tests/frame-manifest#t0059

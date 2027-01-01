@@ -8,6 +8,8 @@ from docs_macros.adr import adr_metadata
 from docs_macros.fragment import render_markdown
 from docs_macros.history import Histories, read_histories
 from docs_macros.matrix import Matrix
+from docs_macros.old_version import QUERY as OLD_VERSION_QUERY
+from docs_macros.old_version import read_old_version_tests
 from docs_macros.runs import History
 from jeeves.registry import Repositories, read_repositories
 
@@ -38,7 +40,9 @@ class ReportMacros:
         return Matrix(self._histories(), self._repositories(), tested, labels, icons).render()
 
     def _histories(self) -> Histories:
-        return read_histories(self._env.macros.stored_sparql(_OUTCOMES).rows)
+        stored_sparql = self._env.macros.stored_sparql
+        old_version_tests = read_old_version_tests(stored_sparql(OLD_VERSION_QUERY).rows)
+        return read_histories(stored_sparql(_OUTCOMES).rows, old_version_tests)
 
     def _labels(self) -> dict[str, str]:
         rows = self._env.macros.stored_sparql(_LABELS).rows

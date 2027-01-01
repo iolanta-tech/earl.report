@@ -1,0 +1,8 @@
+"@context":
+  vocabulary: 'urn:earl-report:vocabulary:'
+  jsonLd10Test:
+    "@id": vocabulary:jsonLd10Test
+    "@type": "@id"
+"@id": https://github.com/w3c/yaml-ld/commit/ab6df09b686247e46954c64a66d4e43ff1684cdb
+"@type": vocabulary:TestSuiteCommit
+jsonLd10Test: []

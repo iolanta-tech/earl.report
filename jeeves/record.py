@@ -7,8 +7,9 @@ from typing import Annotated
 import typer
 
 from jeeves.checkout import git
+from jeeves.old_version import store_old_version_tests
 from jeeves.page import Source
-from jeeves.project import PROJECT, RUN_REPORTS, report_page
+from jeeves.project import PROJECT, RUN_REPORTS, SPECIFICATIONS, report_page
 from jeeves.registry import tested_specifications
 from jeeves.reports import (
     checked_page,
@@ -37,7 +38,9 @@ def _store(implementation: str, specification: str, source: Path) -> None:
         # The run skipped these commits.
         _write("", target)
         return
-    _write(checked_page(read_report(source), tested, suite, runner_source()), target)
+    page = checked_page(read_report(source), tested, suite, runner_source())
+    store_old_version_tests(suite, SPECIFICATIONS / specification)
+    _write(page, target)
 
 
 def _write(page: str, target: Path) -> None:
