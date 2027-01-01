@@ -52,6 +52,11 @@ def _commit(report: dict) -> str:
     return f"{link} with uncommitted changes" if version.endswith("-dirty") else link
 
 
+def run_outcomes(runner: Runner, implementation: Path, suite: Path) -> Outcomes:
+    """Run a test suite on a checkout of an implementation, and return the outcomes."""
+    return _outcomes(json.loads(run_suite(runner, implementation, suite)))
+
+
 def _outcomes(report: dict) -> Outcomes:
     tests, outcomes, _ = zip(*shown_results(report), strict=True)
     names = [outcome.removeprefix(EARL) for outcome in outcomes]
