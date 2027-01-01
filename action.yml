@@ -1,0 +1,46 @@
+name: Compare implementations on a pull request to a test suite
+description: Shows how a pull request to the test suite of a specification changes the results of its implementations.
+
+inputs:
+  specification:
+    description: The name of a folder in `specifications` of earl.report
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # The other steps would read the name and the version of the action that they use.
+    - name: Find the version of this action
+      id: action
+      shell: bash
+      env:
+        REPOSITORY: ${{ github.action_repository }}
+        REF: ${{ github.action_ref }}
+      run: |
+        echo "repository=$REPOSITORY" >> "$GITHUB_OUTPUT"
+        echo "ref=$REF" >> "$GITHUB_OUTPUT"
+    # GitHub downloads an action without its submodules and its Git history, and the comparison needs both.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: ${{ steps.action.outputs.repository }}
+        ref: ${{ steps.action.outputs.ref }}
+        path: .earl-report/service
+        submodules: true
+        persist-credentials: false
+    # The merge commit of the pull request; its first parent is the state before the pull request.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        path: .earl-report/tested/${{ inputs.specification }}
+        fetch-depth: 2
+        persist-credentials: false
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+    - name: Compare the results
+      shell: bash
+      working-directory: .earl-report/service
+      env:
+        SPECIFICATION: ${{ inputs.specification }}
+      run: |
+        uv run j compare --specification "$SPECIFICATION" --checkout "../tested/$SPECIFICATION" \
+          --before 'HEAD^1' --after HEAD > comparison.md || code=$?
+        cat comparison.md >> "$GITHUB_STEP_SUMMARY"
+        exit "${code:-0}"
