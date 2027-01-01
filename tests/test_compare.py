@@ -40,7 +40,7 @@ def _run(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
     monkeypatch.setattr(suite_runs, "run_suite", _fake_run)
     monkeypatch.setattr(module, "find_commits", lambda *_: ["a", "b"])
     monkeypatch.setattr(module, "checked_out", lambda *_: nullcontext(versions))
-    monkeypatch.setattr(module, "require_file", lambda *_: None)
+    monkeypatch.setattr(module, "find_suite", lambda *_: Path("suite"))
     monkeypatch.setattr(module, "clean_up_on_termination", lambda: None)
     monkeypatch.setattr("jeeves.runners.require_file", lambda *_: None)
     return module.compare
