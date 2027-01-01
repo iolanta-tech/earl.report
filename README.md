@@ -87,6 +87,23 @@ j compare --specification json-ld-api --before fd4f7eb --after pull/770/head > c
 
 It runs both versions on the current checkout of each implementation, and prints Markdown tables of the changed results, the new tests, and the removed tests. For a pull request, `--before` is the commit that its branch started from: a newer commit also shows other changes of the suite. `--implementation pyld` tests only PyLD.
 
+## Compare two versions of an implementation
+
+`j compare-implementation` shows how a change of an implementation changes the results. For example, for https://github.com/digitalbazaar/pyld/pull/422:
+
+```sh
+j compare-implementation --implementation pyld --before 06315c2 --after pull/422/merge > comparison.md
+```
+
+It runs both versions on the current checkout of each test suite of the implementation. `--checkout` selects another clone of the implementation.
+
+The repository of an implementation can show this comparison in its pull requests, with two workflow files:
+
+1. On `pull_request`, call [`compare-implementation.yml`](.github/workflows/compare-implementation.yml). It needs `contents: read`, tests the pull request and its base, and shows the comparison in the job summary.
+2. On `workflow_run`, after the first one, call [`comment-comparison.yml`](.github/workflows/comment-comparison.yml). It needs `actions: read`, `contents: read` and `pull-requests: write`, and adds or updates one comment. It also works for pull requests from forks, whose own runs cannot comment, but only when the file is on the default branch.
+
+Both must use the same commit of earl.report, because the second one accepts only the tests of its own test suites.
+
 ## Phased implementation
 
 1. **Define contracts.** Specify profile, implementation-registry, run-request, result, and snapshot schemas; decide how EARL validation and canonical identifiers work. Start with one profile and a small, named implementation set.
